@@ -1,0 +1,27 @@
+@import 'styles/light.css' (prefers-color-scheme: light);
+@import 'styles/dark.css' (prefers-color-scheme: dark);
+
+@import 'styles/colors.css';
+@import 'styles/typography.css';
+@import 'styles/containers.css';
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+
+	width: 100%;
+	height: 100dvh;
+	height: 100vh;
+
+	color: var(--color-on-background);
+	background-color: var(--color-background);
+}
