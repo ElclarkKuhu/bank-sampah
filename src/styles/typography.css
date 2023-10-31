@@ -1,6 +1,6 @@
 :root {
 	/* display - large */
-	--typescale-display-large-font-family-name: sans-serif, system-ui;
+	--typescale-display-large-font-family-name: 'Poppins', system-ui, sans-serif;
 	--typescale-display-large-font-family-style: Regular;
 	--typescale-display-large-font-weight: 500;
 	--typescale-display-large-font-size: 57px;
@@ -8,7 +8,7 @@
 	--typescale-display-large-letter-spacing: -0.25px;
 
 	/* display - medium */
-	--typescale-display-medium-font-family-name: sans-serif, system-ui;
+	--typescale-display-medium-font-family-name: 'Poppins', system-ui, sans-serif;
 	--typescale-display-medium-font-family-style: Regular;
 	--typescale-display-medium-font-weight: 500;
 	--typescale-display-medium-font-size: 45px;
@@ -16,7 +16,7 @@
 	--typescale-display-medium-letter-spacing: 0px;
 
 	/* display - small */
-	--typescale-display-small-font-family-name: sans-serif, system-ui;
+	--typescale-display-small-font-family-name: 'Poppins', system-ui, sans-serif;
 	--typescale-display-small-font-family-style: Regular;
 	--typescale-display-small-font-weight: 500;
 	--typescale-display-small-font-size: 36px;
@@ -24,7 +24,7 @@
 	--typescale-display-small-letter-spacing: 0px;
 
 	/* headline - large */
-	--typescale-headline-large-font-family-name: sans-serif, system-ui;
+	--typescale-headline-large-font-family-name: 'Poppins', system-ui, sans-serif;
 	--typescale-headline-large-font-family-style: Regular;
 	--typescale-headline-large-font-weight: 500;
 	--typescale-headline-large-font-size: 32px;
@@ -32,7 +32,7 @@
 	--typescale-headline-large-letter-spacing: 0px;
 
 	/* headline - medium */
-	--typescale-headline-medium-font-family-name: sans-serif, system-ui;
+	--typescale-headline-medium-font-family-name: 'Poppins', system-ui, sans-serif;
 	--typescale-headline-medium-font-family-style: Regular;
 	--typescale-headline-medium-font-weight: 500;
 	--typescale-headline-medium-font-size: 28px;
@@ -40,7 +40,7 @@
 	--typescale-headline-medium-letter-spacing: 0px;
 
 	/* headline - small */
-	--typescale-headline-small-font-family-name: sans-serif, system-ui;
+	--typescale-headline-small-font-family-name: 'Poppins', system-ui, sans-serif;
 	--typescale-headline-small-font-family-style: Regular;
 	--typescale-headline-small-font-weight: 500;
 	--typescale-headline-small-font-size: 24px;
@@ -48,7 +48,7 @@
 	--typescale-headline-small-letter-spacing: 0px;
 
 	/* body - large */
-	--typescale-body-large-font-family-name: sans-serif, system-ui;
+	--typescale-body-large-font-family-name: 'Poppins', system-ui, sans-serif;
 	--typescale-body-large-font-family-style: Regular;
 	--typescale-body-large-font-weight: 500;
 	--typescale-body-large-font-size: 18px;
@@ -56,7 +56,7 @@
 	--typescale-body-large-letter-spacing: 0.5px;
 
 	/* body - medium */
-	--typescale-body-medium-font-family-name: sans-serif, system-ui;
+	--typescale-body-medium-font-family-name: 'Poppins', system-ui, sans-serif;
 	--typescale-body-medium-font-family-style: Regular;
 	--typescale-body-medium-font-weight: 400;
 	--typescale-body-medium-font-size: 16px;
@@ -64,7 +64,7 @@
 	--typescale-body-medium-letter-spacing: 0.25px;
 
 	/* body - small */
-	--typescale-body-small-font-family-name: sans-serif, system-ui;
+	--typescale-body-small-font-family-name: 'Poppins', system-ui, sans-serif;
 	--typescale-body-small-font-family-style: Regular;
 	--typescale-body-small-font-weight: 400;
 	--typescale-body-small-font-size: 14px;
@@ -72,7 +72,7 @@
 	--typescale-body-small-letter-spacing: 0.4px;
 
 	/* label - large */
-	--typescale-label-large-font-family-name: sans-serif, system-ui;
+	--typescale-label-large-font-family-name: 'Poppins', system-ui, sans-serif;
 	--typescale-label-large-font-family-style: Medium;
 	--typescale-label-large-font-weight: 600;
 	--typescale-label-large-font-size: 14px;
@@ -80,7 +80,7 @@
 	--typescale-label-large-letter-spacing: 0.1px;
 
 	/* label - medium */
-	--typescale-label-medium-font-family-name: sans-serif, system-ui;
+	--typescale-label-medium-font-family-name: 'Poppins', system-ui, sans-serif;
 	--typescale-label-medium-font-family-style: Medium;
 	--typescale-label-medium-font-weight: 600;
 	--typescale-label-medium-font-size: 12px;
@@ -88,7 +88,7 @@
 	--typescale-label-medium-letter-spacing: 0.5px;
 
 	/* label - small */
-	--typescale-label-small-font-family-name: sans-serif, system-ui;
+	--typescale-label-small-font-family-name: 'Poppins', system-ui, sans-serif;
 	--typescale-label-small-font-family-style: Medium;
 	--typescale-label-small-font-weight: 600;
 	--typescale-label-small-font-size: 11px;
@@ -96,7 +96,7 @@
 	--typescale-label-small-letter-spacing: 0.5px;
 
 	/* title - large */
-	--typescale-title-large-font-family-name: sans-serif, system-ui;
+	--typescale-title-large-font-family-name: 'Poppins', system-ui, sans-serif;
 	--typescale-title-large-font-family-style: Regular;
 	--typescale-title-large-font-weight: 500;
 	--typescale-title-large-font-size: 22px;
@@ -104,7 +104,7 @@
 	--typescale-title-large-letter-spacing: 0px;
 
 	/* title - medium */
-	--typescale-title-medium-font-family-name: sans-serif, system-ui;
+	--typescale-title-medium-font-family-name: 'Poppins', system-ui, sans-serif;
 	--typescale-title-medium-font-family-style: Medium;
 	--typescale-title-medium-font-weight: 600;
 	--typescale-title-medium-font-size: 16px;
@@ -112,7 +112,7 @@
 	--typescale-title-medium-letter-spacing: 0.15px;
 
 	/* title - small */
-	--typescale-title-small-font-family-name: sans-serif, system-ui;
+	--typescale-title-small-font-family-name: 'Poppins', system-ui, sans-serif;
 	--typescale-title-small-font-family-style: Medium;
 	--typescale-title-small-font-weight: 600;
 	--typescale-title-small-font-size: 14px;
