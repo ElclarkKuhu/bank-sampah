@@ -1,3 +1,7 @@
+<script>
+	import '$styles/button.css';
+</script>
+
 <header>
 	<div class="header container center">
 		<div class="left">
@@ -70,47 +74,6 @@
 	.hero {
 		text-align: center;
 		padding: 2rem 0;
-	}
-
-	.button {
-		display: inline-flex;
-		align-items: center;
-		justify-content: flex-start;
-
-		font: unset;
-		color: unset;
-		border: unset;
-
-		text-decoration: none;
-
-		width: max-content;
-		height: max-content;
-		padding: 0.5rem 1.5rem;
-
-		border-radius: 2.5rem;
-		background-color: var(--color-surface-2);
-
-		cursor: pointer;
-		transition: all 100ms ease-in-out;
-	}
-
-	.button:hover {
-		background-color: var(--color-surface-5);
-	}
-
-	.button:focus {
-		outline: none;
-		background-color: var(--color-surface-5);
-	}
-
-	.button.primary {
-		font-weight: 500;
-		background-color: var(--color-primary);
-		color: var(--color-on-primary);
-	}
-
-	.button.primary:hover {
-		opacity: 0.85;
 	}
 
 	.hero-text {
