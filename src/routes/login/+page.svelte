@@ -75,6 +75,11 @@
 		transition: border 100ms ease-in-out;
 	}
 
+	input:hover {
+		border-color: var(--color-surface-5);
+		background-color: var(--color-surface-3);
+	}
+
 	input:focus {
 		outline: none;
 		border-color: var(--color-primary);
