@@ -85,7 +85,12 @@ export async function validate_token(token: string) {
 			const current_time = new Date();
 
 			if (current_time.getTime() - token_expiry.getTime() < SESSION_EXPIRY) {
-				return user_id;
+				return {
+					id: result.rows[0].id as number,
+					user_id,
+					permission: result.rows[0].permission as number,
+					expires: Date.now() + SESSION_EXPIRY
+				};
 			} else {
 				invalidate_token(token);
 			}
@@ -103,12 +108,12 @@ function invalidate_token(token: string) {
 }
 
 export async function get_user_by_token(token: string) {
-	const user_id = await validate_token(token);
+	const session = await validate_token(token);
 
-	if (user_id) {
+	if (session) {
 		const result = await client.execute({
 			sql: 'SELECT * FROM users WHERE id = ?',
-			args: [user_id]
+			args: [session.user_id]
 		});
 
 		if (result.rows) {

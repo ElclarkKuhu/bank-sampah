@@ -10,8 +10,8 @@ export async function load({ cookies }) {
 	const token = cookies.get('token');
 
 	if (token) {
-		const user_id = await validate_token(token);
-		if (user_id) {
+		const session = await validate_token(token);
+		if (session) {
 			throw redirect(302, '/home');
 		} else {
 			cookies.set('token', '', {

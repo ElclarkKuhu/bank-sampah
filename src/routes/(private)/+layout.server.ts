@@ -7,9 +7,9 @@ export async function load({ cookies }) {
 	const token = cookies.get('token');
 
 	if (token) {
-		const user_id = await validate_token(token);
-		if (user_id) {
-			cookies.set('user_id', user_id.toString(), {
+		const session = await validate_token(token);
+		if (session) {
+			cookies.set('user_id', session.user_id.toString(), {
 				expires: new Date(0),
 				path: '/',
 				httpOnly: false,
