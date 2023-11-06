@@ -13,24 +13,24 @@ export async function load({ cookies }) {
 		const session = await validate_token(token);
 		if (session) {
 			throw redirect(302, '/home');
-		} else {
-			cookies.set('token', '', {
-				expires: new Date(0),
-				path: '/',
-				httpOnly: true,
-				sameSite: 'strict',
-				secure: true
-			});
-
-			cookies.set('user_id', '', {
-				expires: new Date(0),
-				path: '/',
-				httpOnly: false,
-				sameSite: 'strict',
-				secure: true
-			});
 		}
 	}
+
+	cookies.set('token', '', {
+		expires: new Date(0),
+		path: '/',
+		httpOnly: true,
+		sameSite: 'strict',
+		secure: true
+	});
+
+	cookies.set('user_id', '', {
+		expires: new Date(0),
+		path: '/',
+		httpOnly: false,
+		sameSite: 'strict',
+		secure: true
+	});
 
 	return {};
 }
