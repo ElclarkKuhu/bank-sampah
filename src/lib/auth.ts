@@ -60,7 +60,7 @@ export async function login(email: string, password: string) {
 }
 
 function generate_session(user_id: number, user_permission: number) {
-	const token = Math.random().toString(36).substring(2);
+	const token = generate_token(64);
 
 	client.execute({
 		sql: 'INSERT INTO sessions (user_id, token, permission) VALUES (?, ?, ?)',
@@ -134,4 +134,16 @@ export async function logout(token: string) {
 		sql: 'DELETE FROM sessions WHERE token = ?',
 		args: [token]
 	});
+}
+
+function generate_token(length = 64) {
+	const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+	const charsLength = chars.length;
+	let result = '';
+
+	for (let i = 0; i < length; i++) {
+		result += chars.charAt(Math.floor(Math.random() * charsLength));
+	}
+
+	return result;
 }
