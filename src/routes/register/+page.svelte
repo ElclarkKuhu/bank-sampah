@@ -13,9 +13,9 @@
 			<p style="margin: 0;">Silahkan mendaftar untuk memulai</p>
 		</header>
 		<div class="inputs">
-			<input type="email" placeholder="Email" />
-			<input type="text" placeholder="Nama" />
-			<input type="password" placeholder="Password" />
+			<input type="email" name="email" placeholder="Email" />
+			<input type="text" name="name" placeholder="Nama" />
+			<input type="password" name="password" placeholder="Password" />
 			<input type="password" placeholder="Konfirmasi Password" />
 		</div>
 		<div class="buttons">

@@ -8,14 +8,14 @@
 </svelte:head>
 
 <main>
-	<form>
+	<form method="POST">
 		<header>
 			<h1 style="margin: 0;">Hallo!</h1>
 			<p style="margin: 0;">Silahkan masuk untuk melanjutkan</p>
 		</header>
 		<div class="inputs">
-			<input type="email" placeholder="Email" />
-			<input type="password" placeholder="Password" />
+			<input type="email" name="email" placeholder="Email" />
+			<input type="password" name="password" placeholder="Password" />
 		</div>
 		<div class="buttons">
 			<button class="button primary" style="width: 100%;" type="submit">Masuk</button>
