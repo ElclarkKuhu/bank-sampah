@@ -18,7 +18,7 @@ async function main() {
 	await client.executeMultiple(`
         CREATE TABLE IF NOT EXISTS permissions (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
-            name varchar(255) NOT NULL UNIQUE,
+            name varchar(64) NOT NULL UNIQUE,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
