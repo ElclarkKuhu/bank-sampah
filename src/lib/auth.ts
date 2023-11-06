@@ -4,16 +4,17 @@
  */
 
 import { createClient } from '@libsql/client/web';
+import { DATABASE_URL, DATABASE_AUTH_TOKEN } from '$env/static/private';
 
-if (!process.env.DATABASE_URL) {
+if (!DATABASE_URL) {
 	throw new Error('DATABASE_URL not set');
 }
 
 const TOKEN_EXPIRY = 1000 * 60 * 60 * 24 * 7; // 1 week
 
 const client = createClient({
-	url: process.env.DATABASE_URL,
-	authToken: process.env.DATABASE_AUTH_TOKEN
+	url: DATABASE_URL,
+	authToken: DATABASE_AUTH_TOKEN
 });
 
 export type User = {
