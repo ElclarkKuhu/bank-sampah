@@ -70,7 +70,7 @@ function generate_session(user_id: number, user_permission: number) {
 	return token;
 }
 
-async function validate_token(token: string) {
+export async function validate_token(token: string) {
 	const result = await client.execute({
 		sql: 'SELECT * FROM sessions WHERE token = ?',
 		args: [token]
