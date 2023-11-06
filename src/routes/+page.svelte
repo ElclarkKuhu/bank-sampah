@@ -3,6 +3,10 @@
 	import '$styles/button.css';
 </script>
 
+<svelte:head>
+	<title>Bank Sampah - Masuk</title>
+</svelte:head>
+
 <main>
 	<form>
 		<header>
