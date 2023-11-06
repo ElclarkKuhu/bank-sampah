@@ -16,7 +16,7 @@
 		</div>
 		<div class="buttons">
 			<button class="button primary" style="width: 100%;" type="submit">Daftar</button>
-			<a class="button" style="width: 100%;" href="/login">Masuk</a>
+			<a class="button" style="width: 100%;" href="/">Masuk</a>
 		</div>
 	</form>
 </main>
