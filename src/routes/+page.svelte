@@ -1,154 +1,95 @@
 <script>
+	import '$styles/link.css';
 	import '$styles/button.css';
 </script>
 
-<header>
-	<div class="header container center">
-		<div class="left">
-			<a href="/" class="brand">
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="48"
-					height="48"
-					viewBox="0 -960 960 960"
-					fill="var(--color-primary)"
-				>
-					<path
-						d="M480-100q-79 0-148-30t-120.5-81.5Q160-263 130-332t-30-148q0-79 30-148t81.5-120.5Q263-800 332-830t148-30v-100l160 160-160 160v-100q-108 0-184 76t-76 184q0 66 30.5 122.5T332-266q16-28 47.5-47.5T452-338q-3-21-8-42t-12-39q-11 9-24 14t-28 5q-33 0-56.5-23.5T300-480v-40q0-17-5.5-32T280-580q50-1 89 9 34 9 62 29.5t29 61.5q0 9-1.5 16.5T453-448q-13-10-26-18t-27-14q17 13 39 40t41 64q20-49 50-96.5t70-87.5q-23 16-44 34t-41 38q-7-11-11-24.5t-4-27.5q0-42 29-71t71-29h40q23 0 38-6t25-14q11-9 17-20 4 67-7 120-9 45-34 82.5T600-440q-15 0-28.5-4T547-455q-7 19-16 50.5T517-337q38 7 67 26t44 45q51-35 81.5-91T740-480h120q0 79-30 148t-81.5 120.5Q697-160 628-130t-148 30Z"
-					/>
-				</svg>
-				<h1 class="brand-text">Bank Sampah</h1>
-			</a>
+<main>
+	<form>
+		<header>
+			<h1 style="margin: 0;">Hallo!</h1>
+			<p style="margin: 0;">Silahkan masuk untuk melanjutkan</p>
+		</header>
+		<div class="inputs">
+			<input type="email" placeholder="Email" />
+			<input type="password" placeholder="Password" />
 		</div>
-
-		<div class="right">
-			<a class="button" href="/login">Masuk</a>
-			<span class="min-m">
-				<a class="button primary" href="/register">Daftar</a>
-			</span>
+		<div class="buttons">
+			<button class="button primary" style="width: 100%;" type="submit">Masuk</button>
+			<a class="button" style="width: 100%;" href="/register">Daftar</a>
+			<a class="link" style="margin: 0; text-align: center;" href="/forgot">Lupa password?</a>
 		</div>
-	</div>
-</header>
-
-<div class="hero-wrapper">
-	<div class="hero container center">
-		<p class="hero-text" style="max-width: 50rem; margin: 0 auto;">
-			Mengelola <span class="text-primary">Sampah</span> Dengan Bank Sampah Menjadi Lebih
-			<span class="text-primary">Mudah</span>
-		</p>
-		<p>Daftar sekarang dan mulai kelola sampahmu!</p>
-		<a class="button primary" href="/register">Daftar Sekarang</a>
-	</div>
-</div>
+	</form>
+</main>
 
 <style>
-	header {
-		padding: 0 1rem;
-	}
-
-	.header {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-
-		padding: 1rem 0;
-	}
-
-	.header .brand {
+	main {
 		display: flex;
 		align-items: center;
+		justify-content: center;
+		flex-direction: column;
 
 		gap: 0.5rem;
-		color: unset;
-		text-decoration: none;
+		width: 100%;
+		height: 100%;
+		padding: 1rem;
+
+		background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' version='1.1' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns:svgjs='http://svgjs.dev/svgjs' width='1920' height='1080' preserveAspectRatio='none' viewBox='0 0 1920 1080'%3e%3cg mask='url(%26quot%3b%23SvgjsMask1048%26quot%3b)' fill='none'%3e%3crect width='1920' height='1080' x='0' y='0' fill='url(%26quot%3b%23SvgjsLinearGradient1049%26quot%3b)'%3e%3c/rect%3e%3cpath d='M0 0L270.18 0L0 421.58z' fill='rgba(255%2c 255%2c 255%2c .1)'%3e%3c/path%3e%3cpath d='M0 421.58L270.18 0L630.48 0L0 520.87z' fill='rgba(255%2c 255%2c 255%2c .075)'%3e%3c/path%3e%3cpath d='M0 520.87L630.48 0L1108.75 0L0 741.04z' fill='rgba(255%2c 255%2c 255%2c .05)'%3e%3c/path%3e%3cpath d='M0 741.04L1108.75 0L1241.48 0L0 921.01z' fill='rgba(255%2c 255%2c 255%2c .025)'%3e%3c/path%3e%3cpath d='M1920 1080L1163.4 1080L1920 1020.44z' fill='rgba(0%2c 0%2c 0%2c .1)'%3e%3c/path%3e%3cpath d='M1920 1020.44L1163.4 1080L1029.88 1080L1920 706.99z' fill='rgba(0%2c 0%2c 0%2c .075)'%3e%3c/path%3e%3cpath d='M1920 706.99L1029.88 1080L675.19 1080L1920 281.64z' fill='rgba(0%2c 0%2c 0%2c .05)'%3e%3c/path%3e%3cpath d='M1920 281.64L675.19 1080L520.94 1080L1920 91.57z' fill='rgba(0%2c 0%2c 0%2c .025)'%3e%3c/path%3e%3c/g%3e%3cdefs%3e%3cmask id='SvgjsMask1048'%3e%3crect width='1920' height='1080' fill='white'%3e%3c/rect%3e%3c/mask%3e%3clinearGradient x1='10.94%25' y1='-19.44%25' x2='89.06%25' y2='119.44%25' gradientUnits='userSpaceOnUse' id='SvgjsLinearGradient1049'%3e%3cstop stop-color='%230e2a47' offset='0'%3e%3c/stop%3e%3cstop stop-color='rgba(118%2c 221%2c 105%2c 1)' offset='1'%3e%3c/stop%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e");
+		background-size: cover;
+		background-repeat: no-repeat;
+		background-position: center center;
 	}
 
-	.header .brand:hover {
-		text-decoration: underline;
+	form {
+		display: flex;
+		flex-direction: column;
+
+		gap: 1rem;
+		width: 100%;
+		max-width: 24rem;
+
+		padding: 1.5rem;
+		border-radius: 2rem;
+
+		background-color: var(--color-background);
 	}
 
-	.hero-wrapper {
-		padding: 0 1rem;
+	header {
+		padding: 0 0.25rem;
 	}
 
-	.hero {
-		text-align: center;
-		padding: 2rem 0;
+	.inputs {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
 	}
 
-	.hero-text {
-		font-family: var(--typescale-headline-medium-font-family-name);
-		font-style: var(--typescale-headline-medium-font-family-style);
-		font-weight: var(--typescale-headline-medium-font-weight);
-		font-size: var(--typescale-headline-medium-font-size);
-		letter-spacing: var(--typescale-headline-medium-letter-spacing);
-		line-height: var(--typescale-headline-medium-line-height);
-		text-transform: var(--typescale-headline-medium-text-transform);
-		text-decoration: var(--typescale-headline-medium-text-decoration);
+	input {
+		font: unset;
+
+		width: 100%;
+		padding: 0.5rem 1.25rem;
+
+		border: 2px solid var(--color-surface-2);
+		border-radius: 2.5rem;
+
+		background-color: var(--color-surface-2);
+
+		transition: border 100ms ease-in-out;
 	}
 
-	.brand-text {
-		max-width: 7rem;
-
-		font-family: var(--typescale-body-large-font-family-name);
-		font-style: var(--typescale-body-large-font-family-style);
-		font-weight: var(--typescale-body-large-font-weight);
-		font-size: var(--typescale-body-large-font-size);
-		letter-spacing: var(--typescale-body-large-letter-spacing);
-		line-height: var(--typescale-body-large-line-height);
-		text-transform: var(--typescale-body-large-text-transform);
-		text-decoration: var(--typescale-body-large-text-decoration);
+	input:hover {
+		border-color: var(--color-surface-5);
+		background-color: var(--color-surface-3);
 	}
 
-	@media (min-width: 480px) {
-		.hero-text {
-			font-family: var(--typescale-headline-large-font-family-name);
-			font-style: var(--typescale-headline-large-font-family-style);
-			font-weight: var(--typescale-headline-large-font-weight);
-			font-size: var(--typescale-headline-large-font-size);
-			letter-spacing: var(--typescale-headline-large-letter-spacing);
-			line-height: var(--typescale-headline-large-line-height);
-			text-transform: var(--typescale-headline-large-text-transform);
-			text-decoration: var(--typescale-headline-large-text-decoration);
-		}
-
-		.brand-text {
-			max-width: unset;
-
-			font-family: var(--typescale-headline-small-font-family-name);
-			font-style: var(--typescale-headline-small-font-family-style);
-			font-weight: var(--typescale-headline-small-font-weight);
-			font-size: var(--typescale-headline-small-font-size);
-			letter-spacing: var(--typescale-headline-small-letter-spacing);
-			line-height: var(--typescale-headline-small-line-height);
-			text-transform: var(--typescale-headline-small-text-transform);
-			text-decoration: var(--typescale-headline-small-text-decoration);
-		}
+	input:focus {
+		outline: none;
+		border-color: var(--color-primary);
 	}
 
-	@media (min-width: 768px) {
-		.hero-text {
-			font-family: var(--typescale-display-small-font-family-name);
-			font-style: var(--typescale-display-small-font-family-style);
-			font-weight: var(--typescale-display-small-font-weight);
-			font-size: var(--typescale-display-small-font-size);
-			letter-spacing: var(--typescale-display-small-letter-spacing);
-			line-height: var(--typescale-display-small-line-height);
-			text-transform: var(--typescale-display-small-text-transform);
-			text-decoration: var(--typescale-display-small-text-decoration);
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.hero-text {
-			font-family: var(--typescale-display-medium-font-family-name);
-			font-style: var(--typescale-display-medium-font-family-style);
-			font-weight: var(--typescale-display-medium-font-weight);
-			font-size: var(--typescale-display-medium-font-size);
-			letter-spacing: var(--typescale-display-medium-letter-spacing);
-			line-height: var(--typescale-display-medium-line-height);
-			text-transform: var(--typescale-display-medium-text-transform);
-			text-decoration: var(--typescale-display-medium-text-decoration);
-		}
+	.buttons {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
 	}
 </style>
