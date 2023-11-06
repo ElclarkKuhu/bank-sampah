@@ -1,0 +1,120 @@
+/**
+ * Authentication
+ * Handles authentication for the application
+ */
+
+import { createClient } from '@libsql/client/web';
+
+if (!process.env.DATABASE_URL) {
+	throw new Error('DATABASE_URL not set');
+}
+
+const TOKEN_EXPIRY = 1000 * 60 * 60 * 24 * 7; // 1 week
+
+const client = createClient({
+	url: process.env.DATABASE_URL,
+	authToken: process.env.DATABASE_AUTH_TOKEN
+});
+
+export type User = {
+	id: number;
+	name: string;
+	email: string;
+	avatar: string;
+	created_at: string;
+	updated_at: string;
+};
+
+export async function login(email: string, password: string) {
+	const result = await client.execute({
+		sql: 'SELECT * FROM users WHERE email = ? AND password = ?',
+		args: [email, password]
+	});
+
+	if (result.rows) {
+		if (result.rows.length !== 0) {
+			const user_id = result.rows[0].id as number;
+			const user_permission = result.rows[0].permission as number;
+			const token = generate_token(user_id, user_permission);
+			return token;
+		}
+	}
+
+	return undefined;
+}
+
+function generate_token(user_id: number, user_permission: number) {
+	const token = Math.random().toString(36).substring(2);
+
+	client.execute({
+		sql: 'INSERT INTO tokens (user_id, token, permissions) VALUES (?, ?, ?)',
+		args: [user_id, token, user_permission]
+	});
+
+	return token;
+}
+
+async function validate_token(token: string) {
+	const result = await client.execute({
+		sql: 'SELECT * FROM tokens WHERE token = ?',
+		args: [token]
+	});
+
+	if (result.rows) {
+		if (result.rows.length !== 0) {
+			const user_id = result.rows[0].user_id as number;
+			const created_at = result.rows[0].created_at as string;
+
+			const token_expiry = new Date(created_at);
+			const current_time = new Date();
+
+			if (current_time.getTime() - token_expiry.getTime() < TOKEN_EXPIRY) {
+				return user_id;
+			} else {
+				invalidate_token(token);
+			}
+		}
+	}
+
+	return undefined;
+}
+
+function invalidate_token(token: string) {
+	client.execute({
+		sql: 'DELETE FROM tokens WHERE token = ?',
+		args: [token]
+	});
+}
+
+export async function get_user_by_token(token: string) {
+	const user_id = await validate_token(token);
+
+	if (user_id) {
+		const result = await client.execute({
+			sql: 'SELECT * FROM users WHERE id = ?',
+			args: [user_id]
+		});
+
+		if (result.rows) {
+			if (result.rows.length !== 0) {
+				return {
+					id: result.rows[0].id as number,
+					name: result.rows[0].name as string,
+					email: result.rows[0].email as string,
+					avatar: result.rows[0].avatar as string,
+					created_at: result.rows[0].created_at as string,
+					updated_at: result.rows[0].updated_at as string
+				} as User;
+			}
+		}
+	}
+
+	return undefined;
+}
+
+export async function logout(token: string) {
+	await client.execute({
+		sql: 'DELETE FROM tokens WHERE token = ?',
+		args: [token]
+	});
+}
