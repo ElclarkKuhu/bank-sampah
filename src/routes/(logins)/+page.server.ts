@@ -31,11 +31,20 @@ export const actions = {
 		const result = await login(email, password);
 		if (result) {
 			const session = result.session;
+			const user = result.user;
 
 			cookies.set('token', session.token, {
 				expires: new Date(session.expires),
 				path: '/',
 				httpOnly: true,
+				sameSite: 'strict',
+				secure: true
+			});
+
+			cookies.set('user_id', user.id.toString(), {
+				expires: new Date(session.expires),
+				path: '/',
+				httpOnly: false,
 				sameSite: 'strict',
 				secure: true
 			});
