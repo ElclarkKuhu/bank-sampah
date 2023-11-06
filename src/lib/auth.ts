@@ -63,7 +63,7 @@ function generate_session(user_id: number, user_permission: number) {
 	const token = Math.random().toString(36).substring(2);
 
 	client.execute({
-		sql: 'INSERT INTO sessions (user_id, token, permissions) VALUES (?, ?, ?)',
+		sql: 'INSERT INTO sessions (user_id, token, permission) VALUES (?, ?, ?)',
 		args: [user_id, token, user_permission]
 	});
 
