@@ -37,7 +37,22 @@ export async function login(email: string, password: string) {
 			const user_id = result.rows[0].id as number;
 			const user_permission = result.rows[0].permission as number;
 			const token = generate_token(user_id, user_permission);
-			return token;
+
+			return {
+				token: {
+					token,
+					expires: Date.now() + TOKEN_EXPIRY
+				},
+				user: {
+					id: result.rows[0].id as number,
+					name: result.rows[0].name as string,
+					email: result.rows[0].email as string,
+					avatar: result.rows[0].avatar as string,
+					permission: result.rows[0].permission as number,
+					created_at: result.rows[0].created_at as string,
+					updated_at: result.rows[0].updated_at as string
+				} as User
+			};
 		}
 	}
 
@@ -103,6 +118,7 @@ export async function get_user_by_token(token: string) {
 					name: result.rows[0].name as string,
 					email: result.rows[0].email as string,
 					avatar: result.rows[0].avatar as string,
+					permission: result.rows[0].permission as number,
 					created_at: result.rows[0].created_at as string,
 					updated_at: result.rows[0].updated_at as string
 				} as User;
