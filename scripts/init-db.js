@@ -40,7 +40,7 @@ async function main() {
 
         INSERT INTO users (name, email, permission, password) VALUES ('Admin', 'bank-sampah@elclark.my.id', 2, 'admin');
 
-        CREATE TABLE IF NOT EXISTS tokens (
+        CREATE TABLE IF NOT EXISTS sessions (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
             user_id INTEGER NOT NULL,
             token VARCHAR(255) NOT NULL UNIQUE,

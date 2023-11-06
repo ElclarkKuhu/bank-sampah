@@ -10,7 +10,7 @@ if (!DATABASE_URL) {
 	throw new Error('DATABASE_URL not set');
 }
 
-const TOKEN_EXPIRY = 1000 * 60 * 60 * 24 * 7; // 1 week
+const SESSION_EXPIRY = 1000 * 60 * 60 * 24 * 7; // 1 week
 
 const client = createClient({
 	url: DATABASE_URL,
@@ -36,12 +36,12 @@ export async function login(email: string, password: string) {
 		if (result.rows.length !== 0) {
 			const user_id = result.rows[0].id as number;
 			const user_permission = result.rows[0].permission as number;
-			const token = generate_token(user_id, user_permission);
+			const token = generate_session(user_id, user_permission);
 
 			return {
-				token: {
+				session: {
 					token,
-					expires: Date.now() + TOKEN_EXPIRY
+					expires: Date.now() + SESSION_EXPIRY
 				},
 				user: {
 					id: result.rows[0].id as number,
@@ -59,11 +59,11 @@ export async function login(email: string, password: string) {
 	return undefined;
 }
 
-function generate_token(user_id: number, user_permission: number) {
+function generate_session(user_id: number, user_permission: number) {
 	const token = Math.random().toString(36).substring(2);
 
 	client.execute({
-		sql: 'INSERT INTO tokens (user_id, token, permissions) VALUES (?, ?, ?)',
+		sql: 'INSERT INTO sessions (user_id, token, permissions) VALUES (?, ?, ?)',
 		args: [user_id, token, user_permission]
 	});
 
@@ -72,7 +72,7 @@ function generate_token(user_id: number, user_permission: number) {
 
 async function validate_token(token: string) {
 	const result = await client.execute({
-		sql: 'SELECT * FROM tokens WHERE token = ?',
+		sql: 'SELECT * FROM sessions WHERE token = ?',
 		args: [token]
 	});
 
@@ -84,7 +84,7 @@ async function validate_token(token: string) {
 			const token_expiry = new Date(created_at);
 			const current_time = new Date();
 
-			if (current_time.getTime() - token_expiry.getTime() < TOKEN_EXPIRY) {
+			if (current_time.getTime() - token_expiry.getTime() < SESSION_EXPIRY) {
 				return user_id;
 			} else {
 				invalidate_token(token);
@@ -131,7 +131,7 @@ export async function get_user_by_token(token: string) {
 
 export async function logout(token: string) {
 	await client.execute({
-		sql: 'DELETE FROM tokens WHERE token = ?',
+		sql: 'DELETE FROM sessions WHERE token = ?',
 		args: [token]
 	});
 }
