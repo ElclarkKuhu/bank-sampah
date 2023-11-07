@@ -24,13 +24,13 @@ export async function load({ cookies }) {
 
 	if (!token) {
 		clear_cookies();
-		throw redirect(302, '/');
+		throw redirect(302, '/login');
 	}
 
 	const session = await validate_token(token);
 	if (!session) {
 		clear_cookies();
-		throw redirect(302, '/');
+		throw redirect(302, '/login');
 	}
 
 	cookies.set('user_id', session.user_id.toString(), {

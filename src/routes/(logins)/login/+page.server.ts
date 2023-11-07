@@ -19,7 +19,7 @@ export const actions = {
 			const user = await get_user_by_token(token);
 
 			if (user) {
-				throw redirect(302, '/home');
+				throw redirect(302, '/');
 			}
 		}
 
@@ -49,7 +49,7 @@ export const actions = {
 				secure: true
 			});
 
-			throw redirect(302, '/home');
+			throw redirect(302, '/');
 		}
 
 		return {
