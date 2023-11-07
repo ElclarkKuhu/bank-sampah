@@ -6,40 +6,40 @@ import { validate_token } from '$lib/auth';
 export async function load({ cookies }) {
 	const token = cookies.get('token');
 
-	if (token) {
-		const session = await validate_token(token);
-		if (session) {
-			if (session.permission < 2) {
-				throw error(403, 'Forbidden');
-			}
+	if (!token) {
+		cookies.set('token', '', {
+			expires: new Date(0),
+			path: '/',
+			httpOnly: true,
+			sameSite: 'strict',
+			secure: true
+		});
 
-			cookies.set('user_id', session.user_id.toString(), {
-				expires: new Date(0),
-				path: '/',
-				httpOnly: false,
-				sameSite: 'strict',
-				secure: true
-			});
-		}
+		cookies.set('user_id', '', {
+			expires: new Date(0),
+			path: '/',
+			httpOnly: false,
+			sameSite: 'strict',
+			secure: true
+		});
+
+		throw redirect(302, '/');
 	}
 
-	cookies.set('token', '', {
-		expires: new Date(0),
-		path: '/',
-		httpOnly: true,
-		sameSite: 'strict',
-		secure: true
-	});
+	const session = await validate_token(token);
+	if (session) {
+		if (session.permission < 2) {
+			throw error(403, 'Forbidden');
+		}
 
-	cookies.set('user_id', '', {
-		expires: new Date(0),
-		path: '/',
-		httpOnly: false,
-		sameSite: 'strict',
-		secure: true
-	});
-
-	throw redirect(302, '/');
+		cookies.set('user_id', session.user_id.toString(), {
+			expires: new Date(0),
+			path: '/',
+			httpOnly: false,
+			sameSite: 'strict',
+			secure: true
+		});
+	}
 
 	return {};
 }
