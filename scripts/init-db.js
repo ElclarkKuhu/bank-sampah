@@ -22,8 +22,8 @@ async function main() {
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-        INSERT INTO permissions (name) VALUES ('User');
-        INSERT INTO permissions (name) VALUES ('Admin');
+        INSERT OR IGNORE INTO permissions (name) VALUES ('User');
+        INSERT OR IGNORE INTO permissions (name) VALUES ('Admin');
 
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -35,10 +35,10 @@ async function main() {
             permission INTEGER NOT NULL DEFAULT 1,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-            FOREIGN KEY (permission) REFERENCES permissions (id)
+            FOREIGN KEY (permission) REFERENCES permissions (id) ON DELETE CASCADE
         );
 
-        INSERT INTO users (name, email, permission, password) VALUES ('Admin', 'bank-sampah@elclark.my.id', 2, 'admin');
+        INSERT OR IGNORE INTO users (name, email, permission, password) VALUES ('Admin', 'admin@elclark.my.id', 2, 'admin');
 
         CREATE TABLE IF NOT EXISTS sessions (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -46,7 +46,7 @@ async function main() {
             token VARCHAR(255) NOT NULL UNIQUE,
             permission INTEGER NOT NULL DEFAULT 1,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-            FOREIGN KEY (user_id) REFERENCES users (id)
+            FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
         );
 
         CREATE TABLE IF NOT EXISTS waste_banks (
@@ -58,9 +58,9 @@ async function main() {
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-	    INSERT INTO waste_banks (name, address, latitude, longitude) VALUES ('Bank Sampah 1', 'Jl. Bank Sampah 1', -6.200000, 106.816666);
-	    INSERT INTO waste_banks (name, address, latitude, longitude) VALUES ('Bank Sampah 2', 'Jl. Bank Sampah 2', -6.200000, 106.816666);
-	    INSERT INTO waste_banks (name, address, latitude, longitude) VALUES ('Bank Sampah 3', 'Jl. Bank Sampah 3', -6.200000, 106.816666);
+	    INSERT OR IGNORE INTO waste_banks (name, address, latitude, longitude) VALUES ('Bank Sampah 1', 'Jl. Bank Sampah 1', -6.200000, 106.816666);
+	    INSERT OR IGNORE INTO waste_banks (name, address, latitude, longitude) VALUES ('Bank Sampah 2', 'Jl. Bank Sampah 2', -6.200000, 106.816666);
+	    INSERT OR IGNORE INTO waste_banks (name, address, latitude, longitude) VALUES ('Bank Sampah 3', 'Jl. Bank Sampah 3', -6.200000, 106.816666);
 
         CREATE TABLE IF NOT EXISTS waste_types (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -69,12 +69,12 @@ async function main() {
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-        INSERT INTO waste_types (name, price) VALUES ('Plastik', 1000);
-	    INSERT INTO waste_types (name, price) VALUES ('Kertas', 500);
-	    INSERT INTO waste_types (name, price) VALUES ('Logam', 2000);
-	    INSERT INTO waste_types (name, price) VALUES ('Kaca', 1500);
-	    INSERT INTO waste_types (name, price) VALUES ('Kain', 500);
-	    INSERT INTO waste_types (name, price) VALUES ('Karet', 500);
+        INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Plastik', 1000);
+	    INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Kertas', 500);
+	    INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Logam', 2000);
+	    INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Kaca', 1500);
+	    INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Kain', 500);
+	    INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Karet', 500);
 
         CREATE TABLE IF NOT EXISTS deposit_requests (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -83,8 +83,8 @@ async function main() {
             weight INTEGER NOT NULL,
             status INTEGER NOT NULL DEFAULT 1,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-            FOREIGN KEY (user_id) REFERENCES users (id),
-            FOREIGN KEY (waste_bank_id) REFERENCES waste_banks (id),
+            FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+            FOREIGN KEY (waste_bank_id) REFERENCES waste_banks (id) ON DELETE CASCADE
         );
         
         CREATE TABLE IF NOT EXISTS deposit_status (
@@ -93,9 +93,9 @@ async function main() {
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-        INSERT INTO deposit_status (name) VALUES ('Menunggu Sampah');
-	    INSERT INTO deposit_status (name) VALUES ('Ditolak');
-	    INSERT INTO deposit_status (name) VALUES ('Diterima');
+        INSERT OR IGNORE INTO deposit_status (name) VALUES ('Menunggu Sampah');
+	    INSERT OR IGNORE INTO deposit_status (name) VALUES ('Ditolak');
+	    INSERT OR IGNORE INTO deposit_status (name) VALUES ('Diterima');
 
         CREATE TABLE IF NOT EXISTS deposit_items (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -103,8 +103,8 @@ async function main() {
             waste_type_id INTEGER NOT NULL,
             weight INTEGER NOT NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-            FOREIGN KEY (deposit_request_id) REFERENCES deposit_requests (id),
-            FOREIGN KEY (waste_type_id) REFERENCES waste_types (id)
+            FOREIGN KEY (deposit_request_id) REFERENCES deposit_requests (id) ON DELETE CASCADE,
+            FOREIGN KEY (waste_type_id) REFERENCES waste_types (id) ON DELETE CASCADE
         );
 
         CREATE TABLE IF NOT EXISTS withdraw_requests (
@@ -114,7 +114,7 @@ async function main() {
             status INTEGER NOT NULL DEFAULT 1,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-            FOREIGN KEY (user_id) REFERENCES users (id)
+            FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
         );
 
         CREATE TABLE IF NOT EXISTS withdraw_status (
@@ -123,10 +123,10 @@ async function main() {
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-        INSERT INTO withdraw_status (name) VALUES ('Menunggu Konfirmasi');
-	    INSERT INTO withdraw_status (name) VALUES ('Diproses');
-	    INSERT INTO withdraw_status (name) VALUES ('Ditolak');
-	    INSERT INTO withdraw_status (name) VALUES ('Selesai');
+        INSERT OR IGNORE INTO withdraw_status (name) VALUES ('Menunggu Konfirmasi');
+	    INSERT OR IGNORE INTO withdraw_status (name) VALUES ('Diproses');
+	    INSERT OR IGNORE INTO withdraw_status (name) VALUES ('Ditolak');
+	    INSERT OR IGNORE INTO withdraw_status (name) VALUES ('Selesai');
 
         CREATE TABLE IF NOT EXISTS withdraw_provider (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -134,12 +134,12 @@ async function main() {
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-        INSERT INTO withdraw_provider (name) VALUES ('OVO');
-	    INSERT INTO withdraw_provider (name) VALUES ('DANA');
-	    INSERT INTO withdraw_provider (name) VALUES ('GOPAY');
-	    INSERT INTO withdraw_provider (name) VALUES ('LINKAJA');
-	    INSERT INTO withdraw_provider (name) VALUES ('SHOPEEPAY');
-	    INSERT INTO withdraw_provider (name) VALUES ('BANK');
+        INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('OVO');
+	    INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('DANA');
+	    INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('GOPAY');
+	    INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('LINKAJA');
+	    INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('SHOPEEPAY');
+	    INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('BANK');
     `);
 
 	console.log('');
