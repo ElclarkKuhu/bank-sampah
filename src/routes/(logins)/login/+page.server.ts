@@ -1,7 +1,7 @@
 import type { Actions } from './$types';
 
 import { redirect } from '@sveltejs/kit';
-import { login, get_user_by_token } from '$lib/auth';
+import { login } from '$lib/auth';
 
 /**
  * Handle the login form.
