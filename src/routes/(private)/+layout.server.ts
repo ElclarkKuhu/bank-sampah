@@ -33,7 +33,7 @@ export async function load({ cookies }) {
 	}
 
 	cookies.set('user_id', session.user_id.toString(), {
-		expires: new Date(0),
+		expires: new Date(session.expires),
 		path: '/',
 		httpOnly: false,
 		sameSite: 'lax',
