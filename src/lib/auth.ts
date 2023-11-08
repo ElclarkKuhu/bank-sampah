@@ -36,7 +36,7 @@ export async function login(email: string, password: string) {
 		if (result.rows.length !== 0) {
 			const user_id = result.rows[0].id as number;
 			const user_permission = result.rows[0].permission as number;
-			const token = generate_session(user_id, user_permission);
+			const token = await generate_session(user_id, user_permission);
 
 			return {
 				session: {
@@ -59,10 +59,10 @@ export async function login(email: string, password: string) {
 	return undefined;
 }
 
-function generate_session(user_id: number, user_permission: number) {
+async function generate_session(user_id: number, user_permission: number) {
 	const token = generate_token(64);
 
-	client.execute({
+	await client.execute({
 		sql: 'INSERT INTO sessions (user_id, token, permission) VALUES (?, ?, ?)',
 		args: [user_id, token, user_permission]
 	});
