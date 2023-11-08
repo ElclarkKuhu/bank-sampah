@@ -7,7 +7,7 @@
 </svelte:head>
 
 <main>
-	<form>
+	<form method="POST">
 		<header>
 			<h1 style="margin: 0;">Hallo!</h1>
 			<p style="margin: 0;">Silahkan mendaftar untuk memulai</p>
