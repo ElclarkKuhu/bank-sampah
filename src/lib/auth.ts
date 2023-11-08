@@ -17,15 +17,6 @@ const client = createClient({
 	authToken: DATABASE_AUTH_TOKEN
 });
 
-export type User = {
-	id: number;
-	name: string;
-	email: string;
-	avatar: string;
-	created_at: string;
-	updated_at: string;
-};
-
 export async function login(email: string, password: string) {
 	const result = await client.execute({
 		sql: 'SELECT * FROM users WHERE email = ? AND password = ?',
@@ -51,7 +42,7 @@ export async function login(email: string, password: string) {
 					permission: result.rows[0].permission as number,
 					created_at: result.rows[0].created_at as string,
 					updated_at: result.rows[0].updated_at as string
-				} as User
+				}
 			};
 		}
 	}
@@ -126,7 +117,7 @@ export async function get_user_by_token(token: string) {
 					permission: result.rows[0].permission as number,
 					created_at: result.rows[0].created_at as string,
 					updated_at: result.rows[0].updated_at as string
-				} as User;
+				};
 			}
 		}
 	}
