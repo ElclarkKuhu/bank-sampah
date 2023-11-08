@@ -71,6 +71,10 @@ export async function register(email: string, name: string, password: string) {
 	return undefined;
 }
 
+export async function logout(token: string) {
+	invalidate_token(token);
+}
+
 async function create_user(email: string, name: string, password: string) {
 	const result = await client.execute({
 		sql: 'INSERT INTO users (email, name, password) VALUES (?, ?, ?)',
@@ -172,13 +176,6 @@ export async function get_user_by_token(token: string) {
 	}
 
 	return undefined;
-}
-
-export async function logout(token: string) {
-	await client.execute({
-		sql: 'DELETE FROM sessions WHERE token = ?',
-		args: [token]
-	});
 }
 
 function generate_token(length = 64) {
