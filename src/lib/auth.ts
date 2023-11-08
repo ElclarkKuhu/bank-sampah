@@ -11,7 +11,6 @@ if (!DATABASE_URL) {
 }
 
 const SESSION_EXPIRY = 1000 * 60 * 60 * 24 * 7; // 1 week
-
 const client = createClient({
 	url: DATABASE_URL,
 	authToken: DATABASE_AUTH_TOKEN
