@@ -26,7 +26,7 @@ export const actions = {
 				expires: new Date(session.expires),
 				path: '/',
 				httpOnly: true,
-				sameSite: 'strict',
+				sameSite: 'lax',
 				secure: true
 			});
 
@@ -34,7 +34,7 @@ export const actions = {
 				expires: new Date(session.expires),
 				path: '/',
 				httpOnly: false,
-				sameSite: 'strict',
+				sameSite: 'lax',
 				secure: true
 			});
 

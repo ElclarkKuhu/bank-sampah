@@ -20,7 +20,7 @@ export async function load({ cookies }) {
 		expires: new Date(0),
 		path: '/',
 		httpOnly: true,
-		sameSite: 'strict',
+		sameSite: 'lax',
 		secure: true
 	});
 
@@ -28,7 +28,7 @@ export async function load({ cookies }) {
 		expires: new Date(0),
 		path: '/',
 		httpOnly: false,
-		sameSite: 'strict',
+		sameSite: 'lax',
 		secure: true
 	});
 
