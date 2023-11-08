@@ -12,17 +12,6 @@ import { login, get_user_by_token } from '$lib/auth';
  */
 export const actions = {
 	default: async ({ cookies, request }) => {
-		const token = cookies.get('token');
-
-		if (token) {
-			console.log('token', token);
-			const user = await get_user_by_token(token);
-
-			if (user) {
-				throw redirect(302, '/');
-			}
-		}
-
 		const data = await request.formData();
 
 		const email = data.get('email') as string;
