@@ -29,6 +29,11 @@
 	background-color: var(--color-surface-5);
 }
 
+.button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
 .button.primary {
 	font-weight: 500;
 	background-color: var(--color-primary);
