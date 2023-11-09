@@ -1,13 +1,16 @@
 <script lang="ts">
 	import '$styles/button.css';
+
 	import * as validate from '$lib/validation';
 
 	export let form;
 
-	let email: string;
-	let name: string;
-	let password: string;
-	let confirm_password: string;
+	let email = '';
+	let name = '';
+	let password = '';
+	let confirm_password = '';
+
+	let invalid = false;
 
 	function validate_inputs() {
 		try {
@@ -20,9 +23,11 @@
 				}
 			}
 
-			form = { error: undefined };
+			form = { error: '' };
+			invalid = false;
 		} catch (error) {
 			form = { error };
+			invalid = true;
 		}
 	}
 </script>
@@ -76,7 +81,9 @@
 			</div>
 		{/if}
 		<div class="buttons">
-			<button class="button primary" style="width: 100%;" type="submit">Daftar</button>
+			<button class="button primary" style="width: 100%;" type="submit" disabled={invalid}
+				>Daftar</button
+			>
 			<a class="button" style="width: 100%;" href="/">Masuk</a>
 		</div>
 	</form>
