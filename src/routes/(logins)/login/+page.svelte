@@ -1,6 +1,28 @@
-<script>
+<script lang="ts">
 	import '$styles/link.css';
 	import '$styles/button.css';
+
+	import * as validate from '$lib/validation';
+
+	export let form;
+
+	let email = '';
+	let password = '';
+
+	let invalid = false;
+
+	function validate_input() {
+		try {
+			if (email) validate.email(email);
+			if (password) validate.password(password);
+
+			form = { error: '' };
+			invalid = false;
+		} catch (error: any) {
+			form = { error };
+			invalid = true;
+		}
+	}
 </script>
 
 <svelte:head>
@@ -14,11 +36,32 @@
 			<p style="margin: 0;">Silahkan masuk untuk melanjutkan</p>
 		</header>
 		<div class="inputs">
-			<input type="email" name="email" placeholder="Email" />
-			<input type="password" name="password" placeholder="Password" />
+			<input
+				type="email"
+				name="email"
+				placeholder="Email"
+				on:change={validate_input}
+				bind:value={email}
+				required
+			/>
+			<input
+				type="password"
+				name="password"
+				placeholder="Password"
+				on:change={validate_input}
+				bind:value={password}
+				required
+			/>
 		</div>
+		{#if form?.error}
+			<div class="error text-label-medium">
+				{form.error}
+			</div>
+		{/if}
 		<div class="buttons">
-			<button class="button primary" style="width: 100%;" type="submit">Masuk</button>
+			<button class="button primary" style="width: 100%;" type="submit" disabled={invalid}
+				>Masuk</button
+			>
 			<a class="button" style="width: 100%;" href="/register">Daftar</a>
 			<a class="link" style="margin: 0; text-align: center;" href="/forgot">Lupa password?</a>
 		</div>
@@ -95,5 +138,10 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
+	}
+
+	.error {
+		text-align: center;
+		color: var(--color-error);
 	}
 </style>

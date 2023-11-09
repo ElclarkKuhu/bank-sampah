@@ -1,6 +1,6 @@
 import type { Actions } from './$types';
 
-import { redirect } from '@sveltejs/kit';
+import { redirect, fail } from '@sveltejs/kit';
 import { login } from '$lib/auth';
 
 /**
@@ -41,9 +41,6 @@ export const actions = {
 			throw redirect(302, '/');
 		}
 
-		return {
-			status: 401,
-			message: 'Invalid email or password'
-		};
+		return fail(400, { error: 'Email atau password salah' });
 	}
 } satisfies Actions;
