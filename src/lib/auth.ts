@@ -47,54 +47,42 @@ export async function login(email: string, password: string) {
 }
 
 export async function register(email: string, name: string, password: string) {
-	const result = await client.execute({
-		sql: 'SELECT * FROM users WHERE email = ?',
-		args: [email]
-	});
-
-	if (result.rows) {
-		if (result.rows.length === 0) {
-			const user = await create_user(email, name, password);
-
-			if (user) {
-				const session = await generate_session(user.id, user.permission);
-
-				return {
-					session,
-					user
-				};
+	const result = await client
+		.execute({
+			sql: 'INSERT INTO users (email, name, password) VALUES (?, ?, ?)',
+			args: [email, name, password]
+		})
+		.catch((error: any) => {
+			if (error.code === 'SQLITE_CONSTRAINT') {
+				throw new Error('Email telah terdaftar');
+			} else {
+				throw error;
 			}
-		}
-	}
+		});
 
-	return undefined;
+	const id = result.lastInsertRowid as number | undefined;
+	if (!id) throw new Error('Gagal membuat akun');
+
+	const user = {
+		id,
+		name,
+		email,
+		avatar: undefined,
+		permission: 1,
+		created_at: Date.now().toString(),
+		updated_at: Date.now().toString()
+	};
+
+	const session = await generate_session(user.id, user.permission);
+
+	return {
+		session,
+		user
+	};
 }
 
 export async function logout(token: string) {
 	invalidate_token(token);
-}
-
-async function create_user(email: string, name: string, password: string) {
-	const result = await client.execute({
-		sql: 'INSERT INTO users (email, name, password) VALUES (?, ?, ?)',
-		args: [email, name, password]
-	});
-
-	const id = result.lastInsertRowid as number | undefined;
-
-	if (id) {
-		return {
-			id,
-			name,
-			email,
-			avatar: undefined,
-			permission: 1,
-			created_at: Date.now().toString(),
-			updated_at: Date.now().toString()
-		};
-	}
-
-	return undefined;
 }
 
 async function generate_session(user_id: number, user_permission: number) {
