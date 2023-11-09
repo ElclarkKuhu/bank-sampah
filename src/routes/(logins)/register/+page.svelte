@@ -1,5 +1,30 @@
-<script>
+<script lang="ts">
 	import '$styles/button.css';
+	import * as validate from '$lib/validation';
+
+	export let form;
+
+	let email: string;
+	let name: string;
+	let password: string;
+	let confirm_password: string;
+
+	function validate_inputs() {
+		try {
+			if (email) validate.email(email);
+			if (name) validate.name(name);
+			if (password) validate.password(password);
+			if (password && confirm_password) {
+				if (password !== confirm_password) {
+					throw 'Password tidak sama';
+				}
+			}
+
+			form = { error: undefined };
+		} catch (error) {
+			form = { error };
+		}
+	}
 </script>
 
 <svelte:head>
@@ -13,11 +38,43 @@
 			<p style="margin: 0;">Silahkan mendaftar untuk memulai</p>
 		</header>
 		<div class="inputs">
-			<input type="email" name="email" placeholder="Email" />
-			<input type="text" name="name" placeholder="Nama" />
-			<input type="password" name="password" placeholder="Password" />
-			<input type="password" placeholder="Konfirmasi Password" />
+			<input
+				type="email"
+				name="email"
+				placeholder="Email"
+				bind:value={email}
+				on:change={validate_inputs}
+				required
+			/>
+			<input
+				type="text"
+				name="name"
+				placeholder="Nama"
+				bind:value={name}
+				on:change={validate_inputs}
+				required
+			/>
+			<input
+				type="password"
+				name="password"
+				placeholder="Password"
+				bind:value={password}
+				on:change={validate_inputs}
+				required
+			/>
+			<input
+				type="password"
+				placeholder="Konfirmasi Password"
+				bind:value={confirm_password}
+				on:change={validate_inputs}
+				required
+			/>
 		</div>
+		{#if form?.error}
+			<div class="error text-label-medium">
+				{form.error}
+			</div>
+		{/if}
 		<div class="buttons">
 			<button class="button primary" style="width: 100%;" type="submit">Daftar</button>
 			<a class="button" style="width: 100%;" href="/">Masuk</a>
@@ -94,5 +151,10 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
+	}
+
+	.error {
+		text-align: center;
+		color: var(--color-error);
 	}
 </style>
