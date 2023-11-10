@@ -42,7 +42,7 @@ export const actions = {
 					secure: true
 				});
 
-				throw redirect(302, '/');
+				throw redirect(302, '/home');
 			}
 		} catch (error: any) {
 			return fail(400, { error: error.message });

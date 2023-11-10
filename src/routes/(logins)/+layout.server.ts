@@ -12,7 +12,7 @@ export async function load({ cookies }) {
 	if (token) {
 		const session = await validate_token(token);
 		if (session) {
-			throw redirect(302, '/');
+			throw redirect(302, '/home');
 		}
 	}
 
