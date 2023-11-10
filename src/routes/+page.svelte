@@ -1,3 +1,15 @@
+<script lang="ts">
+	import '$styles/button.css';
+</script>
+
+<svelte:head>
+	<title>Bank Sampah</title>
+	<meta
+		name="description"
+		content="Selamat datang di Bank Sampah! Temukan solusi inovatif kami untuk pengelolaan sampah yang berkelanjutan. Bergabunglah dan bantu ciptakan lingkungan bersih, hijau, dan berkelanjutan. Daur ulang untuk masa depan yang lebih baik!"
+	/>
+</svelte:head>
+
 <header>
 	<div class="header container center">
 		<div class="left">
@@ -41,12 +53,14 @@
 	header {
 		padding: 0 1rem;
 	}
+
 	.header {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 		padding: 1rem 0;
 	}
+
 	.header .brand {
 		display: flex;
 		align-items: center;
@@ -54,47 +68,20 @@
 		color: unset;
 		text-decoration: none;
 	}
+
 	.header .brand:hover {
 		text-decoration: underline;
 	}
+
 	.hero-wrapper {
 		padding: 0 1rem;
 	}
+
 	.hero {
 		text-align: center;
 		padding: 2rem 0;
 	}
-	.button {
-		display: inline-flex;
-		align-items: center;
-		justify-content: flex-start;
-		font: unset;
-		color: unset;
-		border: unset;
-		text-decoration: none;
-		width: max-content;
-		height: max-content;
-		padding: 0.5rem 1.5rem;
-		border-radius: 2.5rem;
-		background-color: var(--color-surface-2);
-		cursor: pointer;
-		transition: all 100ms ease-in-out;
-	}
-	.button:hover {
-		background-color: var(--color-surface-5);
-	}
-	.button:focus {
-		outline: none;
-		background-color: var(--color-surface-5);
-	}
-	.button.primary {
-		font-weight: 500;
-		background-color: var(--color-primary);
-		color: var(--color-on-primary);
-	}
-	.button.primary:hover {
-		opacity: 0.85;
-	}
+
 	.hero-text {
 		font-family: var(--typescale-headline-medium-font-family-name);
 		font-style: var(--typescale-headline-medium-font-family-style);
@@ -105,6 +92,7 @@
 		text-transform: var(--typescale-headline-medium-text-transform);
 		text-decoration: var(--typescale-headline-medium-text-decoration);
 	}
+
 	@media (min-width: 480px) {
 		.hero-text {
 			font-family: var(--typescale-headline-large-font-family-name);
@@ -117,6 +105,7 @@
 			text-decoration: var(--typescale-headline-large-text-decoration);
 		}
 	}
+
 	@media (min-width: 768px) {
 		.hero-text {
 			font-family: var(--typescale-display-small-font-family-name);
@@ -129,6 +118,7 @@
 			text-decoration: var(--typescale-display-small-text-decoration);
 		}
 	}
+
 	@media (min-width: 1024px) {
 		.hero-text {
 			font-family: var(--typescale-display-medium-font-family-name);
