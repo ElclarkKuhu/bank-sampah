@@ -3,7 +3,7 @@
 	"short_name": "Bank Sampah",
 	"theme_color": "#006e0c",
 	"background_color": "#fcfdf6",
-	"display": "fullscreen",
+	"display": "standalone",
 	"orientation": "portrait",
 	"scope": "/",
 	"start_url": "/home",
