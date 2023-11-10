@@ -7,14 +7,11 @@
 	export let form;
 
 	let email = '';
-	let password = '';
-
 	let invalid = false;
 
 	function validate_input() {
 		try {
 			if (email) validate.email(email);
-			if (password) validate.password(password);
 
 			form = { error: '' };
 			invalid = false;
@@ -44,14 +41,7 @@
 				bind:value={email}
 				required
 			/>
-			<input
-				type="password"
-				name="password"
-				placeholder="Password"
-				on:change={validate_input}
-				bind:value={password}
-				required
-			/>
+			<input type="password" name="password" placeholder="Password" required />
 		</div>
 		{#if form?.error}
 			<div class="error text-label-medium">
