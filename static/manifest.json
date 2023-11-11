@@ -5,8 +5,8 @@
 	"background_color": "#fcfdf6",
 	"display": "standalone",
 	"orientation": "portrait",
-	"scope": "/",
-	"start_url": "/home",
+	"scope": "/app",
+	"start_url": "/app",
 	"icons": [
 		{
 			"src": "images/icons/maskable_icon_x48.png",
