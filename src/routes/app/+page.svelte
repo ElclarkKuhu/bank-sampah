@@ -8,26 +8,40 @@
 	const default_avatar = 'https://avatars.githubusercontent.com/u/56132780?v=4';
 
 	onMount(async () => {
-		navigator.geolocation.getCurrentPosition((pos) => {
-			const { latitude, longitude, accuracy } = pos.coords;
-			console.log(latitude, longitude, accuracy);
-			fetch(
-				`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`,
-				{
-					headers: {
-						'Accept-Language': 'id'
-					}
-				}
-			)
-				.then((res) => res.json())
-				.then((res) => {
-					location = res.display_name;
-					console.log(res);
-				})
-				.catch((err) => {
-					console.error(err);
-				});
+		navigator.geolocation.getCurrentPosition(location_aquired, location_error, {
+			enableHighAccuracy: true
 		});
+
+		async function location_aquired(position: GeolocationPosition) {
+			const { latitude, longitude } = position.coords;
+			console.log(position);
+
+			const url = new URL('https://nominatim.openstreetmap.org/reverse');
+			url.searchParams.set('format', 'json');
+			url.searchParams.set('lat', latitude.toString());
+			url.searchParams.set('lon', longitude.toString());
+
+			const response = await fetch(url.href, {
+				headers: {
+					'Accept-Language': 'id'
+				}
+			});
+
+			if (!response.ok) {
+				location = 'Lokasi tidak ditemukan';
+				return;
+			}
+
+			const data = await response.json();
+			console.log(data);
+
+			location = data.display_name;
+		}
+
+		function location_error(err: GeolocationPositionError) {
+			console.error(err);
+			location = 'Lokasi tidak ditemukan';
+		}
 	});
 </script>
 
