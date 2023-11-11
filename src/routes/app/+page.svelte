@@ -1,10 +1,29 @@
 <script lang="ts">
 	import '$styles/button.css';
+	import { onMount } from 'svelte';
 
 	export let data;
 
-	let location = 'Jl. Raya Bogor, Depok, Jawa Barat 16424';
+	let location = 'Mengambil lokasi...';
 	const default_avatar = 'https://avatars.githubusercontent.com/u/56132780?v=4';
+
+	onMount(async () => {
+		navigator.geolocation.getCurrentPosition((pos) => {
+			const { latitude, longitude, accuracy } = pos.coords;
+			console.log(latitude, longitude, accuracy);
+			fetch(
+				`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`
+			)
+				.then((res) => res.json())
+				.then((res) => {
+					location = res.display_name;
+					console.log(res);
+				})
+				.catch((err) => {
+					console.error(err);
+				});
+		});
+	});
 </script>
 
 <link
