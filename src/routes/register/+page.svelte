@@ -84,7 +84,7 @@
 			<button class="button primary" style="width: 100%;" type="submit" disabled={invalid}
 				>Daftar</button
 			>
-			<a class="button" style="width: 100%;" href="/">Masuk</a>
+			<a class="button" style="width: 100%;" href="/login">Masuk</a>
 		</div>
 	</form>
 </main>

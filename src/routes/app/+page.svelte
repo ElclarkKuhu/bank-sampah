@@ -1,9 +1,10 @@
 <script lang="ts">
 	import '$styles/button.css';
 
-	let name = 'Elclark';
-	let avatar = 'https://avatars.githubusercontent.com/u/56132780?v=4';
+	export let data;
+
 	let location = 'Jl. Raya Bogor, Depok, Jawa Barat 16424';
+	const default_avatar = 'https://avatars.githubusercontent.com/u/56132780?v=4';
 </script>
 
 <link
@@ -16,11 +17,11 @@
 		<div class="header">
 			<div class="left">
 				<span class="text-label-medium">Saldo Anda</span>
-				<h1 class="text-headline-medium" style="margin: 0;">Rp100.000</h1>
+				<h1 class="text-headline-medium" style="margin: 0;">Rp{data.credits}</h1>
 			</div>
 			<div class="right">
-				<a class="profile" href="/profile">
-					<img src={avatar} alt={`Foto profil ${name}`} />
+				<a class="profile" href="/app/profile">
+					<img src={data.avatar || default_avatar} alt={`Foto profil ${data.name.split(' ')[0]}`} />
 				</a>
 			</div>
 		</div>
@@ -34,8 +35,8 @@
 			</button>
 
 			<div class="action-buttons">
-				<a class="button primary" href="/deposit">Setor</a>
-				<a class="button" href="/withdraw">Tarik</a>
+				<a class="button primary" href="/app/deposit">Setor</a>
+				<a class="button" href="/app/withdraw">Tarik</a>
 			</div>
 		</div>
 	</div>

@@ -20,7 +20,6 @@ export const actions = {
 		const result = await login(email, password);
 		if (result) {
 			const session = result.session;
-			const user = result.user;
 
 			cookies.set('token', session.token, {
 				expires: new Date(session.expires),
@@ -30,15 +29,7 @@ export const actions = {
 				secure: true
 			});
 
-			cookies.set('user_id', user.id.toString(), {
-				expires: new Date(session.expires),
-				path: '/',
-				httpOnly: false,
-				sameSite: 'lax',
-				secure: true
-			});
-
-			throw redirect(302, '/home');
+			throw redirect(302, '/app');
 		}
 
 		return fail(400, { error: 'Email atau password salah' });

@@ -142,23 +142,30 @@ export async function get_user_by_token(token: string) {
 	const session = await validate_token(token);
 
 	if (session) {
-		const result = await client.execute({
-			sql: 'SELECT * FROM users WHERE id = ?',
-			args: [session.user_id]
-		});
+		return get_user_by_id(session.user_id);
+	}
 
-		if (result.rows) {
-			if (result.rows.length !== 0) {
-				return {
-					id: result.rows[0].id as number,
-					name: result.rows[0].name as string,
-					email: result.rows[0].email as string,
-					avatar: result.rows[0].avatar as string,
-					permission: result.rows[0].permission as number,
-					created_at: result.rows[0].created_at as string,
-					updated_at: result.rows[0].updated_at as string
-				};
-			}
+	return undefined;
+}
+
+export async function get_user_by_id(id: number) {
+	const result = await client.execute({
+		sql: 'SELECT * FROM users WHERE id = ?',
+		args: [id]
+	});
+
+	if (result.rows) {
+		if (result.rows.length !== 0) {
+			return {
+				id: result.rows[0].id as number,
+				name: result.rows[0].name as string,
+				email: result.rows[0].email as string,
+				avatar: result.rows[0].avatar as string,
+				credits: result.rows[0].credits as number,
+				permission: result.rows[0].permission as number,
+				created_at: result.rows[0].created_at as string,
+				updated_at: result.rows[0].updated_at as string
+			};
 		}
 	}
 

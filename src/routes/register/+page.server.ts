@@ -34,15 +34,7 @@ export const actions = {
 					secure: true
 				});
 
-				cookies.set('user_id', user.id.toString(), {
-					expires: new Date(session.expires),
-					path: '/',
-					httpOnly: false,
-					sameSite: 'lax',
-					secure: true
-				});
-
-				throw redirect(302, '/home');
+				throw redirect(302, '/app');
 			}
 		} catch (error: any) {
 			return fail(400, { error: error.message });
