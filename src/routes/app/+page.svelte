@@ -12,7 +12,12 @@
 			const { latitude, longitude, accuracy } = pos.coords;
 			console.log(latitude, longitude, accuracy);
 			fetch(
-				`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`
+				`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`,
+				{
+					headers: {
+						'Accept-Language': 'id'
+					}
+				}
 			)
 				.then((res) => res.json())
 				.then((res) => {
