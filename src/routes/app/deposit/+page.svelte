@@ -1,7 +1,6 @@
 <svelte:head>
 	<title>Setor - Bank Sampah</title>
-	<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-	<meta name="theme-color" content="#003a03" media="(prefers-color-scheme: dark)" />
+	<meta name="theme-color" content="var(--color-on-primary)" />
 </svelte:head>
 
 <header>

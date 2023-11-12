@@ -8,8 +8,7 @@
 		name="description"
 		content="Selamat datang di Bank Sampah! Temukan solusi inovatif kami untuk pengelolaan sampah yang berkelanjutan. Bergabunglah dan bantu ciptakan lingkungan bersih, hijau, dan berkelanjutan. Daur ulang untuk masa depan yang lebih baik!"
 	/>
-	<meta name="theme-color" content="#fcfdf6" media="(prefers-color-scheme: light)" />
-	<meta name="theme-color" content="#1a1c19" media="(prefers-color-scheme: dark)" />
+	<meta name="theme-color" content="var(--color-background)" />
 </svelte:head>
 
 <header>
