@@ -24,7 +24,8 @@
 
 <svelte:head>
 	<title>Bank Sampah - Masuk</title>
-	<meta name="theme-color" content="var(--color-on-primary)" />
+	<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+	<meta name="theme-color" content="#003a03" media="(prefers-color-scheme: dark)" />
 </svelte:head>
 
 <main>

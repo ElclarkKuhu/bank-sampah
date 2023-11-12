@@ -46,7 +46,8 @@
 
 <svelte:head>
 	<title>Beranda - Bank Sampah</title>
-	<meta name="theme-color" content="var(--color-background)" />
+	<meta name="theme-color" content="#fcfdf6" media="(prefers-color-scheme: light)" />
+	<meta name="theme-color" content="#1a1c19" media="(prefers-color-scheme: dark)" />
 </svelte:head>
 
 <div class="container center">
