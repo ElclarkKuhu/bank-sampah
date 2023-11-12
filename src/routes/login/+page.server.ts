@@ -11,7 +11,7 @@ import { login } from '$lib/auth';
  * If they aren't, show the login page with an error message.
  */
 export const actions = {
-	default: async ({ cookies, request }) => {
+	default: async ({ cookies, request, url }) => {
 		const data = await request.formData();
 
 		const email = data.get('email') as string;
@@ -28,6 +28,13 @@ export const actions = {
 				sameSite: 'lax',
 				secure: true
 			});
+
+			const referer = url.searchParams.get('referer');
+			if (referer) {
+				// Hopefully this is safe enough?
+				const sterile_referer = referer.replace('https://', '').replace('http://', '');
+				throw redirect(302, sterile_referer);
+			}
 
 			throw redirect(302, '/app');
 		}

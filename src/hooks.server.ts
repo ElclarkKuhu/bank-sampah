@@ -10,20 +10,22 @@ export const handle: Handle = async ({ event, resolve }) => {
 		const token = event.cookies.get('token');
 
 		if (!token) {
+			const referer = event.url.pathname;
 			return new Response(undefined, {
 				status: 302,
 				headers: {
-					location: '/login'
+					location: `/login?referer=${referer}`
 				}
 			});
 		}
 
 		const session = await validate_token(token);
 		if (!session) {
+			const referer = event.url.pathname;
 			return new Response(undefined, {
 				status: 302,
 				headers: {
-					location: '/login'
+					location: `/login?referer=${referer}`
 				}
 			});
 		}
