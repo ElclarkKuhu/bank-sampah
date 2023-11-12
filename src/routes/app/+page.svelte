@@ -57,7 +57,7 @@
 	<header>
 		<div class="header">
 			<div class="left">
-				<span class="text-label-medium">Saldo Anda</span>
+				<span class="text-label-medium">Saldo</span>
 				<h1 class="text-headline-medium" style="margin: 0;">Rp{data.credits}</h1>
 			</div>
 			<div class="right">
