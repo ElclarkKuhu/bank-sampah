@@ -24,7 +24,6 @@ export const actions = {
 			const result = await register(email, name, password);
 			if (result) {
 				const session = result.session;
-				const user = result.user;
 
 				cookies.set('token', session.token, {
 					expires: new Date(session.expires),

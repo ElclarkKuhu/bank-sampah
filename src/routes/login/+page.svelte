@@ -49,9 +49,9 @@
 			</div>
 		{/if}
 		<div class="buttons">
-			<button class="button primary" style="width: 100%;" type="submit" disabled={invalid}
-				>Masuk</button
-			>
+			<button class="button primary" style="width: 100%;" type="submit" disabled={invalid}>
+				Masuk
+			</button>
 			<a class="button" style="width: 100%;" href="/register">Daftar</a>
 			<a class="link" style="margin: 0; text-align: center;" href="/forgot">Lupa password?</a>
 		</div>
