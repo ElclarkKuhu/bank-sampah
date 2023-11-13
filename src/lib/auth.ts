@@ -3,18 +3,9 @@
  * Handles authentication for the application
  */
 
-import { createClient } from '@libsql/client/web';
-import { DATABASE_URL, DATABASE_AUTH_TOKEN } from '$env/static/private';
-
-if (!DATABASE_URL) {
-	throw new Error('DATABASE_URL not set');
-}
+import { client } from './data';
 
 const SESSION_EXPIRY = 1000 * 60 * 60 * 24 * 7; // 1 week
-const client = createClient({
-	url: DATABASE_URL,
-	authToken: DATABASE_AUTH_TOKEN
-});
 
 export async function login(email: string, password: string) {
 	const result = await client.execute({
