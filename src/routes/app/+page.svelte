@@ -4,43 +4,13 @@
 
 	export let data;
 
-	let location = 'Mengambil lokasi...';
+	let location = 'Dinas Lingkungan Hidup Minahasa';
 
 	// const maps_api_key = 'AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8';
 	const default_avatar = 'https://avatars.githubusercontent.com/u/56132780?v=4';
 
 	onMount(async () => {
-		navigator.geolocation.getCurrentPosition(location_aquired, location_error, {
-			enableHighAccuracy: true
-		});
-
-		async function location_aquired(position: GeolocationPosition) {
-			const { latitude, longitude } = position.coords;
-
-			const url = new URL('https://nominatim.openstreetmap.org/reverse');
-			url.searchParams.set('format', 'json');
-			url.searchParams.set('lat', latitude.toString());
-			url.searchParams.set('lon', longitude.toString());
-
-			const response = await fetch(url.href, {
-				headers: {
-					'Accept-Language': 'id'
-				}
-			});
-
-			if (!response.ok) {
-				location = 'Lokasi tidak ditemukan';
-				return;
-			}
-
-			const data = await response.json();
-			location = data.display_name;
-		}
-
-		function location_error(err: GeolocationPositionError) {
-			console.error(err);
-			location = 'Lokasi tidak ditemukan';
-		}
+		// TODO: Get User Selected Location
 	});
 </script>
 
@@ -65,14 +35,14 @@
 
 	<div class="action-menu-container">
 		<div class="action-menu">
-			<button class="button location-bar">
+			<a class="button location-bar" href="/app/location">
 				<svg height="24" width="24" fill="currentColor" viewBox="0 -960 960 960">
 					<path
-						d="M480-188q121-106 183.5-199T726-555q0-105-71.5-178.5T480-807q-103 0-174.5 73.5T234-555q0 75 62.5 167.5T480-188Zm0 108q-18 0-35.5-6T412-105q-72-65-125.5-124.5t-88.5-115q-35-55.5-52.5-108T128-555q0-149 103-253.5T480-913q146 0 249 104.5T832-555q0 50-17.5 102.5t-52.5 108q-35 55.5-88.5 115T548-105q-15 13-32.5 19T480-80Zm0-480Zm0 90q37 0 63.5-26.5T570-560q0-37-26.5-63.5T480-650q-37 0-63.5 26.5T390-560q0 37 26.5 63.5T480-470Z"
+						d="M200-826.001h560q22.087 0 37.544 15.456 15.457 15.457 15.457 37.544 0 22.088-15.457 37.544Q782.087-720 760-720H200q-22.087 0-37.544-15.457-15.457-15.456-15.457-37.544 0-22.087 15.457-37.544 15.457-15.456 37.544-15.456Zm0 692.002q-22.087 0-37.544-15.456-15.457-15.457-15.457-37.544v-187h-3.043q-24.652 0-39.479-18.456-14.826-18.457-9.695-42.544l43.391-203.392q4.131-18.522 18.522-30.065Q171.087-680 189.609-680h580.782q18.522 0 32.914 11.544 14.391 11.543 18.522 30.065l43.391 203.392q5.131 24.087-9.695 42.544-14.827 18.456-39.479 18.456h-3.043v187q0 22.087-15.457 37.544-15.457 15.456-37.544 15.456-22.087 0-37.544-15.456-15.457-15.457-15.457-37.544v-187H573.001v187q0 22.087-15.457 37.544-15.457 15.456-37.544 15.456H200ZM253.001-240h213.998v-133.999H253.001V-240Zm-39.696-240h533.39-533.39Zm0 0h533.39l-19.478-93.999H232.783L213.305-480Z"
 					/>
 				</svg>
 				<span class="location-text">{location}</span>
-			</button>
+			</a>
 
 			<div class="action-buttons">
 				<a class="button primary" href="/app/deposit">Setor</a>
@@ -113,7 +83,7 @@
 				<div class="transaction-icon">
 					<svg height="24" width="24" fill="currentColor" viewBox="0 -960 960 960">
 						<path
-							d="M426.999-615.911 253.044-441.956q-15.957 15.957-37.609 15.739-21.653-.217-37.609-16.174-14.957-15.957-15.175-37.609-.217-21.652 15.74-37.609l264-264q7.696-7.696 17.522-11.609 9.826-3.913 20.087-3.913t20.087 3.913q9.826 3.913 17.522 11.609l264.565 264.565q15.522 15.522 15.522 37.109 0 21.587-15.522 37.544-15.956 15.957-37.826 15.957t-37.827-15.957l-173.52-173.52v422.129q0 22.087-15.457 37.544-15.457 15.456-37.544 15.456-22.087 0-37.544-15.456-15.457-15.457-15.457-37.544v-422.129Z"
+							d="M480-509.912 333.044-362.956Q318.087-347.999 296-347.999q-22.087 0-37.044-14.957-14.957-14.957-14.957-37.044 0-22.087 14.957-37.044l183.435-183.435q15.957-15.956 37.609-15.956t37.609 15.956l183.435 183.435q14.957 14.957 14.957 37.044 0 22.087-14.957 37.044-14.957 14.957-37.044 14.957-22.087 0-37.044-14.957L480-509.912Z"
 						/>
 					</svg>
 				</div>
@@ -138,7 +108,7 @@
 				<div class="transaction-icon">
 					<svg height="24" width="24" fill="currentColor" viewBox="0 -960 960 960">
 						<path
-							d="M426.999-615.911 253.044-441.956q-15.957 15.957-37.609 15.739-21.653-.217-37.609-16.174-14.957-15.957-15.175-37.609-.217-21.652 15.74-37.609l264-264q7.696-7.696 17.522-11.609 9.826-3.913 20.087-3.913t20.087 3.913q9.826 3.913 17.522 11.609l264.565 264.565q15.522 15.522 15.522 37.109 0 21.587-15.522 37.544-15.956 15.957-37.826 15.957t-37.827-15.957l-173.52-173.52v422.129q0 22.087-15.457 37.544-15.457 15.456-37.544 15.456-22.087 0-37.544-15.456-15.457-15.457-15.457-37.544v-422.129Z"
+							d="M480-509.912 333.044-362.956Q318.087-347.999 296-347.999q-22.087 0-37.044-14.957-14.957-14.957-14.957-37.044 0-22.087 14.957-37.044l183.435-183.435q15.957-15.956 37.609-15.956t37.609 15.956l183.435 183.435q14.957 14.957 14.957 37.044 0 22.087-14.957 37.044-14.957 14.957-37.044 14.957-22.087 0-37.044-14.957L480-509.912Z"
 						/>
 					</svg>
 				</div>
