@@ -52,15 +52,15 @@ async function main() {
         CREATE TABLE IF NOT EXISTS waste_banks (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
             name varchar(255) NOT NULL UNIQUE,
+            phone varchar(64) NOT NULL,
             address TEXT NOT NULL,
+            place_id TEXT NOT NULL,
             latitude FLOAT NOT NULL,
             longitude FLOAT NOT NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-	    INSERT OR IGNORE INTO waste_banks (name, address, latitude, longitude) VALUES ('Bank Sampah 1', 'Jl. Bank Sampah 1', -6.200000, 106.816666);
-	    INSERT OR IGNORE INTO waste_banks (name, address, latitude, longitude) VALUES ('Bank Sampah 2', 'Jl. Bank Sampah 2', -6.200000, 106.816666);
-	    INSERT OR IGNORE INTO waste_banks (name, address, latitude, longitude) VALUES ('Bank Sampah 3', 'Jl. Bank Sampah 3', -6.200000, 106.816666);
+        INSERT OR IGNORE INTO waste_banks (name, address, phone, place_id, latitude, longitude) VALUES ('Dinas Lingkungan Hidup Minahasa', 'Jl. Timou Tou No. 11A, Kel. Sasaran, Kec. Tondano Utara, 95651', '+62431323688', '8W96+448', 1.3177907, 124.9103391);
 
         CREATE TABLE IF NOT EXISTS waste_types (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -134,12 +134,8 @@ async function main() {
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-        INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('OVO');
-	    INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('DANA');
-	    INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('GOPAY');
-	    INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('LINKAJA');
-	    INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('SHOPEEPAY');
-	    INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('BANK');
+	    INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('Transfer Bank');
+        INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('Ambil di Tempat');
     `);
 
 	console.log('');
