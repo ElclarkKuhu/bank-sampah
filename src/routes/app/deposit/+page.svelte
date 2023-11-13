@@ -1,3 +1,7 @@
+<script lang="ts">
+	import '$styles/button.css';
+</script>
+
 <svelte:head>
 	<title>Setor - Bank Sampah</title>
 	<meta name="theme-color" content="var(--color-on-primary)" />
@@ -17,18 +21,27 @@
 	</div>
 </header>
 
-<div class="container center" />
+<section class="instruction-wrapper">
+	<div class="instruction container center">
+		<h3 class="text-headline-medium" style="margin: 0; font-weight: 600;">Persiapan Dulu!</h3>
+		<p style="margin: 0;">
+			Sebelum mulai, pastikan sampah organik dan non-organik sudah dipisahkan. Pastikan juga sampah
+			non-organik sudah dalam keadaan bersih dan kering.
+		</p>
+	</div>
+</section>
 
 <style>
 	header {
 		padding: 0.5rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.header {
 		display: grid;
 		align-items: center;
 		grid-template-columns: max-content 1fr;
-		gap: 0.5rem;
+		gap: 0.75rem;
 	}
 
 	.back-button {
@@ -37,11 +50,25 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: 0.5rem;
+		padding: 0.625rem;
 		border-radius: 2rem;
 	}
 
 	.back-button:hover {
 		background-color: var(--color-surface-3);
+	}
+
+	.instruction-wrapper {
+		padding: 0 0.5rem;
+	}
+
+	.instruction {
+		display: flex;
+		flex-direction: column;
+
+		gap: 0.5rem;
+		padding: 1rem;
+		border-radius: 1rem;
+		background-color: var(--color-surface-5);
 	}
 </style>
