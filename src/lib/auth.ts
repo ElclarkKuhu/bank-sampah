@@ -5,7 +5,11 @@
 
 import { client } from './data';
 
-const SESSION_EXPIRY = 1000 * 60 * 60 * 24 * 7; // 1 week
+const SESSION_EXPIRY = 63072000000; // 2 years
+const CACHE_LIFETIME = 86400000; // 24 hours
+
+const SESSION_CACHE: { [key: string]: any } = {};
+const USER_CACHE: { [key: number]: any } = {};
 
 export async function login(email: string, password: string) {
 	const result = await client.execute({
@@ -93,6 +97,17 @@ async function generate_session(user_id: number, user_permission: number) {
 }
 
 export async function validate_token(token: string) {
+	if (SESSION_CACHE[token]) {
+		const session = SESSION_CACHE[token];
+
+		if (session.expires > Date.now()) {
+			session.last_used = Date.now();
+			return session;
+		} else {
+			invalidate_token(token);
+		}
+	}
+
 	const result = await client.execute({
 		sql: 'SELECT * FROM sessions WHERE token = ?',
 		args: [token]
@@ -107,12 +122,17 @@ export async function validate_token(token: string) {
 			const current_time = new Date();
 
 			if (current_time.getTime() - token_expiry.getTime() < SESSION_EXPIRY) {
-				return {
+				const session = {
 					id: result.rows[0].id as number,
 					user_id,
 					permission: result.rows[0].permission as number,
-					expires: Date.now() + SESSION_EXPIRY
+					expires: Date.now() + SESSION_EXPIRY,
+					last_used: Date.now()
 				};
+
+				SESSION_CACHE[token] = session;
+
+				return session;
 			} else {
 				invalidate_token(token);
 			}
@@ -127,6 +147,8 @@ function invalidate_token(token: string) {
 		sql: 'DELETE FROM tokens WHERE token = ?',
 		args: [token]
 	});
+
+	delete SESSION_CACHE[token];
 }
 
 export async function get_user_by_token(token: string) {
@@ -140,6 +162,14 @@ export async function get_user_by_token(token: string) {
 }
 
 export async function get_user_by_id(id: number) {
+	if (USER_CACHE[id]) {
+		const user = USER_CACHE[id];
+
+		if (user.last_access > Date.now() - CACHE_LIFETIME) {
+			return user;
+		}
+	}
+
 	const result = await client.execute({
 		sql: 'SELECT * FROM users WHERE id = ?',
 		args: [id]
@@ -147,7 +177,7 @@ export async function get_user_by_id(id: number) {
 
 	if (result.rows) {
 		if (result.rows.length !== 0) {
-			return {
+			const user = {
 				id: result.rows[0].id as number,
 				name: result.rows[0].name as string,
 				email: result.rows[0].email as string,
@@ -155,8 +185,13 @@ export async function get_user_by_id(id: number) {
 				credits: result.rows[0].credits as number,
 				permission: result.rows[0].permission as number,
 				created_at: result.rows[0].created_at as string,
-				updated_at: result.rows[0].updated_at as string
+				updated_at: result.rows[0].updated_at as string,
+				last_access: Date.now()
 			};
+
+			USER_CACHE[id] = user;
+
+			return user;
 		}
 	}
 
@@ -174,3 +209,23 @@ function generate_token(length = 64) {
 
 	return result;
 }
+
+setInterval(() => {
+	const now = Date.now();
+
+	for (const token in SESSION_CACHE) {
+		// If the token is expired or has not been used for SESSION_CACHE_LIVE_TIME delete it
+		if (
+			SESSION_CACHE[token].expires < now ||
+			SESSION_CACHE[token].last_used < now - CACHE_LIFETIME
+		) {
+			delete SESSION_CACHE[token];
+		}
+	}
+
+	for (const id in USER_CACHE) {
+		if (USER_CACHE[id].last_access < now - CACHE_LIFETIME) {
+			delete USER_CACHE[id];
+		}
+	}
+}, 1000 * 60 * 60); // 1 hour
