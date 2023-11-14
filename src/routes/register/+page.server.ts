@@ -4,6 +4,13 @@ import { redirect, fail } from '@sveltejs/kit';
 import { register } from '$lib/auth';
 import * as validate from '$lib/validation';
 
+export const load = async ({ cookies }) => {
+	const token = cookies.get('token');
+	if (token) throw redirect(302, '/app');
+
+	return {};
+};
+
 export const actions = {
 	default: async ({ cookies, request }) => {
 		const data = await request.formData();

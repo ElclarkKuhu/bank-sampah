@@ -3,6 +3,13 @@ import type { Actions } from './$types';
 import { redirect, fail } from '@sveltejs/kit';
 import { login } from '$lib/auth';
 
+export const load = async ({ cookies }) => {
+	const token = cookies.get('token');
+	if (token) throw redirect(302, '/app');
+
+	return {};
+};
+
 /**
  * Handle the login form.
  * If the user is logged in, redirect them to the home page.
