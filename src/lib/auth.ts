@@ -144,7 +144,7 @@ export async function validate_token(token: string) {
 
 function invalidate_token(token: string) {
 	client.execute({
-		sql: 'DELETE FROM tokens WHERE token = ?',
+		sql: 'DELETE FROM sessions WHERE token = ?',
 		args: [token]
 	});
 
@@ -214,7 +214,6 @@ setInterval(() => {
 	const now = Date.now();
 
 	for (const token in SESSION_CACHE) {
-		// If the token is expired or has not been used for SESSION_CACHE_LIVE_TIME delete it
 		if (
 			SESSION_CACHE[token].expires < now ||
 			SESSION_CACHE[token].last_used < now - CACHE_LIFETIME
