@@ -1,5 +1,11 @@
 <script lang="ts">
+	import '$styles/form.css';
 	import '$styles/button.css';
+
+	import Header from '$lib/components/appbar.svelte';
+
+	// AppData
+	export let data;
 </script>
 
 <svelte:head>
@@ -7,19 +13,7 @@
 	<meta name="theme-color" content="var(--color-on-primary)" />
 </svelte:head>
 
-<header>
-	<div class="header container center">
-		<a href="/app" class="back-button">
-			<svg height="24" width="24" fill="currentColor" viewBox="0 -960 960 960">
-				<path
-					d="m344.089-426.999 173.955 173.955q15.957 15.957 15.739 37.609-.217 21.653-16.174 37.609-15.957 14.957-37.609 15.175-21.652.217-37.609-15.74l-264-264q-7.696-7.696-11.609-17.522-3.913-9.826-3.913-20.087t3.913-20.087q3.913-9.826 11.609-17.522l264.565-264.565q15.522-15.522 37.109-15.522 21.587 0 37.544 15.522 15.957 15.956 15.957 37.826t-15.957 37.827l-173.52 173.52h422.129q22.087 0 37.544 15.457 15.456 15.457 15.456 37.544 0 22.087-15.456 37.544-15.457 15.457-37.544 15.457H344.089Z"
-				/>
-			</svg>
-		</a>
-
-		<h1 class="text-title-large" style="margin: 0;">Setor</h1>
-	</div>
-</header>
+<Header title="Setor" back_href="/app" />
 
 <noscript>
 	<section class="noscript-wrapper">
@@ -46,38 +40,63 @@
 </section>
 
 <section class="form-wrapper">
-	<form method="POST" />
+	<form method="POST">
+		<label for="type">Jenis Sampah</label>
+		<div class="input-box">
+			<select class="select" name="type" id="type">
+				{#each data.types as type}
+					<option value={type.id}>{type.name}</option>
+				{/each}
+			</select>
+		</div>
+
+		<label for="weight">Berat Sampah</label>
+		<div class="input-box right-label">
+			<input class="input" type="number" name="weight" id="weight" placeholder="Berat Sampah" />
+			<span>Kg</span>
+		</div>
+
+		<label for="bank">Lokasi Drop Off</label>
+		<div class="input-box">
+			<select class="select" name="bank" id="bank">
+				{#each data.banks as bank}
+					<option value={bank.id}>{bank.name}</option>
+				{/each}
+			</select>
+		</div>
+
+		<button class="button primary" style="width: 100%; border-radius: 0.5rem;">Lanjut</button>
+	</form>
 </section>
 
 <style>
-	header {
-		padding: 0.5rem;
+	.form-wrapper {
+		padding: 0 0.5rem;
+	}
+
+	label {
+		margin-left: 0.5rem;
+	}
+
+	.input-box {
 		margin-bottom: 0.5rem;
 	}
 
-	.header {
-		gap: 0.75rem;
-		display: grid;
-		align-items: center;
-		grid-template-columns: max-content 1fr;
+	form {
+		padding: 1rem;
+		border-radius: 1rem;
+		background-color: var(--color-surface-5);
 	}
 
-	.back-button {
+	option {
+		font: unset;
 		color: unset;
-		text-decoration: none;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 0.625rem;
-		border-radius: 2rem;
-	}
-
-	.back-button:hover {
-		background-color: var(--color-surface-3);
+		background-color: var(--color-background);
 	}
 
 	.instruction-wrapper {
 		padding: 0 0.5rem;
+		padding-bottom: 0.5rem;
 	}
 
 	.instruction {

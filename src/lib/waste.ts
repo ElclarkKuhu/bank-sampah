@@ -1,0 +1,251 @@
+import { client } from './data';
+
+/**
+ * Get user deposit and withdraw history
+ */
+export async function get_history(user_id: number): Promise<any> {
+	const results = await client.batch([
+		{
+			sql: 'SELECT * FROM deposit_requests WHERE user_id = ?',
+			args: [user_id]
+		},
+		{
+			sql: 'SELECT * FROM withdraw_requests WHERE user_id = ?',
+			args: [user_id]
+		}
+	]);
+
+	const history = [];
+
+	for (const deposit_request of results[0].rows) {
+		history.push({
+			type: 'deposit',
+			price: deposit_request.price,
+			status: deposit_request.status,
+			weight: deposit_request.weight,
+			waste_type_id: deposit_request.waste_type_id,
+			waste_bank_id: deposit_request.waste_bank_id,
+			created_at: deposit_request.created_at,
+			updated_at: deposit_request.updated_at
+		});
+	}
+
+	for (const withdraw_request of results[1].rows) {
+		history.push({
+			type: 'withdraw',
+			status: withdraw_request.status,
+			amount: withdraw_request.amount,
+			provider: withdraw_request.provider_id,
+			created_at: withdraw_request.created_at,
+			updated_at: withdraw_request.updated_at
+		});
+	}
+
+	return history;
+}
+
+/**
+ * Create a deposit request
+ */
+export async function create_deposit_request(
+	user_id: number,
+	waste_type_id: number,
+	waste_bank_id: number,
+	weight: number,
+	price: number
+) {
+	const result = await client.execute({
+		sql: 'INSERT INTO deposit_requests (user_id, waste_type_id, waste_bank_id, weight, price) VALUES (?, ?, ?, ?, ?)',
+		args: [user_id, waste_type_id, waste_bank_id, weight, price]
+	});
+
+	return result.lastInsertRowid;
+}
+
+/**
+ * Update a deposit request status
+ */
+export async function update_deposit_request_status(id: number, status: number) {
+	await client.execute({
+		sql: 'UPDATE deposit_requests SET status = ? WHERE id = ?',
+		args: [status, id]
+	});
+}
+
+/**
+ * Get deposit request information
+ */
+export async function get_deposit_request(id: number) {
+	const result = await client.execute({
+		sql: 'SELECT deposit_requests.*, deposit_requests_status.status_name AS deposit_status_name, waste_banks.name AS waste_bank_name, waste_types.name AS waste_type_name FROM deposit_requests JOIN deposit_requests_status ON deposit_requests.status = deposit_requests_status.id JOIN waste_banks ON deposit_requests.waste_bank_id = waste_banks.id JOIN waste_types ON deposit_requests.waste_type_id = waste_types.id WHERE deposit_requests.id = ?',
+		args: [id]
+	});
+
+	if (result.rows.length == 0) {
+		return undefined;
+	}
+
+	return {
+		id: result.rows[0].id as number,
+		user_id: result.rows[0].user_id as number,
+		waste_type_id: result.rows[0].waste_type_id as number,
+		waste_bank_id: result.rows[0].waste_bank_id as number,
+		weight: result.rows[0].weight as number,
+		price: result.rows[0].price as number,
+		status: result.rows[0].status as number,
+		created_at: result.rows[0].created_at as string,
+		updated_at: result.rows[0].updated_at as string,
+		deposit_status_name: result.rows[0].deposit_status_name as string,
+		waste_bank_name: result.rows[0].waste_bank_name as string,
+		waste_type_name: result.rows[0].waste_type_name as string
+	};
+}
+
+/**
+ * Create a withdraw request
+ */
+export async function create_withdraw_request(
+	user_id: number,
+	provider_id: number,
+	amount: number
+) {
+	const result = await client.execute({
+		sql: 'INSERT INTO withdraw_requests (user_id, provider_id, amount) VALUES (?, ?, ?)',
+		args: [user_id, provider_id, amount]
+	});
+
+	return result.lastInsertRowid;
+}
+
+/**
+ * Update a withdraw request status
+ * @param {number} id
+ * @param {number} status
+ */
+export async function update_withdraw_request_status(id: number, status: number) {
+	await client.execute({
+		sql: 'UPDATE withdraw_requests SET status = ? WHERE id = ?',
+		args: [status, id]
+	});
+}
+
+/**
+ * Get withdraw request information
+ */
+export async function get_withdraw_request(id: number) {
+	const result = await client.execute({
+		sql: 'SELECT * FROM withdraw_requests WHERE id = ?',
+		args: [id]
+	});
+
+	if (result.rows.length == 0) {
+		return undefined;
+	}
+
+	return {
+		id: result.rows[0].id as number,
+		user_id: result.rows[0].user_id as number,
+		provider_id: result.rows[0].provider_id as number,
+		amount: result.rows[0].amount as number,
+		status: result.rows[0].status as number,
+		created_at: result.rows[0].created_at as string,
+		updated_at: result.rows[0].updated_at as string
+	};
+}
+
+const waste_type_cache = new Map<number, any>();
+const waste_bank_cache = new Map<number, any>();
+
+/**
+ * Get waste type information
+ */
+export async function get_waste_type(id: number) {
+	if (waste_type_cache.has(id)) {
+		return waste_type_cache.get(id);
+	}
+
+	const types = await get_all_waste_types();
+	return types.find((type) => type.id == id);
+}
+
+/**
+ * Get all waste types information
+ */
+export async function get_all_waste_types() {
+	async function get_from_database() {
+		const result = await client.execute('SELECT * FROM waste_types');
+		const types = [];
+
+		for (const row of result.rows) {
+			const type = {
+				id: row.id as number,
+				name: row.name as string,
+				price: row.price as number
+			};
+
+			waste_type_cache.set(type.id, type);
+			types.push(type);
+		}
+
+		return types;
+	}
+
+	if (waste_type_cache.size > 0) {
+		// queue a database update
+		get_from_database();
+
+		// return cached data
+		return Array.from(waste_type_cache.values());
+	}
+
+	return await get_from_database();
+}
+
+/**
+ * Get waste bank information
+ */
+export async function get_waste_bank(id: number) {
+	if (waste_bank_cache.has(id)) {
+		return waste_bank_cache.get(id);
+	}
+
+	const banks = await get_all_waste_banks();
+	return banks.find((bank) => bank.id == id);
+}
+
+/**
+ * Get all waste banks information
+ */
+export async function get_all_waste_banks() {
+	async function get_from_database() {
+		const result = await client.execute('SELECT * FROM waste_banks');
+		const banks = [];
+
+		for (const row of result.rows) {
+			const bank = {
+				id: row.id as number,
+				name: row.name as string,
+				phone: row.phone as string,
+				address: row.address as string,
+				place_id: row.place_id as string,
+				latitude: row.latitude as number,
+				longitude: row.longitude as number
+			};
+
+			waste_bank_cache.set(bank.id, bank);
+			banks.push(bank);
+		}
+
+		return banks;
+	}
+
+	if (waste_bank_cache.size > 0) {
+		// queue a database update
+		get_from_database();
+
+		// return cached data
+		return Array.from(waste_bank_cache.values());
+	}
+
+	return await get_from_database();
+}
