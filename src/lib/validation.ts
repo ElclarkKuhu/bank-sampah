@@ -1,3 +1,5 @@
+// WARNING: This Module is shared between client and server
+
 export function email(email: string) {
 	const email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 	if (!email_regex.test(email)) throw 'Email tidak valid, pastikan email yang anda masukkan benar';
