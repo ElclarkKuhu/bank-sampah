@@ -18,12 +18,12 @@ async function main() {
 	await client.executeMultiple(`
         CREATE TABLE IF NOT EXISTS permissions (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
-            name varchar(64) NOT NULL UNIQUE,
+            permission_name varchar(255) NOT NULL UNIQUE,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-        INSERT OR IGNORE INTO permissions (name) VALUES ('User');
-        INSERT OR IGNORE INTO permissions (name) VALUES ('Admin');
+        INSERT OR IGNORE INTO permissions (permission_name) VALUES ('User');
+        INSERT OR IGNORE INTO permissions (permission_name) VALUES ('Admin');
 
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -76,57 +76,43 @@ async function main() {
 	    INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Kain', 500);
 	    INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Karet', 500);
 
+        CREATE TABLE IF NOT EXISTS deposit_requests_status (
+            id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+            status_name varchar(255) NOT NULL UNIQUE,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+        );
+
+        INSERT OR IGNORE INTO deposit_requests_status (status_name) VALUES ('Menunggu Sampah');
+        INSERT OR IGNORE INTO deposit_requests_status (status_name) VALUES ('Diproses');
+        INSERT OR IGNORE INTO deposit_requests_status (status_name) VALUES ('Selesai');
+        INSERT OR IGNORE INTO deposit_requests_status (status_name) VALUES ('Ditolak');
+
         CREATE TABLE IF NOT EXISTS deposit_requests (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
             user_id INTEGER NOT NULL,
             waste_bank_id INTEGER NOT NULL,
-            weight INTEGER NOT NULL,
-            status INTEGER NOT NULL DEFAULT 1,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-            FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
-            FOREIGN KEY (waste_bank_id) REFERENCES waste_banks (id) ON DELETE CASCADE
-        );
-        
-        CREATE TABLE IF NOT EXISTS deposit_status (
-            id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
-            name varchar(255) NOT NULL UNIQUE,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
-        );
-
-        INSERT OR IGNORE INTO deposit_status (name) VALUES ('Menunggu Sampah');
-	    INSERT OR IGNORE INTO deposit_status (name) VALUES ('Ditolak');
-	    INSERT OR IGNORE INTO deposit_status (name) VALUES ('Diterima');
-
-        CREATE TABLE IF NOT EXISTS deposit_items (
-            id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
-            deposit_request_id INTEGER NOT NULL,
             waste_type_id INTEGER NOT NULL,
+            price INTEGER NOT NULL,
             weight INTEGER NOT NULL,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-            FOREIGN KEY (deposit_request_id) REFERENCES deposit_requests (id) ON DELETE CASCADE,
-            FOREIGN KEY (waste_type_id) REFERENCES waste_types (id) ON DELETE CASCADE
-        );
-
-        CREATE TABLE IF NOT EXISTS withdraw_requests (
-            id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
-            user_id INTEGER NOT NULL,
-            amount INTEGER NOT NULL,
             status INTEGER NOT NULL DEFAULT 1,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-            FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+            FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+            FOREIGN KEY (waste_bank_id) REFERENCES waste_banks (id) ON DELETE CASCADE,
+            FOREIGN KEY (waste_type_id) REFERENCES waste_types (id) ON DELETE CASCADE,
+            FOREIGN KEY (status) REFERENCES deposit_requests_status (id)
         );
 
-        CREATE TABLE IF NOT EXISTS withdraw_status (
+        CREATE TABLE IF NOT EXISTS withdraw_requests_status (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
-            name varchar(255) NOT NULL UNIQUE,
+            status_name varchar(255) NOT NULL UNIQUE,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-        INSERT OR IGNORE INTO withdraw_status (name) VALUES ('Menunggu Konfirmasi');
-	    INSERT OR IGNORE INTO withdraw_status (name) VALUES ('Diproses');
-	    INSERT OR IGNORE INTO withdraw_status (name) VALUES ('Ditolak');
-	    INSERT OR IGNORE INTO withdraw_status (name) VALUES ('Selesai');
+        INSERT OR IGNORE INTO withdraw_requests_status (status_name) VALUES ('Menunggu Konfirmasi');
+        INSERT OR IGNORE INTO withdraw_requests_status (status_name) VALUES ('Diproses');
+        INSERT OR IGNORE INTO withdraw_requests_status (status_name) VALUES ('Selesai');
+        INSERT OR IGNORE INTO withdraw_requests_status (status_name) VALUES ('Ditolak');
 
         CREATE TABLE IF NOT EXISTS withdraw_provider (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -136,6 +122,19 @@ async function main() {
 
 	    INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('Transfer Bank');
         INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('Ambil di Tempat');
+
+        CREATE TABLE IF NOT EXISTS withdraw_requests (
+            id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+            user_id INTEGER NOT NULL,
+            amount INTEGER NOT NULL,
+            status INTEGER NOT NULL DEFAULT 1,
+            provider INTEGER NOT NULL DEFAULT 1,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+            FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+            FOREIGN KEY (status) REFERENCES withdraw_requests_status (id),
+            FOREIGN KEY (provider) REFERENCES withdraw_provider (id)
+        );
     `);
 
 	console.log('');
@@ -157,13 +156,25 @@ async function main() {
 	console.log('waste_types:');
 	console.table(types_result.rows);
 
-	const deposit_status_result = await client.execute('SELECT * FROM deposit_status');
-	console.table('deposit_status:');
-	console.table(deposit_status_result.rows);
+	const deposit_requests_result = await client.execute('SELECT * FROM deposit_requests');
+	console.log('deposit_requests:');
+	console.table(deposit_requests_result.rows);
 
-	const withdraw_status_result = await client.execute('SELECT * FROM withdraw_status');
-	console.table('withdraw_status:');
-	console.table(withdraw_status_result.rows);
+	const deposit_requests_status_result = await client.execute(
+		'SELECT * FROM deposit_requests_status'
+	);
+	console.log('deposit_requests_status:');
+	console.table(deposit_requests_status_result.rows);
+
+	const withdraw_requests_result = await client.execute('SELECT * FROM withdraw_requests');
+	console.log('withdraw_requests:');
+	console.table(withdraw_requests_result.rows);
+
+	const withdraw_requests_status_result = await client.execute(
+		'SELECT * FROM withdraw_requests_status'
+	);
+	console.log('withdraw_requests_status:');
+	console.table(withdraw_requests_status_result.rows);
 
 	const withdraw_provider_result = await client.execute('SELECT * FROM withdraw_provider');
 	console.table('withdraw_provider:');
