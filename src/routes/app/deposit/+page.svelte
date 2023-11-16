@@ -31,7 +31,9 @@
 
 <section class="instruction-wrapper">
 	<div class="instruction container center">
-		<h3 class="text-headline-medium" style="margin: 0; font-weight: 600;">Persiapan Dulu!</h3>
+		<h3 class="text-headline-medium" style="margin: 0 0 0.25rem 0; font-weight: 600;">
+			Persiapan Dulu!
+		</h3>
 		<p style="margin: 0;">
 			Sebelum mulai, pastikan sampah organik dan non-organik sudah dipisahkan. Pastikan juga sampah
 			non-organik sudah dalam keadaan bersih dan kering.
@@ -100,10 +102,6 @@
 	}
 
 	.instruction {
-		display: flex;
-		flex-direction: column;
-
-		gap: 0.5rem;
 		padding: 1rem;
 		border-radius: 1rem;
 		background-color: var(--color-surface-5);
