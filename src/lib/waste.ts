@@ -24,7 +24,7 @@ export async function get_history(user_id: number): Promise<any> {
 			price: deposit_request.price as number,
 			weight: deposit_request.weight as number,
 			status_id: deposit_request.status as number,
-			status_name: deposit_request.deposit_name as string,
+			status_name: deposit_request.status_name as string,
 			waste_type_id: deposit_request.waste_type_id as number,
 			waste_type_name: deposit_request.waste_type_name as string,
 			waste_bank_id: deposit_request.waste_bank_id as number,
@@ -39,7 +39,7 @@ export async function get_history(user_id: number): Promise<any> {
 			id: withdraw_request.id as number,
 			amount: withdraw_request.amount as number,
 			status_id: withdraw_request.status as number,
-			status_name: withdraw_request.deposit_name as string,
+			status_name: withdraw_request.status_name as string,
 			provider_id: withdraw_request.provider_id as number,
 			provider_name: withdraw_request.provider_name as string,
 			created_at: withdraw_request.created_at as string,
@@ -87,7 +87,7 @@ export async function update_deposit_request_status(id: number, status: number) 
  */
 export async function get_deposit_request(id: number) {
 	const result = await client.execute({
-		sql: 'SELECT deposit_requests.*, deposit_requests_status.name AS deposit_name, waste_banks.name AS waste_bank_name, waste_types.name AS waste_type_name FROM deposit_requests JOIN deposit_requests_status ON deposit_requests.status = deposit_requests_status.id JOIN waste_banks ON deposit_requests.waste_bank_id = waste_banks.id JOIN waste_types ON deposit_requests.waste_type_id = waste_types.id WHERE deposit_requests.id = ?',
+		sql: 'SELECT deposit_requests.*, deposit_requests_status.name AS status_name, waste_banks.name AS waste_bank_name, waste_types.name AS waste_type_name FROM deposit_requests JOIN deposit_requests_status ON deposit_requests.status = deposit_requests_status.id JOIN waste_banks ON deposit_requests.waste_bank_id = waste_banks.id JOIN waste_types ON deposit_requests.waste_type_id = waste_types.id WHERE deposit_requests.id = ?',
 		args: [id]
 	});
 
@@ -102,10 +102,10 @@ export async function get_deposit_request(id: number) {
 		waste_bank_id: result.rows[0].waste_bank_id as number,
 		weight: result.rows[0].weight as number,
 		price: result.rows[0].price as number,
-		status: result.rows[0].status as number,
 		created_at: result.rows[0].created_at as string,
 		updated_at: result.rows[0].updated_at as string,
-		deposit_name: result.rows[0].deposit_name as string,
+		status_id: result.rows[0].status as number,
+		status_name: result.rows[0].status_name as string,
 		waste_bank_name: result.rows[0].waste_bank_name as string,
 		waste_type_name: result.rows[0].waste_type_name as string
 	};
