@@ -18,12 +18,12 @@ async function main() {
 	await client.executeMultiple(`
         CREATE TABLE IF NOT EXISTS permissions (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
-            permission_name varchar(255) NOT NULL UNIQUE,
+            name varchar(255) NOT NULL UNIQUE,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-        INSERT OR IGNORE INTO permissions (permission_name) VALUES ('User');
-        INSERT OR IGNORE INTO permissions (permission_name) VALUES ('Admin');
+        INSERT OR IGNORE INTO permissions (name) VALUES ('User');
+        INSERT OR IGNORE INTO permissions (name) VALUES ('Admin');
 
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -78,14 +78,14 @@ async function main() {
 
         CREATE TABLE IF NOT EXISTS deposit_requests_status (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
-            status_name varchar(255) NOT NULL UNIQUE,
+            name varchar(255) NOT NULL UNIQUE,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-        INSERT OR IGNORE INTO deposit_requests_status (status_name) VALUES ('Menunggu Sampah');
-        INSERT OR IGNORE INTO deposit_requests_status (status_name) VALUES ('Diproses');
-        INSERT OR IGNORE INTO deposit_requests_status (status_name) VALUES ('Selesai');
-        INSERT OR IGNORE INTO deposit_requests_status (status_name) VALUES ('Ditolak');
+        INSERT OR IGNORE INTO deposit_requests_status (name) VALUES ('Menunggu Sampah');
+        INSERT OR IGNORE INTO deposit_requests_status (name) VALUES ('Diproses');
+        INSERT OR IGNORE INTO deposit_requests_status (name) VALUES ('Selesai');
+        INSERT OR IGNORE INTO deposit_requests_status (name) VALUES ('Ditolak');
 
         CREATE TABLE IF NOT EXISTS deposit_requests (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -105,14 +105,14 @@ async function main() {
 
         CREATE TABLE IF NOT EXISTS withdraw_requests_status (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
-            status_name varchar(255) NOT NULL UNIQUE,
+            name varchar(255) NOT NULL UNIQUE,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-        INSERT OR IGNORE INTO withdraw_requests_status (status_name) VALUES ('Menunggu Konfirmasi');
-        INSERT OR IGNORE INTO withdraw_requests_status (status_name) VALUES ('Diproses');
-        INSERT OR IGNORE INTO withdraw_requests_status (status_name) VALUES ('Selesai');
-        INSERT OR IGNORE INTO withdraw_requests_status (status_name) VALUES ('Ditolak');
+        INSERT OR IGNORE INTO withdraw_requests_status (name) VALUES ('Menunggu Konfirmasi');
+        INSERT OR IGNORE INTO withdraw_requests_status (name) VALUES ('Diproses');
+        INSERT OR IGNORE INTO withdraw_requests_status (name) VALUES ('Selesai');
+        INSERT OR IGNORE INTO withdraw_requests_status (name) VALUES ('Ditolak');
 
         CREATE TABLE IF NOT EXISTS withdraw_provider (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
