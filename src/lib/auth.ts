@@ -30,7 +30,7 @@ export async function login(email: string, password: string) {
 					name: result.rows[0].name as string,
 					email: result.rows[0].email as string,
 					avatar: result.rows[0].avatar as string | undefined,
-					permission: result.rows[0].permission as number,
+					permission_id: result.rows[0].permission_id as number,
 					created_at: result.rows[0].created_at as string,
 					updated_at: result.rows[0].updated_at as string
 				}
@@ -63,12 +63,12 @@ export async function register(email: string, name: string, password: string) {
 		name,
 		email,
 		avatar: undefined,
-		permission: 1,
+		permission_id: 1,
 		created_at: Date.now().toString(),
 		updated_at: Date.now().toString()
 	};
 
-	const session = await generate_session(user.id, user.permission);
+	const session = await generate_session(user.id, user.permission_id);
 
 	return {
 		session,
@@ -84,7 +84,7 @@ async function generate_session(user_id: number, user_permission: number) {
 	const token = generate_token(64);
 
 	const result = await client.execute({
-		sql: 'INSERT INTO sessions (user_id, token, permission) VALUES (?, ?, ?)',
+		sql: 'INSERT INTO sessions (user_id, token, permission_id) VALUES (?, ?, ?)',
 		args: [user_id, token, user_permission]
 	});
 
@@ -125,7 +125,7 @@ export async function validate_token(token: string) {
 				const session = {
 					id: result.rows[0].id as number,
 					user_id,
-					permission: result.rows[0].permission as number,
+					permission_id: result.rows[0].permission_id as number,
 					expires: Date.now() + SESSION_EXPIRY,
 					last_used: Date.now()
 				};
@@ -183,7 +183,7 @@ export async function get_user_by_id(id: number) {
 				email: result.rows[0].email as string,
 				avatar: result.rows[0].avatar as string,
 				credits: result.rows[0].credits as number,
-				permission: result.rows[0].permission as number,
+				permission_id: result.rows[0].permission_id as number,
 				created_at: result.rows[0].created_at as string,
 				updated_at: result.rows[0].updated_at as string,
 				last_access: Date.now()

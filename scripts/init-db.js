@@ -32,13 +32,13 @@ async function main() {
             avatar TEXT,
             password TEXT NOT NULL,
             credits INTEGER NOT NULL DEFAULT 0,
-            permission INTEGER NOT NULL DEFAULT 1,
+            permission_id INTEGER NOT NULL DEFAULT 1,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-            FOREIGN KEY (permission) REFERENCES permissions (id) ON DELETE CASCADE
+            FOREIGN KEY (permission_id) REFERENCES permissions (id) ON DELETE CASCADE
         );
 
-        INSERT OR IGNORE INTO users (name, email, permission, password) VALUES ('Admin', 'admin@elclark.my.id', 2, 'admin');
+        INSERT OR IGNORE INTO users (name, email, permission_id, password) VALUES ('Admin', 'admin@elclark.my.id', 2, 'admin');
 
         CREATE TABLE IF NOT EXISTS sessions (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -89,18 +89,18 @@ async function main() {
 
         CREATE TABLE IF NOT EXISTS deposit_requests (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+            price INTEGER NOT NULL,
+            weight INTEGER NOT NULL,
             user_id INTEGER NOT NULL,
             waste_bank_id INTEGER NOT NULL,
             waste_type_id INTEGER NOT NULL,
-            price INTEGER NOT NULL,
-            weight INTEGER NOT NULL,
-            status INTEGER NOT NULL DEFAULT 1,
+            status_id INTEGER NOT NULL DEFAULT 1,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
             FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
             FOREIGN KEY (waste_bank_id) REFERENCES waste_banks (id) ON DELETE CASCADE,
             FOREIGN KEY (waste_type_id) REFERENCES waste_types (id) ON DELETE CASCADE,
-            FOREIGN KEY (status) REFERENCES deposit_requests_status (id)
+            FOREIGN KEY (status_id) REFERENCES deposit_requests_status (id)
         );
 
         CREATE TABLE IF NOT EXISTS withdraw_requests_status (
@@ -125,15 +125,15 @@ async function main() {
 
         CREATE TABLE IF NOT EXISTS withdraw_requests (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
-            user_id INTEGER NOT NULL,
             amount INTEGER NOT NULL,
-            status INTEGER NOT NULL DEFAULT 1,
-            provider INTEGER NOT NULL DEFAULT 1,
+            user_id INTEGER NOT NULL,
+            status_id INTEGER NOT NULL DEFAULT 1,
+            provider_id INTEGER NOT NULL DEFAULT 1,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
             FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
-            FOREIGN KEY (status) REFERENCES withdraw_requests_status (id),
-            FOREIGN KEY (provider) REFERENCES withdraw_provider (id)
+            FOREIGN KEY (status_id) REFERENCES withdraw_requests_status (id),
+            FOREIGN KEY (provider_id) REFERENCES withdraw_provider (id)
         );
     `);
 
