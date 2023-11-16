@@ -87,7 +87,7 @@ export async function update_deposit_request_status(id: number, status: number) 
  */
 export async function get_deposit_request(id: number) {
 	const result = await client.execute({
-		sql: 'SELECT deposit_requests.*, deposit_requests_status.name AS status_name, waste_banks.name AS waste_bank_name, waste_types.name AS waste_type_name FROM deposit_requests JOIN deposit_requests_status ON deposit_requests.status_id = deposit_requests_status.id JOIN waste_banks ON deposit_requests.waste_bank_id = waste_banks.id JOIN waste_types ON deposit_requests.waste_type_id = waste_types.id WHERE deposit_requests.id = ?',
+		sql: 'SELECT deposit_requests.*, deposit_requests_status.name AS status_name, waste_banks.name AS waste_bank_name, waste_banks.address AS waste_bank_address, waste_banks.place_id AS waste_bank_place_id, waste_types.name AS waste_type_name FROM deposit_requests JOIN deposit_requests_status ON deposit_requests.status_id = deposit_requests_status.id JOIN waste_banks ON deposit_requests.waste_bank_id = waste_banks.id JOIN waste_types ON deposit_requests.waste_type_id = waste_types.id WHERE deposit_requests.id = ?',
 		args: [id]
 	});
 
@@ -98,15 +98,17 @@ export async function get_deposit_request(id: number) {
 	return {
 		id: result.rows[0].id as number,
 		user_id: result.rows[0].user_id as number,
-		waste_type_id: result.rows[0].waste_type_id as number,
-		waste_bank_id: result.rows[0].waste_bank_id as number,
 		weight: result.rows[0].weight as number,
 		price: result.rows[0].price as number,
 		created_at: result.rows[0].created_at as string,
 		updated_at: result.rows[0].updated_at as string,
 		status_id: result.rows[0].status_id as number,
 		status_name: result.rows[0].status_name as string,
+		waste_bank_id: result.rows[0].waste_bank_id as number,
 		waste_bank_name: result.rows[0].waste_bank_name as string,
+		waste_bank_address: result.rows[0].waste_bank_address as string,
+		waste_bank_place_id: result.rows[0].waste_bank_place_id as string,
+		waste_type_id: result.rows[0].waste_type_id as number,
 		waste_type_name: result.rows[0].waste_type_name as string
 	};
 }
