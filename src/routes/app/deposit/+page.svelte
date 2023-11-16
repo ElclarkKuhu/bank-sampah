@@ -40,7 +40,7 @@
 </section>
 
 <section class="form-wrapper">
-	<form method="POST">
+	<form class="container center" method="POST">
 		<label for="type">Jenis Sampah</label>
 		<div class="input-box">
 			<select class="select" name="type" id="type">
