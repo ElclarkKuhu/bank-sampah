@@ -1,17 +1,10 @@
 <script lang="ts">
 	import '$styles/button.css';
-	import { onMount } from 'svelte';
 
 	export let data;
 
 	let location = 'Dinas Lingkungan Hidup Minahasa';
-
-	// const maps_api_key = 'AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8';
 	const default_avatar = 'https://avatars.githubusercontent.com/u/56132780?v=4';
-
-	onMount(async () => {
-		// TODO: Get User Selected Location
-	});
 </script>
 
 <svelte:head>
