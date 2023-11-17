@@ -64,40 +64,40 @@
 
 <NoScript />
 
-<div class="container center">
-	<header>
-		<div class="header">
-			<div class="left">
-				<span class="text-label-medium">Saldo</span>
-				<h1 class="text-headline-medium" style="margin: 0;">Rp{data.credits}</h1>
-			</div>
-			<div class="right">
-				<a class="profile" href="/app/profile">
-					<img src={data.avatar || default_avatar} alt={`Foto profil ${data.name.split(' ')[0]}`} />
-				</a>
-			</div>
+<header>
+	<div class="header container center">
+		<div class="left">
+			<span class="text-label-medium">Saldo</span>
+			<h1 class="text-headline-medium" style="margin: 0;">Rp{data.credits}</h1>
 		</div>
-	</header>
-
-	<div class="action-menu-container">
-		<div class="action-menu">
-			<a class="button location-bar" href="/app/location">
-				<svg height="24" width="24" fill="currentColor" viewBox="0 -960 960 960">
-					<path
-						d="M200-826.001h560q22.087 0 37.544 15.456 15.457 15.457 15.457 37.544 0 22.088-15.457 37.544Q782.087-720 760-720H200q-22.087 0-37.544-15.457-15.457-15.456-15.457-37.544 0-22.087 15.457-37.544 15.457-15.456 37.544-15.456Zm0 692.002q-22.087 0-37.544-15.456-15.457-15.457-15.457-37.544v-187h-3.043q-24.652 0-39.479-18.456-14.826-18.457-9.695-42.544l43.391-203.392q4.131-18.522 18.522-30.065Q171.087-680 189.609-680h580.782q18.522 0 32.914 11.544 14.391 11.543 18.522 30.065l43.391 203.392q5.131 24.087-9.695 42.544-14.827 18.456-39.479 18.456h-3.043v187q0 22.087-15.457 37.544-15.457 15.456-37.544 15.456-22.087 0-37.544-15.456-15.457-15.457-15.457-37.544v-187H573.001v187q0 22.087-15.457 37.544-15.457 15.456-37.544 15.456H200ZM253.001-240h213.998v-133.999H253.001V-240Zm-39.696-240h533.39-533.39Zm0 0h533.39l-19.478-93.999H232.783L213.305-480Z"
-					/>
-				</svg>
-				<span class="location-text">{location}</span>
+		<div class="right">
+			<a class="profile" href="/app/profile">
+				<img src={data.avatar || default_avatar} alt={`Foto profil ${data.name.split(' ')[0]}`} />
 			</a>
-
-			<div class="action-buttons">
-				<a class="button primary" href="/app/deposit">Setor</a>
-				<a class="button" href="/app/withdraw">Tarik</a>
-			</div>
 		</div>
 	</div>
+</header>
 
-	<div class="history-container">
+<section class="action-menu-wrapper">
+	<div class="action-menu container center">
+		<a class="button location-bar" href="/app/location">
+			<svg height="24" width="24" fill="currentColor" viewBox="0 -960 960 960">
+				<path
+					d="M200-826.001h560q22.087 0 37.544 15.456 15.457 15.457 15.457 37.544 0 22.088-15.457 37.544Q782.087-720 760-720H200q-22.087 0-37.544-15.457-15.457-15.456-15.457-37.544 0-22.087 15.457-37.544 15.457-15.456 37.544-15.456Zm0 692.002q-22.087 0-37.544-15.456-15.457-15.457-15.457-37.544v-187h-3.043q-24.652 0-39.479-18.456-14.826-18.457-9.695-42.544l43.391-203.392q4.131-18.522 18.522-30.065Q171.087-680 189.609-680h580.782q18.522 0 32.914 11.544 14.391 11.543 18.522 30.065l43.391 203.392q5.131 24.087-9.695 42.544-14.827 18.456-39.479 18.456h-3.043v187q0 22.087-15.457 37.544-15.457 15.456-37.544 15.456-22.087 0-37.544-15.456-15.457-15.457-15.457-37.544v-187H573.001v187q0 22.087-15.457 37.544-15.457 15.456-37.544 15.456H200ZM253.001-240h213.998v-133.999H253.001V-240Zm-39.696-240h533.39-533.39Zm0 0h533.39l-19.478-93.999H232.783L213.305-480Z"
+				/>
+			</svg>
+			<span class="location-text">{location}</span>
+		</a>
+
+		<div class="action-buttons">
+			<a class="button primary" href="/app/deposit">Setor</a>
+			<a class="button" href="/app/withdraw">Tarik</a>
+		</div>
+	</div>
+</section>
+
+<section class="history-wrapper">
+	<div class="history container center">
 		<h2 class="text-headline-small" style="padding: 0 0.5rem;">Riwayat</h2>
 		<div class="transactions">
 			{#if history.length === 0}
@@ -147,10 +147,10 @@
 			{/if}
 		</div>
 	</div>
-</div>
+</section>
 
 <style>
-	.history-container {
+	.history-wrapper {
 		padding: 0 0.5rem;
 	}
 
@@ -238,7 +238,7 @@
 		white-space: nowrap;
 	}
 
-	.action-menu-container {
+	.action-menu-wrapper {
 		padding: 0 0.5rem;
 	}
 
