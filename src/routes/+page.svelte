@@ -38,7 +38,7 @@
 	</div>
 </header>
 
-<div class="hero-wrapper">
+<section class="hero-wrapper">
 	<div class="hero container center">
 		<p class="hero-text" style="max-width: 50rem; margin: 0 auto;">
 			Mengelola <span class="text-primary">Sampah</span> Dengan Bank Sampah Menjadi Lebih
@@ -47,7 +47,7 @@
 		<p>Daftar sekarang dan mulai kelola sampahmu!</p>
 		<a class="button primary" href="/register">Daftar Sekarang</a>
 	</div>
-</div>
+</section>
 
 <style>
 	header {
