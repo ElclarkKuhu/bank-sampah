@@ -25,7 +25,7 @@ export const actions = {
 		const credit_amount = Number(body.get('credit'));
 
 		if (!withdraw_provider_id || !credit_amount) {
-			return fail(400, { error: 'Bad Request' });
+			return fail(400, { error: 'Mohon isi semua kolom' });
 		}
 
 		const withdraw_provider = await get_withdraw_provider(withdraw_provider_id);
@@ -43,7 +43,7 @@ export const actions = {
 		}
 
 		if (user.credit < credit_amount) {
-			return fail(400, { error: 'Kredit tidak cukup' });
+			return fail(400, { error: 'Kredit anda tidak cukup' });
 		}
 
 		let bank_account = undefined;

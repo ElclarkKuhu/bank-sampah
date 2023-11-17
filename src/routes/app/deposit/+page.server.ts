@@ -28,7 +28,7 @@ export const actions = {
 		const weight = Number(body.get('weight'));
 
 		if (!waste_type_id || !waste_bank_id || !weight) {
-			return fail(400, { error: 'Bad Request' });
+			return fail(400, { error: 'Mohon isi semua kolom' });
 		}
 
 		const waste_type = await get_waste_type(waste_type_id);
