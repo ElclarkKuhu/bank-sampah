@@ -1,4 +1,5 @@
 <script lang="ts">
+	import NoScript from '$lib/components/noScript.svelte';
 	import '$styles/button.css';
 	import { onMount } from 'svelte';
 
@@ -60,6 +61,8 @@
 <svelte:head>
 	<title>Beranda - Bank Sampah</title>
 </svelte:head>
+
+<NoScript />
 
 <div class="container center">
 	<header>
