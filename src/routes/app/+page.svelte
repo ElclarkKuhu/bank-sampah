@@ -33,17 +33,18 @@
 
 	let history: deposit[] | withdraw[] = [];
 	let location = 'Dinas Lingkungan Hidup Minahasa';
+	let loading_history = true;
 
 	const default_avatar = 'https://avatars.githubusercontent.com/u/56132780?v=4';
 
 	onMount(async () => {
 		history = await get_history();
+		loading_history = false;
 	});
 
 	async function get_history() {
 		const res = await fetch('/app/history');
 		const data = await res.json();
-
 		return data;
 	}
 
@@ -100,8 +101,12 @@
 	<div class="history container center">
 		<h2 class="text-headline-small" style="padding: 0 0.5rem;">Riwayat</h2>
 		<div class="transactions">
-			{#if history.length === 0}
-				<span>Loading</span>
+			{#if loading_history || history.length == 0}
+				{#if loading_history}
+					<span>Memuat...</span>
+				{:else}
+					<span>Belum ada riwayat</span>
+				{/if}
 			{:else}
 				{#each history as transaction}
 					<a href={`/app/${transaction.type}/${transaction.id}`} class="transaction">
