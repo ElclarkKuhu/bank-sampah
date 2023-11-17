@@ -125,6 +125,16 @@ async function main() {
 	    INSERT OR IGNORE INTO withdraw_provider (name, minimum, require_bank_account) VALUES ('Transfer Bank', 10000, 1);
         INSERT OR IGNORE INTO withdraw_provider (name, minimum, require_bank_account) VALUES ('Ambil di Tempat', 10000, 0);
 
+        CREATE TABLE IF NOT EXISTS user_bank_accounts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+            user_id INTEGER NOT NULL UNIQUE,
+            bank_name varchar(255) NOT NULL,
+            bank_number INTEGER NOT NULL,
+            account_name varchar(255) NOT NULL,
+            account_number varchar(255) NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+            FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+        );
 
         CREATE TABLE IF NOT EXISTS withdraw_requests (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
