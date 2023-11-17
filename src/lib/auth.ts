@@ -198,6 +198,29 @@ export async function get_user_by_id(id: number) {
 	return undefined;
 }
 
+export async function get_user_bank_account(id: number) {
+	const result = await client.execute({
+		sql: 'SELECT * FROM user_bank_accounts WHERE user_id = ?',
+		args: [id]
+	});
+
+	if (result.rows) {
+		if (result.rows.length !== 0) {
+			return {
+				id: result.rows[0].id as number,
+				user_id: result.rows[0].user_id as number,
+				bank_name: result.rows[0].bank_name as string,
+				bank_number: result.rows[0].bank_number as string,
+				account_name: result.rows[0].bank_account_name as string,
+				account_number: result.rows[0].bank_account_number as string,
+				created_at: result.rows[0].created_at as string
+			};
+		}
+	}
+
+	return undefined;
+}
+
 function generate_token(length = 64) {
 	const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 	const charsLength = chars.length;
