@@ -117,11 +117,14 @@ async function main() {
         CREATE TABLE IF NOT EXISTS withdraw_provider (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
             name varchar(255) NOT NULL UNIQUE,
+            minimum INTEGER NOT NULL DEFAULT 0,
+            require_bank_account BOOLEAN NOT NULL DEFAULT 0,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-	    INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('Transfer Bank');
-        INSERT OR IGNORE INTO withdraw_provider (name) VALUES ('Ambil di Tempat');
+	    INSERT OR IGNORE INTO withdraw_provider (name, minimum, require_bank_account) VALUES ('Transfer Bank', 10000, 1);
+        INSERT OR IGNORE INTO withdraw_provider (name, minimum, require_bank_account) VALUES ('Ambil di Tempat', 10000, 0);
+
 
         CREATE TABLE IF NOT EXISTS withdraw_requests (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
