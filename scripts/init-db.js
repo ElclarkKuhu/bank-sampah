@@ -44,7 +44,7 @@ async function main() {
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
             user_id INTEGER NOT NULL,
             token VARCHAR(255) NOT NULL UNIQUE,
-            permission INTEGER NOT NULL DEFAULT 1,
+            permission_id INTEGER NOT NULL DEFAULT 1,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
             FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
         );

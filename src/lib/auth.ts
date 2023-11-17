@@ -20,7 +20,7 @@ export async function login(email: string, password: string) {
 	if (result.rows) {
 		if (result.rows.length !== 0) {
 			const user_id = result.rows[0].id as number;
-			const user_permission = result.rows[0].permission as number;
+			const user_permission = result.rows[0].permission_id as number;
 			const session = await generate_session(user_id, user_permission);
 
 			return {
