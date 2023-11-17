@@ -10,7 +10,7 @@ export async function get_history(user_id: number): Promise<any> {
 			args: [user_id]
 		},
 		{
-			sql: 'SELECT withdraw_requests.*, deposit_requests_status.name AS status_name, withdraw_provider.name AS provider_name FROM withdraw_requests JOIN deposit_requests_status ON withdraw_requests.status_id = deposit_requests_status.id JOIN withdraw_provider ON withdraw_requests.provider_id = withdraw_provider.id WHERE user_id = ?',
+			sql: 'SELECT withdraw_requests.*, withdraw_requests_status.name AS status_name, withdraw_provider.name AS provider_name FROM withdraw_requests JOIN withdraw_requests_status ON withdraw_requests.status_id = withdraw_requests_status.id JOIN withdraw_provider ON withdraw_requests.provider_id = withdraw_provider.id WHERE user_id = ?',
 			args: [user_id]
 		}
 	]);
