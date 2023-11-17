@@ -40,7 +40,14 @@
 
 		<label for="weight">Berat Sampah</label>
 		<div class="input-box right-label">
-			<input class="input" type="number" name="weight" id="weight" placeholder="Berat Sampah" />
+			<input
+				class="input"
+				type="number"
+				name="weight"
+				id="weight"
+				placeholder="Berat Sampah"
+				required
+			/>
 			<span>Kg</span>
 		</div>
 
