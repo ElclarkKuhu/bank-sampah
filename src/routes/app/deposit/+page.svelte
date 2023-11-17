@@ -15,20 +15,6 @@
 
 <Header title="Setor" back_href="/app" />
 
-<noscript>
-	<section class="noscript-wrapper">
-		<div class="noscript container center">
-			<h3 class="text-headline-small" style="margin: 0; font-weight: 600;">
-				JavaScript Tidak Aktif!
-			</h3>
-			<p style="margin: 0;">
-				JavaScript tidak aktif di browser Anda. Silakan aktifkan JavaScript untuk menggunakan
-				aplikasi ini.
-			</p>
-		</div>
-	</section>
-</noscript>
-
 <section class="instruction-wrapper">
 	<div class="instruction container center">
 		<h3 class="text-headline-medium" style="margin: 0 0 0.25rem 0; font-weight: 600;">
@@ -105,18 +91,5 @@
 		padding: 1rem;
 		border-radius: 1rem;
 		background-color: var(--color-surface-5);
-	}
-
-	.noscript-wrapper {
-		padding: 0 0.5rem;
-		padding-bottom: 1rem;
-	}
-
-	.noscript {
-		padding: 1rem;
-		border-radius: 1rem;
-
-		color: var(--color-on-error);
-		background-color: var(--color-error);
 	}
 </style>
