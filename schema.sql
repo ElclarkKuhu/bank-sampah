@@ -1,0 +1,132 @@
+CREATE TABLE IF NOT EXISTS permissions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+    name varchar(255) NOT NULL UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+INSERT OR IGNORE INTO permissions (name) VALUES ('User');
+INSERT OR IGNORE INTO permissions (name) VALUES ('Admin');
+
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+    name varchar(255) NOT NULL,
+    email varchar(255) NOT NULL UNIQUE,
+    avatar TEXT,
+    password TEXT NOT NULL,
+    credits INTEGER NOT NULL DEFAULT 0,
+    permission_id INTEGER NOT NULL DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    FOREIGN KEY (permission_id) REFERENCES permissions (id) ON DELETE CASCADE
+);
+
+INSERT OR IGNORE INTO users (name, email, permission_id, password) VALUES ('Admin', 'admin@elclark.my.id', 2, 'admin');
+
+CREATE TABLE IF NOT EXISTS sessions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+    user_id INTEGER NOT NULL,
+    token VARCHAR(255) NOT NULL UNIQUE,
+    permission_id INTEGER NOT NULL DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS waste_banks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+    name varchar(255) NOT NULL UNIQUE,
+    phone varchar(64) NOT NULL,
+    address TEXT NOT NULL,
+    place_id TEXT NOT NULL,
+    latitude FLOAT NOT NULL,
+    longitude FLOAT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+INSERT OR IGNORE INTO waste_banks (name, address, phone, place_id, latitude, longitude) VALUES ('Dinas Lingkungan Hidup Minahasa', 'Jl. Timou Tou No. 11A, Kel. Sasaran, Kec. Tondano Utara, 95651', '+62431323688', '8W96+448', 1.3177907, 124.9103391);
+
+CREATE TABLE IF NOT EXISTS waste_types (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+    name varchar(255) NOT NULL UNIQUE,
+    price INTEGER NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Plastik', 1000);
+INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Kertas', 500);
+INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Logam', 2000);
+INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Kaca', 1500);
+INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Kain', 500);
+INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Karet', 500);
+
+CREATE TABLE IF NOT EXISTS deposit_requests_status (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+    name varchar(255) NOT NULL UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+INSERT OR IGNORE INTO deposit_requests_status (name) VALUES ('Menunggu Sampah');
+INSERT OR IGNORE INTO deposit_requests_status (name) VALUES ('Diproses');
+INSERT OR IGNORE INTO deposit_requests_status (name) VALUES ('Selesai');
+INSERT OR IGNORE INTO deposit_requests_status (name) VALUES ('Ditolak');
+
+CREATE TABLE IF NOT EXISTS deposit_requests (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+    price INTEGER NOT NULL,
+    weight INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    waste_bank_id INTEGER NOT NULL,
+    waste_type_id INTEGER NOT NULL,
+    status_id INTEGER NOT NULL DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    FOREIGN KEY (waste_bank_id) REFERENCES waste_banks (id) ON DELETE CASCADE,
+    FOREIGN KEY (waste_type_id) REFERENCES waste_types (id) ON DELETE CASCADE,
+    FOREIGN KEY (status_id) REFERENCES deposit_requests_status (id)
+);
+
+CREATE TABLE IF NOT EXISTS withdraw_requests_status (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+    name varchar(255) NOT NULL UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+INSERT OR IGNORE INTO withdraw_requests_status (name) VALUES ('Menunggu Konfirmasi');
+INSERT OR IGNORE INTO withdraw_requests_status (name) VALUES ('Diproses');
+INSERT OR IGNORE INTO withdraw_requests_status (name) VALUES ('Selesai');
+INSERT OR IGNORE INTO withdraw_requests_status (name) VALUES ('Ditolak');
+
+CREATE TABLE IF NOT EXISTS withdraw_provider (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+    name varchar(255) NOT NULL UNIQUE,
+    minimum INTEGER NOT NULL DEFAULT 0,
+    require_bank_account BOOLEAN NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+INSERT OR IGNORE INTO withdraw_provider (name, minimum, require_bank_account) VALUES ('Transfer Bank', 10000, 1);
+INSERT OR IGNORE INTO withdraw_provider (name, minimum, require_bank_account) VALUES ('Ambil di Tempat', 10000, 0);
+
+CREATE TABLE IF NOT EXISTS user_bank_accounts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+    user_id INTEGER NOT NULL UNIQUE,
+    bank_name varchar(255) NOT NULL,
+    bank_number INTEGER NOT NULL,
+    account_name varchar(255) NOT NULL,
+    account_number varchar(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS withdraw_requests (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+    amount INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    status_id INTEGER NOT NULL DEFAULT 1,
+    provider_id INTEGER NOT NULL DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    FOREIGN KEY (status_id) REFERENCES withdraw_requests_status (id),
+    FOREIGN KEY (provider_id) REFERENCES withdraw_provider (id)
+);
