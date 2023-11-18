@@ -26,6 +26,51 @@ export async function get_user_bank_account(id: number) {
 	return undefined;
 }
 
+/**
+ * Create user bank account
+ */
+export async function create_user_bank_account(
+	user_id: number,
+	bank_name: string,
+	bank_code: string,
+	account_name: string,
+	account_number: string
+) {
+	const result = await client.execute({
+		sql: 'INSERT INTO user_bank_accounts (user_id, bank_name, bank_code, account_name, account_number) VALUES (?, ?, ?, ?, ?)',
+		args: [user_id, bank_name, bank_code, account_name, account_number]
+	});
+
+	return result.lastInsertRowid as number | undefined;
+}
+
+/**
+ * Update user bank account
+ */
+export async function update_user_bank_account(
+	user_id: number,
+	bank_name: string,
+	bank_code: string,
+	account_name: string,
+	account_number?: string
+) {
+	const args = [bank_name, bank_code, account_name];
+	let sql = 'UPDATE user_bank_accounts SET bank_name = ?, bank_code = ?, account_name = ?';
+
+	if (account_number) {
+		sql += ', bank_account_number = ?';
+		args.push(account_number);
+	}
+
+	sql += ' WHERE user_id = ?';
+	args.push(user_id.toString());
+
+	console.log(sql, args);
+	const result = await client.execute({ sql, args });
+	console.log(result);
+	return result.rowsAffected > 0;
+}
+
 type WithdrawProvider = {
 	id: number;
 	fee: number;
