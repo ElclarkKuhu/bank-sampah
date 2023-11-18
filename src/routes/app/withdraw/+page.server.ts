@@ -1,10 +1,12 @@
 import { redirect, fail } from '@sveltejs/kit';
-import { get_user_bank_account, get_user_by_id } from '$lib/auth';
+import { get_user_by_id } from '$lib/auth';
+import { create_withdraw_request } from '$lib/waste';
 import {
-	create_withdraw_request,
 	get_all_withdraw_providers,
+	get_user_bank_account,
 	get_withdraw_provider
-} from '$lib/waste';
+} from '$lib/credits';
+import type { Actions } from '@sveltejs/kit';
 
 export async function load() {
 	const types = await get_all_withdraw_providers();
@@ -14,7 +16,6 @@ export async function load() {
 	};
 }
 
-import type { Actions } from '@sveltejs/kit';
 export const actions = {
 	default: async ({ locals, request }) => {
 		const user_id = locals.user_id;

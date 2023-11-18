@@ -173,27 +173,7 @@ type WasteType = {
 	price: number;
 };
 
-type WasteBank = {
-	id: number;
-	name: string;
-	phone: string;
-	address: string;
-	place_id: string;
-	latitude: number;
-	longitude: number;
-};
-
-type WithdrawProvider = {
-	id: number;
-	fee: number;
-	name: string;
-	minimum: number;
-	require_bank_account: boolean;
-};
-
 const waste_type_cache = new Map<number, WasteType>();
-const waste_bank_cache = new Map<number, WasteBank>();
-const withdraw_provider_cache = new Map<number, WithdrawProvider>();
 
 /**
  * Get waste type information
@@ -240,6 +220,18 @@ export async function get_all_waste_types() {
 	return await get_from_database();
 }
 
+type WasteBank = {
+	id: number;
+	name: string;
+	phone: string;
+	address: string;
+	place_id: string;
+	latitude: number;
+	longitude: number;
+};
+
+const waste_bank_cache = new Map<number, WasteBank>();
+
 /**
  * Get waste bank information
  */
@@ -284,53 +276,6 @@ export async function get_all_waste_banks() {
 
 		// return cached data
 		return Array.from(waste_bank_cache.values());
-	}
-
-	return await get_from_database();
-}
-
-/**
- * Get withdraw provider information
- */
-export async function get_withdraw_provider(id: number) {
-	if (withdraw_provider_cache.has(id)) {
-		return withdraw_provider_cache.get(id);
-	}
-
-	const providers = await get_all_withdraw_providers();
-	return providers.find((provider) => provider.id == id);
-}
-
-/**
- * Get all withdraw providers information
- */
-export async function get_all_withdraw_providers() {
-	async function get_from_database() {
-		const result = await client.execute('SELECT * FROM withdraw_provider');
-		const providers = [];
-
-		for (const row of result.rows) {
-			const provider = {
-				id: row.id as number,
-				fee: row.fee as number,
-				name: row.name as string,
-				minimum: row.minimum as number,
-				require_bank_account: (row.require_bank_account as number) == 1
-			};
-
-			withdraw_provider_cache.set(provider.id, provider);
-			providers.push(provider);
-		}
-
-		return providers;
-	}
-
-	if (withdraw_provider_cache.size > 0) {
-		// queue a database update
-		get_from_database();
-
-		// return cached data
-		return Array.from(withdraw_provider_cache.values());
 	}
 
 	return await get_from_database();
