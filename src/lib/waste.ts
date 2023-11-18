@@ -70,7 +70,7 @@ export async function create_deposit_request(
 		args: [user_id, waste_type_id, waste_bank_id, weight, price]
 	});
 
-	return result.lastInsertRowid;
+	return result.lastInsertRowid as number | undefined;
 }
 
 /**
@@ -128,7 +128,7 @@ export async function create_withdraw_request(
 		args: [user_id, provider_id, amount, fee]
 	});
 
-	return result.lastInsertRowid;
+	return result.lastInsertRowid as number | undefined;
 }
 
 /**
