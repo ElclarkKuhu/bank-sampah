@@ -1,5 +1,8 @@
 import { client } from './data';
 
+/**
+ * Get user bank account information
+ */
 export async function get_user_bank_account(id: number) {
 	const result = await client.execute({
 		sql: 'SELECT * FROM user_bank_accounts WHERE user_id = ?',
@@ -13,8 +16,8 @@ export async function get_user_bank_account(id: number) {
 				user_id: result.rows[0].user_id as number,
 				bank_name: result.rows[0].bank_name as string,
 				bank_code: result.rows[0].bank_code as string,
-				account_name: result.rows[0].bank_account_name as string,
-				account_number: result.rows[0].bank_account_number as string,
+				account_name: result.rows[0].account_name as string,
+				account_number: result.rows[0].account_number as string,
 				created_at: result.rows[0].created_at as string
 			};
 		}
