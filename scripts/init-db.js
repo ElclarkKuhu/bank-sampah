@@ -116,6 +116,7 @@ async function main() {
 
         CREATE TABLE IF NOT EXISTS withdraw_provider (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+            fee INTEGER NOT NULL DEFAULT 0,
             name varchar(255) NOT NULL UNIQUE,
             minimum INTEGER NOT NULL DEFAULT 0,
             require_bank_account BOOLEAN NOT NULL DEFAULT 0,

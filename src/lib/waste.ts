@@ -286,6 +286,7 @@ export async function get_all_withdraw_providers() {
 		for (const row of result.rows) {
 			const provider = {
 				id: row.id as number,
+				fee: row.fee as number,
 				name: row.name as string,
 				minimum: row.minimum as number,
 				require_bank_account: (row.require_bank_account as number) == 1
