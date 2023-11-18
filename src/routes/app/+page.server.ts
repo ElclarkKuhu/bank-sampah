@@ -6,7 +6,7 @@ export async function load({ locals }) {
 		throw redirect(302, '/login');
 	}
 
-	const user = await get_user_by_id(Number(locals.user_id));
+	const user = await get_user_by_id(locals.user_id);
 	if (!user) {
 		throw redirect(302, '/login');
 	}
