@@ -10,11 +10,11 @@
 </script>
 
 <svelte:head>
-	<title>Tarik - Bank Sampah</title>
+	<title>Rekening Bank - Bank Sampah</title>
 	<meta name="theme-color" content="var(--color-on-primary)" />
 </svelte:head>
 
-<Header title="Tarik Tunai" back_href="/app" />
+<Header title="Rekening Bank" back_href="/app" />
 
 <section class="form-wrapper">
 	<form class="container center" method="POST" action={data.action}>
