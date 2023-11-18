@@ -167,9 +167,33 @@ export async function get_withdraw_request(id: number) {
 	};
 }
 
-const waste_type_cache = new Map<number, any>();
-const waste_bank_cache = new Map<number, any>();
-const withdraw_provider_cache = new Map<number, any>();
+type WasteType = {
+	id: number;
+	name: string;
+	price: number;
+};
+
+type WasteBank = {
+	id: number;
+	name: string;
+	phone: string;
+	address: string;
+	place_id: string;
+	latitude: number;
+	longitude: number;
+};
+
+type WithdrawProvider = {
+	id: number;
+	fee: number;
+	name: string;
+	minimum: number;
+	require_bank_account: boolean;
+};
+
+const waste_type_cache = new Map<number, WasteType>();
+const waste_bank_cache = new Map<number, WasteBank>();
+const withdraw_provider_cache = new Map<number, WithdrawProvider>();
 
 /**
  * Get waste type information
