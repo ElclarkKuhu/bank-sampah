@@ -37,6 +37,7 @@ export async function get_history(user_id: number): Promise<any> {
 		history.push({
 			type: 'withdraw',
 			id: withdraw_request.id as number,
+			fee: withdraw_request.fee as number,
 			amount: withdraw_request.amount as number,
 			status_id: withdraw_request.status_id as number,
 			status_name: withdraw_request.status_name as string,
@@ -119,11 +120,12 @@ export async function get_deposit_request(id: number) {
 export async function create_withdraw_request(
 	user_id: number,
 	provider_id: number,
-	amount: number
+	amount: number,
+	fee: number
 ) {
 	const result = await client.execute({
-		sql: 'INSERT INTO withdraw_requests (user_id, provider_id, amount) VALUES (?, ?, ?)',
-		args: [user_id, provider_id, amount]
+		sql: 'INSERT INTO withdraw_requests (user_id, provider_id, amount, fee) VALUES (?, ?, ?, ?)',
+		args: [user_id, provider_id, amount, fee]
 	});
 
 	return result.lastInsertRowid;

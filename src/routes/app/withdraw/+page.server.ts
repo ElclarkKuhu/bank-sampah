@@ -58,7 +58,8 @@ export const actions = {
 		const withdraw_request_id = await create_withdraw_request(
 			user_id,
 			withdraw_provider_id,
-			credit_amount
+			credit_amount,
+			withdraw_provider.fee
 		);
 
 		throw redirect(302, `/app/withdraw/${withdraw_request_id}`);

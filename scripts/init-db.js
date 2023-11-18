@@ -141,6 +141,7 @@ async function main() {
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
             amount INTEGER NOT NULL,
             user_id INTEGER NOT NULL,
+            fee INTEGER NOT NULL DEFAULT 0,
             status_id INTEGER NOT NULL DEFAULT 1,
             provider_id INTEGER NOT NULL DEFAULT 1,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
