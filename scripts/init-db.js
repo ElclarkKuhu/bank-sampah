@@ -22,8 +22,8 @@ async function main() {
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-        INSERT OR IGNORE INTO permissions (name) VALUES ('User');
-        INSERT OR IGNORE INTO permissions (name) VALUES ('Admin');
+        INSERT OR IGNORE INTO permissions (id, name) VALUES (1, 'User');
+        INSERT OR IGNORE INTO permissions (id, name) VALUES (2, 'Admin');
 
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -69,12 +69,12 @@ async function main() {
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-        INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Plastik', 1000);
-	    INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Kertas', 500);
-	    INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Logam', 2000);
-	    INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Kaca', 1500);
-	    INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Kain', 500);
-	    INSERT OR IGNORE INTO waste_types (name, price) VALUES ('Karet', 500);
+        INSERT OR IGNORE INTO waste_types (id, name, price) VALUES (1, 'Plastik', 1000);
+	    INSERT OR IGNORE INTO waste_types (id, name, price) VALUES (2, 'Kertas', 500);
+	    INSERT OR IGNORE INTO waste_types (id, name, price) VALUES (3, 'Logam', 2000);
+	    INSERT OR IGNORE INTO waste_types (id, name, price) VALUES (4, 'Kaca', 1500);
+	    INSERT OR IGNORE INTO waste_types (id, name, price) VALUES (5, 'Kain', 500);
+	    INSERT OR IGNORE INTO waste_types (id, name, price) VALUES (6, 'Karet', 500);
 
         CREATE TABLE IF NOT EXISTS deposit_requests_status (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -82,10 +82,10 @@ async function main() {
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-        INSERT OR IGNORE INTO deposit_requests_status (name) VALUES ('Menunggu Sampah');
-        INSERT OR IGNORE INTO deposit_requests_status (name) VALUES ('Diproses');
-        INSERT OR IGNORE INTO deposit_requests_status (name) VALUES ('Selesai');
-        INSERT OR IGNORE INTO deposit_requests_status (name) VALUES ('Ditolak');
+        INSERT OR IGNORE INTO deposit_requests_status (id, name) VALUES (1, 'Menunggu Sampah');
+        INSERT OR IGNORE INTO deposit_requests_status (id, name) VALUES (2, 'Diproses');
+        INSERT OR IGNORE INTO deposit_requests_status (id, name) VALUES (3, 'Selesai');
+        INSERT OR IGNORE INTO deposit_requests_status (id, name) VALUES (4, 'Ditolak');
 
         CREATE TABLE IF NOT EXISTS deposit_requests (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -109,10 +109,10 @@ async function main() {
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-        INSERT OR IGNORE INTO withdraw_requests_status (name) VALUES ('Menunggu Konfirmasi');
-        INSERT OR IGNORE INTO withdraw_requests_status (name) VALUES ('Diproses');
-        INSERT OR IGNORE INTO withdraw_requests_status (name) VALUES ('Selesai');
-        INSERT OR IGNORE INTO withdraw_requests_status (name) VALUES ('Ditolak');
+        INSERT OR IGNORE INTO withdraw_requests_status (id, name) VALUES (1, 'Menunggu Konfirmasi');
+        INSERT OR IGNORE INTO withdraw_requests_status (id, name) VALUES (2, 'Diproses');
+        INSERT OR IGNORE INTO withdraw_requests_status (id, name) VALUES (3, 'Selesai');
+        INSERT OR IGNORE INTO withdraw_requests_status (id, name) VALUES (4, 'Ditolak');
 
         CREATE TABLE IF NOT EXISTS withdraw_provider (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -123,8 +123,8 @@ async function main() {
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
         );
 
-	    INSERT OR IGNORE INTO withdraw_provider (name, minimum, require_bank_account) VALUES ('Transfer Bank', 10000, 1);
-        INSERT OR IGNORE INTO withdraw_provider (name, minimum, require_bank_account) VALUES ('Ambil di Tempat', 10000, 0);
+        INSERT OR IGNORE INTO withdraw_provider (id, fee, name, minimum, require_bank_account) VALUES (1, 0, 'Ambil di Tempat', 10000, 0);
+	    INSERT OR IGNORE INTO withdraw_provider (id, fee, name, minimum, require_bank_account) VALUES (2, 6500, 'Transfer Bank', 10000, 1);
 
         CREATE TABLE IF NOT EXISTS user_bank_accounts (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
