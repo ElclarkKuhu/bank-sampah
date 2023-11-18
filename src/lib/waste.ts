@@ -114,59 +114,6 @@ export async function get_deposit_request(id: number) {
 	};
 }
 
-/**
- * Create a withdraw request
- */
-export async function create_withdraw_request(
-	user_id: number,
-	provider_id: number,
-	amount: number,
-	fee: number
-) {
-	const result = await client.execute({
-		sql: 'INSERT INTO withdraw_requests (user_id, provider_id, amount, fee) VALUES (?, ?, ?, ?)',
-		args: [user_id, provider_id, amount, fee]
-	});
-
-	return result.lastInsertRowid as number | undefined;
-}
-
-/**
- * Update a withdraw request status
- * @param {number} id
- * @param {number} status
- */
-export async function update_withdraw_request_status(id: number, status: number) {
-	await client.execute({
-		sql: 'UPDATE withdraw_requests SET status_id = ? WHERE id = ?',
-		args: [status, id]
-	});
-}
-
-/**
- * Get withdraw request information
- */
-export async function get_withdraw_request(id: number) {
-	const result = await client.execute({
-		sql: 'SELECT * FROM withdraw_requests WHERE id = ?',
-		args: [id]
-	});
-
-	if (result.rows.length == 0) {
-		return undefined;
-	}
-
-	return {
-		id: result.rows[0].id as number,
-		user_id: result.rows[0].user_id as number,
-		provider_id: result.rows[0].provider_id as number,
-		amount: result.rows[0].amount as number,
-		status_id: result.rows[0].status_id as number,
-		created_at: result.rows[0].created_at as string,
-		updated_at: result.rows[0].updated_at as string
-	};
-}
-
 type WasteType = {
 	id: number;
 	name: string;
