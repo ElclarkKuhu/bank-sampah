@@ -130,7 +130,7 @@ async function main() {
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
             user_id INTEGER NOT NULL UNIQUE,
             bank_name varchar(255) NOT NULL,
-            bank_number INTEGER NOT NULL,
+            bank_code varchar(3) NOT NULL,
             account_name varchar(255) NOT NULL,
             account_number varchar(255) NOT NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
