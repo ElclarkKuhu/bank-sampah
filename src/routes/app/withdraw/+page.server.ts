@@ -1,7 +1,7 @@
 import { redirect, fail } from '@sveltejs/kit';
 import { get_user_by_id } from '$lib/auth';
-import { create_withdraw_request } from '$lib/waste';
 import {
+	create_withdraw_request,
 	get_all_withdraw_providers,
 	get_user_bank_account,
 	get_withdraw_provider
