@@ -202,21 +202,20 @@
 
 	.header {
 		display: flex;
-		justify-content: space-between;
 		align-items: center;
+		justify-content: space-between;
 	}
 
 	.profile {
 		display: block;
 		width: 3.5rem;
 		height: 3.5rem;
-		border-radius: 50%;
-		overflow: hidden;
-
 		padding: 0.25rem;
+		overflow: hidden;
+		border-radius: 50%;
 		background-color: var(--color-surface-5);
 
-		transition: background-color 100ms ease;
+		transition: background-color 100ms linear;
 	}
 
 	.profile:hover {
@@ -248,6 +247,7 @@
 
 	.action-menu-wrapper {
 		padding: 0 0.5rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.action-menu {
