@@ -131,6 +131,38 @@ export async function get_withdraw_request(id: number) {
 	};
 }
 
+/**
+ * Get all user withdraw requests
+ */
+export async function get_all_user_withdraw_requests(
+	user_id: number,
+	limit: number = 10,
+	offset: number = 0
+) {
+	const result = await client.execute({
+		sql: 'SELECT withdraw_requests.*, withdraw_requests_status.name AS status_name, withdraw_provider.name AS provider_name FROM withdraw_requests JOIN withdraw_requests_status ON withdraw_requests.status_id = withdraw_requests_status.id JOIN withdraw_provider ON withdraw_requests.provider_id = withdraw_provider.id WHERE withdraw_requests.user_id = ? ORDER BY withdraw_requests.id DESC LIMIT ? OFFSET ?',
+		args: [user_id, limit, offset]
+	});
+
+	const requests = [];
+
+	for (const row of result.rows) {
+		requests.push({
+			id: row.id as number,
+			fee: row.fee as number,
+			amount: row.amount as number,
+			status_id: row.status_id as number,
+			status_name: row.status_name as string,
+			provider_id: row.provider_id as number,
+			provider_name: row.provider_name as string,
+			created_at: row.created_at as string,
+			updated_at: row.updated_at as string
+		});
+	}
+
+	return requests;
+}
+
 const withdraw_provider_cache = new Map<number, WithdrawProvider>();
 
 /**

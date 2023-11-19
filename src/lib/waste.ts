@@ -1,61 +1,6 @@
 import { client } from './data';
 
 /**
- * Get user deposit and withdraw history
- */
-export async function get_history(user_id: number): Promise<any> {
-	const results = await client.batch([
-		{
-			sql: 'SELECT deposit_requests.*, deposit_requests_status.name AS status_name, waste_types.name AS waste_type_name FROM deposit_requests JOIN deposit_requests_status ON deposit_requests.status_id = deposit_requests_status.id JOIN waste_types ON deposit_requests.waste_type_id = waste_types.id WHERE user_id = ?',
-			args: [user_id]
-		},
-		{
-			sql: 'SELECT withdraw_requests.*, withdraw_requests_status.name AS status_name, withdraw_provider.name AS provider_name FROM withdraw_requests JOIN withdraw_requests_status ON withdraw_requests.status_id = withdraw_requests_status.id JOIN withdraw_provider ON withdraw_requests.provider_id = withdraw_provider.id WHERE user_id = ?',
-			args: [user_id]
-		}
-	]);
-
-	const history = [];
-
-	for (const deposit_request of results[0].rows) {
-		history.push({
-			type: 'deposit',
-			id: deposit_request.id as number,
-			price: deposit_request.price as number,
-			weight: deposit_request.weight as number,
-			status_id: deposit_request.status_id as number,
-			status_name: deposit_request.status_name as string,
-			waste_type_id: deposit_request.waste_type_id as number,
-			waste_type_name: deposit_request.waste_type_name as string,
-			waste_bank_id: deposit_request.waste_bank_id as number,
-			created_at: deposit_request.created_at as string,
-			updated_at: deposit_request.updated_at as string
-		});
-	}
-
-	for (const withdraw_request of results[1].rows) {
-		history.push({
-			type: 'withdraw',
-			id: withdraw_request.id as number,
-			fee: withdraw_request.fee as number,
-			amount: withdraw_request.amount as number,
-			status_id: withdraw_request.status_id as number,
-			status_name: withdraw_request.status_name as string,
-			provider_id: withdraw_request.provider_id as number,
-			provider_name: withdraw_request.provider_name as string,
-			created_at: withdraw_request.created_at as string,
-			updated_at: withdraw_request.updated_at as string
-		});
-	}
-
-	history.sort((a, b) => {
-		return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
-	});
-
-	return history;
-}
-
-/**
  * Create a deposit request
  */
 export async function create_deposit_request(
@@ -112,6 +57,39 @@ export async function get_deposit_request(id: number) {
 		waste_type_id: result.rows[0].waste_type_id as number,
 		waste_type_name: result.rows[0].waste_type_name as string
 	};
+}
+
+/**
+ * Get all user deposit requests
+ */
+export async function get_all_user_deposit_requests(
+	user_id: number,
+	limit: number = 10,
+	offset: number = 0
+) {
+	const result = await client.execute({
+		sql: 'SELECT deposit_requests.*, deposit_requests_status.name AS status_name, waste_types.name AS waste_type_name FROM deposit_requests JOIN deposit_requests_status ON deposit_requests.status_id = deposit_requests_status.id JOIN waste_types ON deposit_requests.waste_type_id = waste_types.id WHERE user_id = ? ORDER BY deposit_requests.created_at DESC LIMIT ? OFFSET ?',
+		args: [user_id, limit, offset]
+	});
+
+	const requests = [];
+
+	for (const row of result.rows) {
+		requests.push({
+			id: row.id as number,
+			price: row.price as number,
+			weight: row.weight as number,
+			status_id: row.status_id as number,
+			status_name: row.status_name as string,
+			waste_type_id: row.waste_type_id as number,
+			waste_type_name: row.waste_type_name as string,
+			waste_bank_id: row.waste_bank_id as number,
+			created_at: row.created_at as string,
+			updated_at: row.updated_at as string
+		});
+	}
+
+	return requests;
 }
 
 type WasteType = {
