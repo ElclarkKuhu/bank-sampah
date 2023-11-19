@@ -43,7 +43,7 @@ export const actions = {
 			return fail(401, { error: 'Unauthorized' });
 		}
 
-		if (user.credit < credit_amount) {
+		if (user.credits < credit_amount + withdraw_provider.fee) {
 			return fail(400, { error: 'Kredit anda tidak cukup' });
 		}
 
