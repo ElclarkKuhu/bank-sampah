@@ -132,7 +132,9 @@
 						</div>
 					</div>
 				{:else}
-					<span>Belum ada riwayat</span>
+					<div class="no-history">
+						<span>Belum ada riwayat</span>
+					</div>
 				{/if}
 			{:else}
 				{#each history as transaction}
@@ -293,6 +295,18 @@
 
 	.action-menu a {
 		width: 100%;
+	}
+
+	.no-history {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		width: 100%;
+		height: 100%;
+		padding: 1rem;
+		border-radius: 1rem;
+		background-color: var(--color-surface-1);
 	}
 
 	.loading {
