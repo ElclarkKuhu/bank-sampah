@@ -29,8 +29,8 @@ type User = {
 	last_access: number;
 };
 
-const SESSION_CACHE: Map<string, Session> = new Map();
-const USER_CACHE: Map<number, User> = new Map();
+export const SESSION_CACHE: Map<string, Session> = new Map();
+export const USER_CACHE: Map<number, User> = new Map();
 
 export async function login(email: string, password: string) {
 	const result = await client.execute({

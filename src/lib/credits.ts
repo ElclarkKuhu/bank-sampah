@@ -1,4 +1,5 @@
 import { client } from './data';
+import { USER_CACHE } from './auth';
 
 /**
  * Get user bank account information
@@ -88,12 +89,26 @@ export async function create_withdraw_request(
 	amount: number,
 	fee: number
 ) {
-	const result = await client.execute({
-		sql: 'INSERT INTO withdraw_requests (user_id, provider_id, amount, fee) VALUES (?, ?, ?, ?)',
-		args: [user_id, provider_id, amount, fee]
-	});
+	const transaction = await client.transaction();
 
-	return result.lastInsertRowid as number | undefined;
+	try {
+		const result = await transaction.execute({
+			sql: 'INSERT INTO withdraw_requests (user_id, provider_id, amount, fee) VALUES (?, ?, ?, ?)',
+			args: [user_id, provider_id, amount, fee]
+		});
+
+		await transaction.execute({
+			sql: 'UPDATE users SET credits = credits - ? WHERE id = ?',
+			args: [amount + fee, user_id]
+		});
+
+		await transaction.commit();
+		USER_CACHE.delete(user_id);
+
+		return result.lastInsertRowid as number | undefined;
+	} finally {
+		transaction.close();
+	}
 }
 
 /**
