@@ -1,12 +1,10 @@
 <noscript>
 	<section class="noscript-wrapper">
 		<div class="noscript container center">
-			<h3 class="text-headline-small" style="margin: 0; font-weight: 600;">
-				JavaScript Tidak Aktif!
-			</h3>
+			<h3 class="text-headline-small" style="margin: 0; font-weight: 600;">Aktifkan JavaScript!</h3>
 			<p style="margin: 0;">
-				JavaScript tidak aktif di browser Anda. Silakan aktifkan JavaScript untuk menggunakan
-				aplikasi ini.
+				JavaScript dinonaktifkan. Beberapa fitur mungkin tidak berfungsi. Aktifkan JavaScript untuk
+				pengalaman terbaik.
 			</p>
 		</div>
 	</section>
