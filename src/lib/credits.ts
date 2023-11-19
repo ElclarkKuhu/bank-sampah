@@ -111,20 +111,21 @@ export async function update_withdraw_request_status(id: number, status: number)
  */
 export async function get_withdraw_request(id: number) {
 	const result = await client.execute({
-		sql: 'SELECT * FROM withdraw_requests WHERE id = ?',
+		sql: 'SELECT withdraw_requests.*, withdraw_requests_status.name AS status_name, withdraw_provider.name AS provider_name FROM withdraw_requests JOIN withdraw_requests_status ON withdraw_requests.status_id = withdraw_requests_status.id JOIN withdraw_provider ON withdraw_requests.provider_id = withdraw_provider.id WHERE withdraw_requests.id = ?',
 		args: [id]
 	});
 
-	if (result.rows.length == 0) {
-		return undefined;
-	}
+	if (result.rows.length == 0) return undefined;
 
 	return {
 		id: result.rows[0].id as number,
-		user_id: result.rows[0].user_id as number,
-		provider_id: result.rows[0].provider_id as number,
+		fee: result.rows[0].fee as number,
 		amount: result.rows[0].amount as number,
+		user_id: result.rows[0].user_id as number,
 		status_id: result.rows[0].status_id as number,
+		status_name: result.rows[0].status_name as string,
+		provider_id: result.rows[0].provider_id as number,
+		provider_name: result.rows[0].provider_name as string,
 		created_at: result.rows[0].created_at as string,
 		updated_at: result.rows[0].updated_at as string
 	};
