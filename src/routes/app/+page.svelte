@@ -1,7 +1,8 @@
 <script lang="ts">
-	import NoScript from '$lib/components/noScript.svelte';
 	import '$styles/button.css';
 	import { onMount } from 'svelte';
+
+	import NoScript from '$lib/components/noScript.svelte';
 
 	export let data;
 
@@ -35,7 +36,12 @@
 	let location = 'Dinas Lingkungan Hidup Minahasa';
 	let loading_history = true;
 
-	const default_avatar = 'https://avatars.githubusercontent.com/u/56132780?v=4';
+	const default_avatar = new URL('https://ui-avatars.com/api/');
+	default_avatar.searchParams.set('name', data.name);
+	default_avatar.searchParams.set('background', '006e0c');
+	default_avatar.searchParams.set('color', 'ffffff');
+	default_avatar.searchParams.set('font-size', '0.55');
+	default_avatar.searchParams.set('bold', 'true');
 
 	onMount(async () => {
 		history = await get_history();
@@ -71,7 +77,10 @@
 		</div>
 		<div class="right">
 			<a class="profile" href="/app/profile">
-				<img src={data.avatar || default_avatar} alt={`Foto profil ${data.name.split(' ')[0]}`} />
+				<img
+					src={data.avatar || default_avatar.href}
+					alt={`Foto profil ${data.name.split(' ')[0]}`}
+				/>
 			</a>
 		</div>
 	</div>
