@@ -103,7 +103,34 @@
 		<div class="transactions">
 			{#if loading_history || history.length == 0}
 				{#if loading_history}
-					<span>Memuat...</span>
+					<div class="loading">
+						<div class="loading-icon" />
+						<div class="loading-info">
+							<div class="loading-title" />
+							<div class="loading-date" />
+						</div>
+					</div>
+					<div class="loading">
+						<div class="loading-icon" />
+						<div class="loading-info">
+							<div class="loading-title" />
+							<div class="loading-date" />
+						</div>
+					</div>
+					<div class="loading">
+						<div class="loading-icon" />
+						<div class="loading-info">
+							<div class="loading-title" />
+							<div class="loading-date" />
+						</div>
+					</div>
+					<div class="loading">
+						<div class="loading-icon" />
+						<div class="loading-info">
+							<div class="loading-title" />
+							<div class="loading-date" />
+						</div>
+					</div>
 				{:else}
 					<span>Belum ada riwayat</span>
 				{/if}
@@ -266,5 +293,72 @@
 
 	.action-menu a {
 		width: 100%;
+	}
+
+	.loading {
+		display: grid;
+		align-items: center;
+		grid-template-columns: max-content 1fr;
+
+		gap: 1rem;
+		padding: 0.5rem;
+		border-radius: 1rem;
+		background-color: var(--color-surface-1);
+
+		animation: loading 1s linear infinite alternate;
+	}
+
+	.loading:nth-child(1) {
+		animation-delay: 0ms;
+	}
+
+	.loading:nth-child(2) {
+		animation-delay: 100ms;
+	}
+
+	.loading:nth-child(3) {
+		animation-delay: 200ms;
+	}
+
+	.loading:nth-child(4) {
+		animation-delay: 300ms;
+	}
+
+	.loading-icon {
+		width: 3.5rem;
+		height: 3.5rem;
+		border-radius: 0.75rem;
+		background-color: var(--color-surface-1);
+	}
+
+	.loading-info {
+		width: 100%;
+	}
+
+	.loading-title {
+		width: 95%;
+		height: 1rem;
+		margin-bottom: 0.25rem;
+		border-radius: 0.25rem;
+		background-color: var(--color-surface-1);
+	}
+
+	.loading-date {
+		width: 60%;
+		height: 1rem;
+		border-radius: 0.25rem;
+		background-color: var(--color-surface-1);
+	}
+
+	@keyframes loading {
+		0% {
+			opacity: 0.5;
+		}
+		50% {
+			opacity: 1;
+		}
+		100% {
+			opacity: 0.5;
+		}
 	}
 </style>
