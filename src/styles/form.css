@@ -4,7 +4,7 @@
 
 	width: 100%;
 	border: none;
-	padding: 0.75rem 0;
+	padding: 0.5rem 0;
 
 	background-color: transparent;
 }
@@ -20,7 +20,7 @@
 	color: unset;
 
 	border: none;
-	padding: 0.75rem 0;
+	padding: 0.5rem 0;
 
 	background-color: transparent;
 }
@@ -35,7 +35,7 @@
 }
 
 .input-box {
-	padding: 0 1rem;
+	padding: 0 0.5rem;
 	border-radius: 0.75rem;
 	border: 0.125rem solid transparent;
 	background-color: var(--color-surface-1);
