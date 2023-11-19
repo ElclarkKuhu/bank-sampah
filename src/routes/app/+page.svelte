@@ -99,7 +99,7 @@
 
 <section class="history-wrapper">
 	<div class="history container center">
-		<h2 class="text-headline-small" style="padding: 0 0.5rem;">Riwayat</h2>
+		<h2 class="text-headline-small" style="margin: 0 0 0.5rem 0.5rem;">Riwayat</h2>
 		<div class="transactions">
 			{#if loading_history || history.length == 0}
 				{#if loading_history}
@@ -172,11 +172,14 @@
 		color: unset;
 		text-decoration: none;
 
-		display: flex;
+		display: grid;
 		align-items: center;
+		grid-template-columns: max-content 1fr;
+
 		gap: 1rem;
-		border-radius: 1rem;
 		padding: 0.5rem;
+		align-items: center;
+		border-radius: 1rem;
 		background-color: var(--color-surface-2);
 	}
 
