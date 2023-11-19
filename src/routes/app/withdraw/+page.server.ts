@@ -44,7 +44,7 @@ export const actions = {
 		}
 
 		if (user.credits < credit_amount + withdraw_provider.fee) {
-			return fail(400, { error: 'Kredit anda tidak cukup' });
+			return fail(400, { error: 'Saldo anda tidak cukup' });
 		}
 
 		let bank_account = undefined;

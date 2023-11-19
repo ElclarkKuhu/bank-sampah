@@ -19,11 +19,11 @@
 </script>
 
 <svelte:head>
-	<title>Tarik - Bank Sampah</title>
+	<title>Tarik Saldo - Bank Sampah</title>
 	<meta name="theme-color" content="var(--color-on-primary)" />
 </svelte:head>
 
-<Header title="Tarik Tunai" back_href="/app" />
+<Header title="Tarik Saldo" back_href="/app" />
 
 <NoScript />
 
