@@ -73,7 +73,9 @@
 	<div class="header container center">
 		<div class="left">
 			<span class="text-label-medium">Saldo</span>
-			<h1 class="text-headline-medium" style="margin: 0;">Rp{data.credits}</h1>
+			<h1 class="text-headline-medium" style="margin: 0;">
+				Rp{data.credits.toLocaleString('id-ID')}
+			</h1>
 		</div>
 		<div class="right">
 			<a class="profile" href="/app/profile">
@@ -112,13 +114,6 @@
 		<div class="transactions">
 			{#if loading_history || history.length == 0}
 				{#if loading_history}
-					<div class="loading">
-						<div class="loading-icon" />
-						<div class="loading-info">
-							<div class="loading-title" />
-							<div class="loading-date" />
-						</div>
-					</div>
 					<div class="loading">
 						<div class="loading-icon" />
 						<div class="loading-info">
