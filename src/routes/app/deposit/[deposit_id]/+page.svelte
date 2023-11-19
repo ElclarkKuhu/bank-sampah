@@ -7,10 +7,21 @@
 	export let data;
 	const deposit_id = $page.params.deposit_id;
 
-	// Google Maps Directions Link using place_id
-	const directions_link = `https://www.google.com/maps/dir//${encodeURIComponent(
-		data.waste_bank_place_id
-	)}/`;
+	function generate_directions_link(place_id: string) {
+		return `https://www.google.com/maps/dir//${encodeURIComponent(place_id)}/`;
+	}
+
+	function format_date(time: string) {
+		const date = new Date(time);
+		const options = {
+			year: 'numeric',
+			month: 'short',
+			day: 'numeric',
+			hour: 'numeric',
+			minute: 'numeric'
+		} as Intl.DateTimeFormatOptions;
+		return new Intl.DateTimeFormat('id-ID', options).format(date);
+	}
 
 	function left_pad(num: number, size: number) {
 		let s = num + '';
@@ -19,13 +30,9 @@
 	}
 
 	const about = [
-		// Menunggu Sampah
 		'Mohon antar sampah Anda ke Bank Sampah yang dipilih.',
-		// Dalam Proses
 		'Sampah Anda sedang diproses oleh Bank Sampah. Silahkan tunggu.',
-		// Selesai
 		'Sampah Anda sudah selesai diproses oleh Bank Sampah. Silahkan ambil hasilnya.',
-		// Dibatalkan
 		'Proses setor sampah dibatalkan. Silahkan hubungi Bank Sampah terkait.'
 	];
 </script>
@@ -36,18 +43,6 @@
 </svelte:head>
 
 <Header title="Sampah {data.waste_type_name}" back_href="/app" />
-
-<section class="detail-wrapper">
-	<div class="detail container center">
-		<div class="text-body-large">
-			{data.waste_type_name}
-			{data.weight}Kg
-		</div>
-		<div style="opacity: .75;">
-			#{left_pad(data.id, 4)}
-		</div>
-	</div>
-</section>
 
 <section class="status-wrapper">
 	<div class="status container center">
@@ -60,19 +55,65 @@
 	</div>
 </section>
 
-<section class="location-wrapper">
-	<div class="location container center">
-		<span class="text-body-large">{data.waste_bank_name}</span>
-		<span>{data.waste_bank_address}</span>
-		<a
-			class="button"
-			style="width: 100%; border-radius: 0.5rem;"
-			href={directions_link}
-			target="_blank"
-			rel="noopener noreferrer"
-		>
-			Petunjuk arah Google Maps
-		</a>
+{#if data.status_id < 3}
+	<section class="location-wrapper">
+		<div class="location container center">
+			<div class="location-name text-body-large">{data.waste_bank_name}</div>
+			<div class="location-address">{data.waste_bank_address}</div>
+			<a
+				class="button location-button"
+				style="width: 100%; border-radius: 0.5rem;"
+				href={generate_directions_link(data.waste_bank_place_id)}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				Petunjuk arah Google Maps
+			</a>
+		</div>
+	</section>
+{/if}
+
+<section class="detail-wrapper">
+	<div class="detail container center">
+		<div class="row">
+			<span class="title">Kode Transaksi</span>
+			<span class="value">#{left_pad(data.id, 4)}</span>
+		</div>
+		<div class="row">
+			<span class="title">Status Transaksi</span>
+			<span class="value">{data.status_name}</span>
+		</div>
+		<div class="row">
+			<span class="title">Tanggal Transaksi</span>
+			<span class="value">
+				{format_date(data.created_at)}
+			</span>
+		</div>
+
+		<div class="separator" />
+
+		<div class="row">
+			<span class="title">Berat Sampah</span>
+			<span class="value">{data.weight} Kg</span>
+		</div>
+		<div class="row">
+			<span class="title">Jenis Sampah</span>
+			<span class="value">{data.waste_type_name}</span>
+		</div>
+
+		<div class="separator" />
+
+		<div class="row" style="font-weight: 600;">
+			<span class="title">Harga {data.waste_type_name}</span>
+			<span class="value">Rp{data.price.toLocaleString('id-ID')}/Kg</span>
+		</div>
+
+		<div class="separator" />
+
+		<div class="row" style="font-weight: 600;">
+			<span>Total Harga</span>
+			<span>Rp{(data.price * data.weight).toLocaleString('id-ID')}</span>
+		</div>
 	</div>
 </section>
 
@@ -83,13 +124,27 @@
 	}
 
 	.detail {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
+		padding: 0.5rem;
+	}
 
-		padding: 1rem;
-		border-radius: 0.5rem;
-		background-color: var(--color-surface-5);
+	.row {
+		display: flex;
+		justify-content: space-between;
+	}
+
+	.title {
+		font-weight: 300;
+		opacity: 0.75;
+	}
+
+	.value {
+		text-align: right;
+	}
+
+	.separator {
+		opacity: 0.5;
+		margin: 0.5rem 0;
+		border-bottom: 1px solid var(--color-outline);
 	}
 
 	.status-wrapper {
@@ -108,14 +163,17 @@
 		padding-bottom: 0.5rem;
 	}
 
-	/* TODO: You Know */
 	.location {
-		display: flex;
-		flex-direction: column;
-
-		gap: 0.5rem;
 		padding: 1rem;
 		border-radius: 0.5rem;
 		background-color: var(--color-surface-5);
+	}
+
+	.location-name {
+		margin-bottom: 0.25rem;
+	}
+
+	.location-address {
+		margin-bottom: 0.5rem;
 	}
 </style>
