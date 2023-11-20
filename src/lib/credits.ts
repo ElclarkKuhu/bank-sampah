@@ -72,14 +72,6 @@ export async function update_user_bank_account(
 	return result.rowsAffected > 0;
 }
 
-type WithdrawProvider = {
-	id: number;
-	fee: number;
-	name: string;
-	minimum: number;
-	require_bank_account: boolean;
-};
-
 /**
  * Create a withdraw request
  */
@@ -147,18 +139,23 @@ export async function get_withdraw_request(id: number) {
 }
 
 /**
- * Get all user withdraw requests
+ * Get all withdraw requests
  */
-export async function get_all_user_withdraw_requests(
-	user_id: number,
+export async function get_withdraw_requests(
+	user_id?: number,
 	limit: number = 10,
 	offset: number = 0
 ) {
-	const result = await client.execute({
-		sql: 'SELECT withdraw_requests.*, withdraw_requests_status.name AS status_name, withdraw_provider.name AS provider_name FROM withdraw_requests JOIN withdraw_requests_status ON withdraw_requests.status_id = withdraw_requests_status.id JOIN withdraw_provider ON withdraw_requests.provider_id = withdraw_provider.id WHERE withdraw_requests.user_id = ? ORDER BY withdraw_requests.id DESC LIMIT ? OFFSET ?',
-		args: [user_id, limit, offset]
-	});
+	let sql =
+		'SELECT withdraw_requests.*, withdraw_requests_status.name AS status_name, withdraw_provider.name AS provider_name FROM withdraw_requests JOIN withdraw_requests_status ON withdraw_requests.status_id = withdraw_requests_status.id JOIN withdraw_provider ON withdraw_requests.provider_id = withdraw_provider.id ORDER BY withdraw_requests.created_at DESC LIMIT ? OFFSET ?';
+	let args = [limit, offset];
 
+	if (user_id) {
+		sql = sql.replace('ORDER BY', 'WHERE withdraw_requests.user_id = ? ORDER BY');
+		args.unshift(user_id);
+	}
+
+	const result = await client.execute({ sql, args });
 	const requests = [];
 
 	for (const row of result.rows) {
@@ -177,6 +174,30 @@ export async function get_all_user_withdraw_requests(
 
 	return requests;
 }
+
+/**
+ * Get withdraw requests count
+ */
+export async function get_withdraw_requests_count(user_id?: number) {
+	let sql = 'SELECT COUNT(*) AS count FROM withdraw_requests';
+	let args = [];
+
+	if (user_id) {
+		sql = sql + ' WHERE user_id = ?';
+		args.push(user_id);
+	}
+
+	const result = await client.execute({ sql, args });
+	return result.rows[0].count as number;
+}
+
+type WithdrawProvider = {
+	id: number;
+	fee: number;
+	name: string;
+	minimum: number;
+	require_bank_account: boolean;
+};
 
 const withdraw_provider_cache = new Map<number, WithdrawProvider>();
 

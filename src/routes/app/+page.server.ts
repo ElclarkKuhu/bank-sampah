@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import { get_user_by_id } from '$lib/auth.js';
-import { get_all_user_withdraw_requests } from '$lib/credits.js';
-import { get_all_user_deposit_requests } from '$lib/waste.js';
+import { get_withdraw_requests } from '$lib/credits.js';
+import { get_deposit_requests } from '$lib/waste.js';
 
 type History = {
 	title: string;
@@ -29,8 +29,8 @@ export async function load({ locals }) {
 		throw redirect(302, '/login');
 	}
 
-	const deposit_requests = await get_all_user_deposit_requests(locals.user_id, 5, 0);
-	const withdraw_requests = await get_all_user_withdraw_requests(locals.user_id, 5, 0);
+	const deposit_requests = await get_deposit_requests(locals.user_id, 5, 0);
+	const withdraw_requests = await get_withdraw_requests(locals.user_id, 5, 0);
 
 	const histories: History[] = [];
 

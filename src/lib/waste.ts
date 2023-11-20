@@ -60,18 +60,23 @@ export async function get_deposit_request(id: number) {
 }
 
 /**
- * Get all user deposit requests
+ * Get multiple deposit request information
  */
-export async function get_all_user_deposit_requests(
-	user_id: number,
+export async function get_deposit_requests(
+	user_id?: number,
 	limit: number = 10,
 	offset: number = 0
 ) {
-	const result = await client.execute({
-		sql: 'SELECT deposit_requests.*, deposit_requests_status.name AS status_name, waste_types.name AS waste_type_name FROM deposit_requests JOIN deposit_requests_status ON deposit_requests.status_id = deposit_requests_status.id JOIN waste_types ON deposit_requests.waste_type_id = waste_types.id WHERE user_id = ? ORDER BY deposit_requests.created_at DESC LIMIT ? OFFSET ?',
-		args: [user_id, limit, offset]
-	});
+	let sql =
+		'SELECT deposit_requests.*, deposit_requests_status.name AS status_name, waste_types.name AS waste_type_name FROM deposit_requests JOIN deposit_requests_status ON deposit_requests.status_id = deposit_requests_status.id JOIN waste_types ON deposit_requests.waste_type_id = waste_types.id ORDER BY deposit_requests.created_at DESC LIMIT ? OFFSET ?';
+	let args = [limit, offset];
 
+	if (user_id) {
+		sql = sql.replace('ORDER BY', 'WHERE deposit_requests.user_id = ? ORDER BY');
+		args.unshift(user_id);
+	}
+
+	const result = await client.execute({ sql, args });
 	const requests = [];
 
 	for (const row of result.rows) {
@@ -90,6 +95,22 @@ export async function get_all_user_deposit_requests(
 	}
 
 	return requests;
+}
+
+/**
+ * Get deposit requests count
+ */
+export async function get_deposit_requests_count(user_id?: number) {
+	let sql = 'SELECT COUNT(*) AS count FROM deposit_requests';
+	let args = [];
+
+	if (user_id) {
+		sql = sql + ' WHERE user_id = ?';
+		args.push(user_id);
+	}
+
+	const result = await client.execute({ sql, args });
+	return result.rows[0].count as number;
 }
 
 type WasteType = {
