@@ -10,41 +10,6 @@
 	default_avatar.searchParams.set('color', 'ffffff');
 	default_avatar.searchParams.set('font-size', '0.55');
 	default_avatar.searchParams.set('bold', 'true');
-
-	type History = {
-		title: string;
-		subtitle: string;
-		url: string;
-		icon: string;
-	};
-
-	let histories: History[] = [];
-
-	for (const deposit of data.deposit_requests) {
-		histories.push({
-			title: `Setor ${deposit.waste_type_name}`,
-			subtitle: deposit.status_id === 3 ? format_date(deposit.created_at) : deposit.status_name,
-			url: `/app/deposit/${deposit.id}`,
-			icon: 'keyboard_arrow_up'
-		});
-	}
-
-	for (const withdraw of data.withdraw_requests) {
-		histories.push({
-			title: 'Tarik Saldo',
-			subtitle: withdraw.status_id === 3 ? format_date(withdraw.created_at) : withdraw.status_name,
-			url: `/app/withdraw/${withdraw.id}`,
-			icon: 'attach_money'
-		});
-	}
-
-	function format_date(date: string) {
-		return new Intl.DateTimeFormat('id-ID', {
-			day: 'numeric',
-			month: 'long',
-			year: 'numeric'
-		}).format(new Date(date));
-	}
 </script>
 
 <svelte:head>
@@ -92,8 +57,8 @@
 	<div class="histories container center">
 		<h2 class="text-headline-small" style="margin: 0 0 0.5rem 0.5rem;">Riwayat</h2>
 		<div class="histories-list">
-			{#if histories.length > 0}
-				{#each histories as history}
+			{#if data.histories.length > 0}
+				{#each data.histories as history}
 					<a href={history.url} class="history">
 						<div class="history-icon">
 							<svg height="24" width="24" fill="currentColor" viewBox="0 -960 960 960">
@@ -119,6 +84,19 @@
 						</div>
 					</a>
 				{/each}
+				{#if data.histories.length === 5}
+					<a href="/app/history" class="history">
+						<div class="history-icon">
+							<svg height="24" width="24" fill="currentColor" viewBox="0 -960 960 960">
+								<path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z" />
+							</svg>
+						</div>
+
+						<div class="history-info">
+							<div class="text-body-large">Lihat semua</div>
+						</div>
+					</a>
+				{/if}
 			{:else}
 				<div class="no-history">
 					<span>Belum ada riwayat</span>
