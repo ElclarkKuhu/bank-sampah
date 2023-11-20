@@ -50,10 +50,9 @@
 
 <svelte:head>
 	<title>#{withdraw_id} Tarik Saldo</title>
-	<meta name="theme-color" content="var(--color-on-primary)" />
 </svelte:head>
 
-<Header title="Tarik Saldo" back_href="/app" />
+<Header title="Tarik Saldo" />
 
 <section class="status-wrapper">
 	<div class="status container center">

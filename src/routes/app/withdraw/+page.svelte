@@ -20,10 +20,9 @@
 
 <svelte:head>
 	<title>Tarik Saldo - Bank Sampah</title>
-	<meta name="theme-color" content="var(--color-on-primary)" />
 </svelte:head>
 
-<Header title="Tarik Saldo" back_href="/app" />
+<Header title="Tarik Saldo" />
 
 <NoScript />
 

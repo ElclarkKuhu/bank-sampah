@@ -10,10 +10,9 @@
 
 <svelte:head>
 	<title>Setor - Bank Sampah</title>
-	<meta name="theme-color" content="var(--color-on-primary)" />
 </svelte:head>
 
-<Header title="Setor" back_href="/app" />
+<Header title="Setor" />
 
 <section class="instruction-wrapper">
 	<div class="instruction container center">

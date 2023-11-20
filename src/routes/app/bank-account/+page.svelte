@@ -11,10 +11,9 @@
 
 <svelte:head>
 	<title>Rekening Bank - Bank Sampah</title>
-	<meta name="theme-color" content="var(--color-on-primary)" />
 </svelte:head>
 
-<Header title="Rekening Bank" back_href="/app" />
+<Header title="Rekening Bank" />
 
 <section class="form-wrapper">
 	<form class="container center" method="POST" action={data.action}>

@@ -39,10 +39,9 @@
 
 <svelte:head>
 	<title>#{deposit_id} Sampah {data.waste_type_name}</title>
-	<meta name="theme-color" content="var(--color-on-primary)" />
 </svelte:head>
 
-<Header title="Sampah {data.waste_type_name}" back_href="/app" />
+<Header title="Sampah {data.waste_type_name}" />
 
 <section class="status-wrapper">
 	<div class="status container center">
