@@ -23,7 +23,7 @@
 <Header title="Riwayat" />
 
 <section class="histories-wrapper">
-	<div class="deposits container center">
+	<div class="histories container center">
 		<h2 class="text-headline-small" style="margin: 0 0 0.5rem 0.5rem;">Setoran</h2>
 		<div class="histories-list">
 			{#if data.deposit_requests.length > 0}
