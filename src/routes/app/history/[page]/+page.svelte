@@ -6,7 +6,6 @@
 
 	// AppData
 	export let data;
-	let page = 1;
 
 	function format_date(date: string) {
 		return new Intl.DateTimeFormat('id-ID', {
@@ -91,8 +90,10 @@
 
 <section class="pages-wrapper">
 	<div class="pages container center">
-		{#if page > 1}
-			<a href={`/app/history/${page - 1}`} class="button" style="border-radius: 0.5rem;"> &#60; </a>
+		{#if data.page > 1}
+			<a href={`/app/history/${data.page - 1}`} class="button" style="border-radius: 0.5rem;">
+				&#60;
+			</a>
 		{/if}
 
 		{#each { length: data.total_pages } as _, i}
@@ -100,15 +101,14 @@
 				href={`/app/history/${i + 1}`}
 				class="button"
 				style="border-radius: 0.5rem;"
-				class:active={page === i + 1}
+				class:primary={data.page === i + 1}
 			>
 				{i + 1}
 			</a>
 		{/each}
 
-		{#if page < data.total_pages}
-			<a href={`/app/history/${page + 1}`} class="button" style="border-radius: 0.5rem;">
-				<!-- < -->
+		{#if data.page < data.total_pages}
+			<a href={`/app/history/${data.page + 1}`} class="button" style="border-radius: 0.5rem;">
 				&#62;
 			</a>
 		{/if}
