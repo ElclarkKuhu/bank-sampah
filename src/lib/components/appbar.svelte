@@ -1,6 +1,6 @@
 <script lang="ts">
 	export let title: string;
-	export let back_href: string;
+	export let back_href = '/app';
 </script>
 
 <header>
