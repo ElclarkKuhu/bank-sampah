@@ -147,13 +147,16 @@ export async function get_withdraw_requests(
 	offset: number = 0
 ) {
 	let sql =
-		'SELECT withdraw_requests.*, withdraw_requests_status.name AS status_name, withdraw_provider.name AS provider_name FROM withdraw_requests JOIN withdraw_requests_status ON withdraw_requests.status_id = withdraw_requests_status.id JOIN withdraw_provider ON withdraw_requests.provider_id = withdraw_provider.id ORDER BY withdraw_requests.created_at DESC LIMIT ? OFFSET ?';
-	let args = [limit, offset];
+		'SELECT withdraw_requests.*, withdraw_requests_status.name AS status_name, withdraw_provider.name AS provider_name FROM withdraw_requests JOIN withdraw_requests_status ON withdraw_requests.status_id = withdraw_requests_status.id JOIN withdraw_provider ON withdraw_requests.provider_id = withdraw_provider.id';
+	let args = [];
 
 	if (user_id) {
-		sql = sql.replace('ORDER BY', 'WHERE withdraw_requests.user_id = ? ORDER BY');
-		args.unshift(user_id);
+		sql = sql + ' WHERE user_id = ?';
+		args.push(user_id);
 	}
+
+	sql = sql + ' ORDER BY created_at DESC LIMIT ? OFFSET ?';
+	args.push(limit, offset);
 
 	const result = await client.execute({ sql, args });
 	const requests = [];

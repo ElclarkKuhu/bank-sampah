@@ -68,13 +68,16 @@ export async function get_deposit_requests(
 	offset: number = 0
 ) {
 	let sql =
-		'SELECT deposit_requests.*, deposit_requests_status.name AS status_name, waste_types.name AS waste_type_name FROM deposit_requests JOIN deposit_requests_status ON deposit_requests.status_id = deposit_requests_status.id JOIN waste_types ON deposit_requests.waste_type_id = waste_types.id ORDER BY deposit_requests.created_at DESC LIMIT ? OFFSET ?';
-	let args = [limit, offset];
+		'SELECT deposit_requests.*, deposit_requests_status.name AS status_name, waste_types.name AS waste_type_name FROM deposit_requests JOIN deposit_requests_status ON deposit_requests.status_id = deposit_requests_status.id JOIN waste_types ON deposit_requests.waste_type_id = waste_types.id';
+	let args = [];
 
 	if (user_id) {
-		sql = sql.replace('ORDER BY', 'WHERE deposit_requests.user_id = ? ORDER BY');
-		args.unshift(user_id);
+		sql = sql + ' WHERE user_id = ?';
+		args.push(user_id);
 	}
+
+	sql = sql + ' ORDER BY created_at DESC LIMIT ? OFFSET ?';
+	args.push(limit, offset);
 
 	const result = await client.execute({ sql, args });
 	const requests = [];
