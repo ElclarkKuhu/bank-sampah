@@ -19,13 +19,10 @@ function format_date(date: string) {
 	}).format(new Date(date));
 }
 
-export async function load({ locals }) {
-	if (!locals.user_id) {
-		throw redirect(302, '/login');
-	}
-
+export async function load({ locals, cookies }) {
 	const user = await get_user_by_id(locals.user_id);
 	if (!user) {
+		cookies.delete('token');
 		throw redirect(302, '/login');
 	}
 
