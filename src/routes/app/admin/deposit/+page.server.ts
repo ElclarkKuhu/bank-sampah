@@ -11,6 +11,7 @@ export async function load({ url }) {
 	const deposit_requests_count = await get_deposit_requests_count();
 
 	return {
+		status_id,
 		pages: {
 			current: page,
 			total: Math.ceil(deposit_requests_count / limit)
