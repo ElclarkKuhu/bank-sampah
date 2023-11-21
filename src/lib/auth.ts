@@ -8,27 +8,6 @@ import { client } from './data';
 const SESSION_EXPIRY = 63072000000; // 2 years
 const CACHE_LIFETIME = 86400000; // 24 hours
 
-type Session = {
-	id: number;
-	token: string;
-	user_id: number;
-	permission_id: number;
-	expires: number;
-	last_used: number;
-};
-
-type User = {
-	id: number;
-	name: string;
-	email: string;
-	avatar: string | undefined;
-	credits: number;
-	permission_id: number;
-	created_at: string;
-	updated_at: string;
-	last_access: number;
-};
-
 export const SESSION_CACHE: Map<string, Session> = new Map();
 export const USER_CACHE: Map<number, User> = new Map();
 
