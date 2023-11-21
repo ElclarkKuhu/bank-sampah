@@ -6,7 +6,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	if (token) {
 		const session = await validate_token(token);
-		event.locals.user_id = session?.user_id;
+		if (session) {
+			event.locals.user_id = session.user_id;
+		}
 	}
 
 	const response = await resolve(event);
