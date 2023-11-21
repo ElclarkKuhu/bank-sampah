@@ -11,6 +11,7 @@ export async function load({ url }) {
 	const withdraw_requests_count = await get_withdraw_requests_count();
 
 	return {
+		status_id,
 		pages: {
 			current: page,
 			total: Math.ceil(withdraw_requests_count / limit)

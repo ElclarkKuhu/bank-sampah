@@ -15,6 +15,24 @@
 
 <Appbar title="Daftar Tarik" back_href="/app/admin" />
 
+<section class="filter-wrapper">
+	<div class="filter container center">
+		<a href="/app/admin/withdraw" class="chip" class:active={!data.status_id}>Semua</a>
+		<a href="/app/admin/withdraw?status_id=1" class="chip" class:active={data.status_id === 1}>
+			Menunggu
+		</a>
+		<a href="/app/admin/withdraw?status_id=2" class="chip" class:active={data.status_id === 2}>
+			Diproses
+		</a>
+		<a href="/app/admin/withdraw?status_id=3" class="chip" class:active={data.status_id === 3}>
+			Selesai
+		</a>
+		<a href="/app/admin/withdraw?status_id=4" class="chip" class:active={data.status_id === 4}>
+			Dibatalkan
+		</a>
+	</div>
+</section>
+
 <section class="withdraws-wrapper">
 	<div class="withdraws container center">
 		<div class="withdraws-list">
@@ -84,6 +102,35 @@
 </section>
 
 <style>
+	.filter-wrapper {
+		padding: 0 0.5rem;
+		margin-bottom: 1rem;
+	}
+
+	.filter {
+		gap: 0.5rem;
+		display: flex;
+
+		overflow-x: auto;
+	}
+
+	.chip {
+		display: inline-block;
+		font: unset;
+		color: unset;
+		text-decoration: none;
+
+		width: max-content;
+		padding: 0.5rem 1rem;
+
+		border-radius: 1rem;
+		border: 2px solid var(--color-surface-5);
+	}
+
+	.chip.active {
+		background-color: var(--color-surface-2);
+	}
+
 	.withdraws-wrapper {
 		padding: 0 0.5rem;
 		margin-bottom: 1rem;
