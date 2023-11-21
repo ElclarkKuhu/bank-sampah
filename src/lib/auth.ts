@@ -216,6 +216,11 @@ export async function get_user_by_id(id: number) {
 	return undefined;
 }
 
+export async function count_users() {
+	const result = await client.execute('SELECT COUNT(*) AS user_count FROM users');
+	return result.rows[0].user_count as number;
+}
+
 function generate_token(length = 64) {
 	const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 	const charsLength = chars.length;
