@@ -64,10 +64,7 @@ export async function get_deposit_request(id: number, user_info: boolean = false
 	args.push(id);
 
 	const result = await client.execute({ sql: sql.join(' '), args });
-
-	if (result.rows.length == 0) {
-		return undefined;
-	}
+	if (result.rows.length == 0) return undefined;
 
 	return {
 		id: result.rows[0].id as number,
