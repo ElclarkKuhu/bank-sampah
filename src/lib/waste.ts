@@ -31,11 +31,39 @@ export async function update_deposit_request_status(id: number, status: number) 
 /**
  * Get deposit request information
  */
-export async function get_deposit_request(id: number) {
-	const result = await client.execute({
-		sql: 'SELECT deposit_requests.*, deposit_requests_status.name AS status_name, waste_banks.name AS waste_bank_name, waste_banks.address AS waste_bank_address, waste_banks.place_id AS waste_bank_place_id, waste_types.name AS waste_type_name FROM deposit_requests JOIN deposit_requests_status ON deposit_requests.status_id = deposit_requests_status.id JOIN waste_banks ON deposit_requests.waste_bank_id = waste_banks.id JOIN waste_types ON deposit_requests.waste_type_id = waste_types.id WHERE deposit_requests.id = ?',
-		args: [id]
-	});
+export async function get_deposit_request(id: number, user_info: boolean = false) {
+	let sql = ['SELECT'];
+	let args = [];
+
+	sql.push('deposit_requests.*,');
+	sql.push('deposit_requests_status.name AS status_name,');
+	sql.push('waste_banks.name AS waste_bank_name,');
+	sql.push('waste_banks.address AS waste_bank_address,');
+	sql.push('waste_banks.place_id AS waste_bank_place_id,');
+	sql.push('waste_types.name AS waste_type_name');
+
+	if (user_info) {
+		sql.push(', users.name AS user_name');
+		sql.push(', users.avatar AS user_avatar');
+		sql.push(', users.email AS user_email');
+	}
+
+	sql.push('FROM deposit_requests');
+
+	sql.push(
+		'JOIN deposit_requests_status ON deposit_requests.status_id = deposit_requests_status.id'
+	);
+	sql.push('JOIN waste_banks ON deposit_requests.waste_bank_id = waste_banks.id');
+	sql.push('JOIN waste_types ON deposit_requests.waste_type_id = waste_types.id');
+
+	if (user_info) {
+		sql.push('JOIN users ON deposit_requests.user_id = users.id');
+	}
+
+	sql.push('WHERE deposit_requests.id = ?');
+	args.push(id);
+
+	const result = await client.execute({ sql: sql.join(' '), args });
 
 	if (result.rows.length == 0) {
 		return undefined;
@@ -43,9 +71,12 @@ export async function get_deposit_request(id: number) {
 
 	return {
 		id: result.rows[0].id as number,
-		user_id: result.rows[0].user_id as number,
-		weight: result.rows[0].weight as number,
 		price: result.rows[0].price as number,
+		weight: result.rows[0].weight as number,
+		user_id: result.rows[0].user_id as number,
+		user_name: result.rows[0].user_name as string | undefined,
+		user_avatar: result.rows[0].user_avatar as string | undefined,
+		user_email: result.rows[0].user_email as string | undefined,
 		created_at: result.rows[0].created_at as string,
 		updated_at: result.rows[0].updated_at as string,
 		status_id: result.rows[0].status_id as number,
