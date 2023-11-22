@@ -117,11 +117,6 @@ export async function update_withdraw_request_status(id: number, status: number)
  * Get withdraw request information
  */
 export async function get_withdraw_request(id: number, user_info: boolean = false) {
-	// const result = await client.execute({
-	// 	sql: 'SELECT withdraw_requests.*, withdraw_requests_status.name AS status_name, withdraw_provider.name AS provider_name FROM withdraw_requests JOIN withdraw_requests_status ON withdraw_requests.status_id = withdraw_requests_status.id JOIN withdraw_provider ON withdraw_requests.provider_id = withdraw_provider.id WHERE withdraw_requests.id = ?',
-	// 	args: [id]
-	// });
-
 	let sql = ['SELECT'];
 	let args = [];
 
@@ -157,6 +152,9 @@ export async function get_withdraw_request(id: number, user_info: boolean = fals
 		fee: result.rows[0].fee as number,
 		amount: result.rows[0].amount as number,
 		user_id: result.rows[0].user_id as number,
+		user_name: result.rows[0].user_name as string | undefined,
+		user_avatar: result.rows[0].user_avatar as string | undefined,
+		user_email: result.rows[0].user_email as string | undefined,
 		status_id: result.rows[0].status_id as number,
 		status_name: result.rows[0].status_name as string,
 		provider_id: result.rows[0].provider_id as number,
