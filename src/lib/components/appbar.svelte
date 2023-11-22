@@ -22,7 +22,6 @@
 <style>
 	header {
 		padding: 0.5rem;
-		margin-bottom: 0.5rem;
 	}
 
 	.header {
