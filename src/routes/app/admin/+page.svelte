@@ -17,3 +17,4 @@
 <!-- <a class="button" href="/app/admin/price">Harga - harga</a> -->
 <a class="button" href="/app/admin/deposit?status_id=1">Permintaan Setoran</a>
 <a class="button" href="/app/admin/withdraw?status_id=1">Permintaan Penarikan</a>
+<a class="button" href="/app/">Back</a>
