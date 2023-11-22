@@ -8,7 +8,7 @@ export async function load({ url }) {
 	const offset = (page - 1) * limit;
 
 	const deposit_requests = await get_deposit_requests(0, limit, offset, 'id', 'DESC', status_id);
-	const deposit_requests_count = await get_deposit_requests_count();
+	const deposit_requests_count = await get_deposit_requests_count(undefined, status_id);
 
 	return {
 		status_id,
