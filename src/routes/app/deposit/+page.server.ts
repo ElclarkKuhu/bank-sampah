@@ -36,13 +36,12 @@ export const actions = {
 			return fail(400, { error: 'Bad Request' });
 		}
 
-		const price = waste_type.price * weight;
 		const deposit_request_id = await create_deposit_request(
 			user_id,
 			waste_type_id,
 			waste_bank_id,
 			weight,
-			price
+			waste_type.price
 		);
 
 		throw redirect(302, `/app/deposit/${deposit_request_id}`);
