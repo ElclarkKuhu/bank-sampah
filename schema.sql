@@ -67,7 +67,7 @@ CREATE TABLE IF NOT EXISTS deposit_requests_status (
 INSERT OR IGNORE INTO deposit_requests_status (id, name) VALUES (1, 'Menunggu Sampah');
 INSERT OR IGNORE INTO deposit_requests_status (id, name) VALUES (2, 'Diproses');
 INSERT OR IGNORE INTO deposit_requests_status (id, name) VALUES (3, 'Selesai');
-INSERT OR IGNORE INTO deposit_requests_status (id, name) VALUES (4, 'Ditolak');
+INSERT OR IGNORE INTO deposit_requests_status (id, name) VALUES (4, 'Dibatalkan');
 
 CREATE TABLE IF NOT EXISTS deposit_requests (
     id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -94,7 +94,7 @@ CREATE TABLE IF NOT EXISTS withdraw_requests_status (
 INSERT OR IGNORE INTO withdraw_requests_status (id, name) VALUES (1, 'Menunggu Konfirmasi');
 INSERT OR IGNORE INTO withdraw_requests_status (id, name) VALUES (2, 'Diproses');
 INSERT OR IGNORE INTO withdraw_requests_status (id, name) VALUES (3, 'Selesai');
-INSERT OR IGNORE INTO withdraw_requests_status (id, name) VALUES (4, 'Ditolak');
+INSERT OR IGNORE INTO withdraw_requests_status (id, name) VALUES (4, 'Dibatalkan');
 
 CREATE TABLE IF NOT EXISTS withdraw_provider (
     id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -112,10 +112,11 @@ CREATE TABLE IF NOT EXISTS user_bank_accounts (
     id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
     user_id INTEGER NOT NULL UNIQUE,
     bank_name varchar(255) NOT NULL,
-    bank_number INTEGER NOT NULL,
+    bank_code varchar(3) NOT NULL,
     account_name varchar(255) NOT NULL,
     account_number varchar(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 );
 
