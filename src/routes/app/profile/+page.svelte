@@ -116,4 +116,14 @@
 	.logout:hover {
 		background-color: var(--color-surface-3);
 	}
+
+	.buttons-wrapper {
+		padding: 0 0.5rem;
+		margin-bottom: 1rem;
+	}
+
+	.buttons {
+		gap: 0.25rem;
+		border-radius: 2.5rem;
+	}
 </style>
