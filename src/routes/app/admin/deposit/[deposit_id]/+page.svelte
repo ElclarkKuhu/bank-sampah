@@ -29,7 +29,7 @@
 		'Nasabah sedang menuju ke Bank Sampah yang dipilih. Jika nasabah sudah sampai, silahkan klik tombol "Proses".',
 		'Silahkan pastikan Sampah sesuai dengan jenis yang dipilih dan beratnya sesuai dengan yang tertera.',
 		'Proses transaksi telah selesai.',
-		'Proses transaksi telah dibatalkan.'
+		'Proses transaksi sampah telah dibatalkan oleh nasabah atau bank sampah.'
 	];
 </script>
 
