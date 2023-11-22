@@ -116,7 +116,11 @@ export async function update_withdraw_request_status(id: number, status: number)
 /**
  * Get withdraw request information
  */
-export async function get_withdraw_request(id: number, user_info: boolean = false) {
+export async function get_withdraw_request(
+	id: number,
+	user_info: boolean = false,
+	bank_info: boolean = false
+) {
 	let sql = ['SELECT'];
 	let args = [];
 
@@ -128,6 +132,14 @@ export async function get_withdraw_request(id: number, user_info: boolean = fals
 		sql.push(', users.name AS user_name');
 		sql.push(', users.avatar AS user_avatar');
 		sql.push(', users.email AS user_email');
+		sql.push(', users.credits AS user_credits');
+	}
+
+	if (bank_info) {
+		sql.push(', user_bank_accounts.bank_name AS bank_name');
+		sql.push(', user_bank_accounts.bank_code AS bank_code');
+		sql.push(', user_bank_accounts.account_name AS account_name');
+		sql.push(', user_bank_accounts.account_number AS account_number');
 	}
 
 	sql.push('FROM withdraw_requests');
@@ -139,6 +151,11 @@ export async function get_withdraw_request(id: number, user_info: boolean = fals
 
 	if (user_info) {
 		sql.push('JOIN users ON withdraw_requests.user_id = users.id');
+	}
+	if (bank_info) {
+		sql.push(
+			'LEFT JOIN user_bank_accounts ON withdraw_requests.user_id = user_bank_accounts.user_id'
+		);
 	}
 
 	sql.push('WHERE withdraw_requests.id = ?');
@@ -155,6 +172,11 @@ export async function get_withdraw_request(id: number, user_info: boolean = fals
 		user_name: result.rows[0].user_name as string | undefined,
 		user_avatar: result.rows[0].user_avatar as string | undefined,
 		user_email: result.rows[0].user_email as string | undefined,
+		user_credits: result.rows[0].user_credits as number | undefined,
+		bank_name: result.rows[0].bank_name as string | undefined,
+		bank_code: result.rows[0].bank_code as string | undefined,
+		account_name: result.rows[0].account_name as string | undefined,
+		account_number: result.rows[0].account_number as string | undefined,
 		status_id: result.rows[0].status_id as number,
 		status_name: result.rows[0].status_name as string,
 		provider_id: result.rows[0].provider_id as number,
