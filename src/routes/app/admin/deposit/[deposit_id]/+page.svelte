@@ -78,27 +78,27 @@
 			>
 		{:else if data.status_id === 3}
 			<a
-				class="button primary"
+				class="button"
 				style="width: 100%; border-radius: 0.5rem;"
 				href={'/app/admin/deposit/' + deposit_id + '/4'}
 			>
 				Kembalikan Sampah
 			</a>
 			<span class="text-body-small" style="text-align: center; opacity: 0.8;">
-				Dengan Menekan Tombol Ini, Saldo Nasabah akan dikurangi sesuai dengan berat sampah yang
-				disetorkan. dan status transaksi akan berubah menjadi "Dibatalkan".
+				Saldo Nasabah akan dikurangi sesuai dengan berat sampah yang disetorkan. dan status
+				transaksi akan berubah menjadi <span class="bold">Dibatalkan</span>.
 			</span>
 		{:else if data.status_id === 4}
 			<a
-				class="button primary"
+				class="button"
 				style="width: 100%; border-radius: 0.5rem;"
 				href={'/app/admin/deposit/' + deposit_id + '/3'}
 			>
 				Selesaikan
 			</a>
 			<span class="text-body-small" style="text-align: center; opacity: 0.8;">
-				Dengan Menekan Tombol Ini, Saldo Nasabah akan bertambah sesuai dengan berat sampah yang
-				disetorkan. dan status transaksi akan berubah menjadi "Selesai".
+				Saldo Nasabah akan bertambah sesuai dengan berat sampah yang disetorkan. dan status
+				transaksi akan berubah menjadi <span class="bold">Selesai</span>.
 			</span>
 		{/if}
 	</div>
@@ -224,5 +224,9 @@
 
 	.one {
 		grid-template-columns: 1fr;
+	}
+
+	.bold {
+		font-weight: 600;
 	}
 </style>
