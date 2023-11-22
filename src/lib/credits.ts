@@ -66,9 +66,7 @@ export async function update_user_bank_account(
 	sql += ' WHERE user_id = ?';
 	args.push(user_id.toString());
 
-	console.log(sql, args);
 	const result = await client.execute({ sql, args });
-	console.log(result);
 	return result.rowsAffected > 0;
 }
 

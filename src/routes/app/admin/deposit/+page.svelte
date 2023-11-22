@@ -17,8 +17,6 @@
 		while (s.length < size) s = '0' + s;
 		return s;
 	}
-
-	console.log(data.status_id);
 </script>
 
 <Appbar title="Daftar Setor" back_href="/app/admin" />

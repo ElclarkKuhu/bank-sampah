@@ -108,7 +108,6 @@ export async function get_deposit_requests(
 	}
 
 	if (status_id) {
-		console.log('status_id', status_id);
 		if (user_id) {
 			sql = sql + ' AND status_id = ?';
 		} else {
