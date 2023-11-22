@@ -1,6 +1,5 @@
-import { get_withdraw_request } from '$lib/credits.js';
-import { get_all_waste_banks } from '$lib/waste.js';
 import { error } from '@sveltejs/kit';
+import { get_withdraw_request } from '$lib/credits.js';
 
 export async function load({ params, locals }) {
 	const withdraw_id = Number(params.withdraw_id);
