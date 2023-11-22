@@ -84,6 +84,10 @@
 			>
 				Kembalikan Sampah
 			</a>
+			<span class="text-body-small" style="text-align: center; opacity: 0.8;">
+				Dengan Menekan Tombol Ini, Saldo Nasabah akan dikurangi sesuai dengan berat sampah yang
+				disetorkan. dan status transaksi akan berubah menjadi "Dibatalkan".
+			</span>
 		{:else if data.status_id === 4}
 			<a
 				class="button primary"
@@ -92,6 +96,10 @@
 			>
 				Selesaikan
 			</a>
+			<span class="text-body-small" style="text-align: center; opacity: 0.8;">
+				Dengan Menekan Tombol Ini, Saldo Nasabah akan bertambah sesuai dengan berat sampah yang
+				disetorkan. dan status transaksi akan berubah menjadi "Selesai".
+			</span>
 		{/if}
 	</div>
 </section>
