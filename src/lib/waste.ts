@@ -146,13 +146,23 @@ export async function get_deposit_requests(
 /**
  * Get deposit requests count
  */
-export async function get_deposit_requests_count(user_id?: number) {
+export async function get_deposit_requests_count(user_id?: number, status_id?: number) {
 	let sql = 'SELECT COUNT(*) AS count FROM deposit_requests';
 	let args = [];
 
 	if (user_id) {
 		sql = sql + ' WHERE user_id = ?';
 		args.push(user_id);
+	}
+
+	if (status_id) {
+		if (user_id) {
+			sql = sql + ' AND status_id = ?';
+		} else {
+			sql = sql + ' WHERE status_id = ?';
+		}
+
+		args.push(status_id);
 	}
 
 	const result = await client.execute({ sql, args });
