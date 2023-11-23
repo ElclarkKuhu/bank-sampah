@@ -66,25 +66,7 @@ export async function get_deposit_request(id: number, user_info: boolean = false
 	const result = await client.execute({ sql: sql.join(' '), args });
 	if (result.rows.length == 0) return undefined;
 
-	return {
-		id: result.rows[0].id as number,
-		price: result.rows[0].price as number,
-		weight: result.rows[0].weight as number,
-		user_id: result.rows[0].user_id as number,
-		user_name: result.rows[0].user_name as string | undefined,
-		user_avatar: result.rows[0].user_avatar as string | undefined,
-		user_email: result.rows[0].user_email as string | undefined,
-		created_at: result.rows[0].created_at as string,
-		updated_at: result.rows[0].updated_at as string,
-		status_id: result.rows[0].status_id as number,
-		status_name: result.rows[0].status_name as string,
-		waste_bank_id: result.rows[0].waste_bank_id as number,
-		waste_bank_name: result.rows[0].waste_bank_name as string,
-		waste_bank_address: result.rows[0].waste_bank_address as string,
-		waste_bank_place_id: result.rows[0].waste_bank_place_id as string,
-		waste_type_id: result.rows[0].waste_type_id as number,
-		waste_type_name: result.rows[0].waste_type_name as string
-	};
+	return result.rows[0] as unknown as Deposit.Request;
 }
 
 /**
@@ -121,25 +103,7 @@ export async function get_deposit_requests(
 	args.push(limit, offset);
 
 	const result = await client.execute({ sql, args });
-	const requests = [];
-
-	for (const row of result.rows) {
-		requests.push({
-			id: row.id as number,
-			price: row.price as number,
-			weight: row.weight as number,
-			user_id: row.user_id as number,
-			status_id: row.status_id as number,
-			status_name: row.status_name as string,
-			waste_type_id: row.waste_type_id as number,
-			waste_type_name: row.waste_type_name as string,
-			waste_bank_id: row.waste_bank_id as number,
-			created_at: row.created_at as string,
-			updated_at: row.updated_at as string
-		});
-	}
-
-	return requests;
+	return result.rows as unknown as Deposit.Request[];
 }
 
 /**
@@ -168,23 +132,15 @@ export async function get_deposit_requests_count(user_id?: number, status_id?: n
 	return result.rows[0].count as number;
 }
 
-type WasteType = {
-	id: number;
-	name: string;
-	price: number;
-};
-
-const waste_type_cache = new Map<number, WasteType>();
+let waste_type_cache: Deposit.Waste.Type[] = [];
+let waste_type_cache_next_update = Date.now() + 7200000;
 
 /**
  * Get waste type information
  */
 export async function get_waste_type(id: number) {
-	if (waste_type_cache.has(id)) {
-		return waste_type_cache.get(id);
-	}
-
-	const types = await get_all_waste_types();
+	let types = waste_type_cache;
+	if (types.length == 0) types = await get_all_waste_types();
 	return types.find((type) => type.id == id);
 }
 
@@ -192,56 +148,27 @@ export async function get_waste_type(id: number) {
  * Get all waste types information
  */
 export async function get_all_waste_types() {
-	async function get_from_database() {
-		const result = await client.execute('SELECT * FROM waste_types');
-		const types = [];
-
-		for (const row of result.rows) {
-			const type = {
-				id: row.id as number,
-				name: row.name as string,
-				price: row.price as number
-			};
-
-			waste_type_cache.set(type.id, type);
-			types.push(type);
+	if (waste_type_cache.length > 0) {
+		if (Date.now() < waste_type_cache_next_update) {
+			return waste_type_cache;
 		}
-
-		return types;
 	}
 
-	if (waste_type_cache.size > 0) {
-		// queue a database update
-		get_from_database();
-
-		// return cached data
-		return Array.from(waste_type_cache.values());
-	}
-
-	return await get_from_database();
+	const result = await client.execute('SELECT * FROM waste_types');
+	waste_type_cache = result.rows as unknown as Deposit.Waste.Type[];
+	waste_type_cache_next_update = Date.now() + 7200000;
+	return result.rows as unknown as Deposit.Waste.Type[];
 }
 
-type WasteBank = {
-	id: number;
-	name: string;
-	phone: string;
-	address: string;
-	place_id: string;
-	latitude: number;
-	longitude: number;
-};
-
-const waste_bank_cache = new Map<number, WasteBank>();
+let waste_bank_cache: Deposit.Waste.Bank[] = [];
+let waste_bank_cache_next_update = Date.now() + 7200000;
 
 /**
  * Get waste bank information
  */
 export async function get_waste_bank(id: number) {
-	if (waste_bank_cache.has(id)) {
-		return waste_bank_cache.get(id);
-	}
-
-	const banks = await get_all_waste_banks();
+	let banks = waste_bank_cache;
+	if (banks.length == 0) banks = await get_all_waste_banks();
 	return banks.find((bank) => bank.id == id);
 }
 
@@ -249,35 +176,14 @@ export async function get_waste_bank(id: number) {
  * Get all waste banks information
  */
 export async function get_all_waste_banks() {
-	async function get_from_database() {
-		const result = await client.execute('SELECT * FROM waste_banks');
-		const banks = [];
-
-		for (const row of result.rows) {
-			const bank = {
-				id: row.id as number,
-				name: row.name as string,
-				phone: row.phone as string,
-				address: row.address as string,
-				place_id: row.place_id as string,
-				latitude: row.latitude as number,
-				longitude: row.longitude as number
-			};
-
-			waste_bank_cache.set(bank.id, bank);
-			banks.push(bank);
+	if (waste_bank_cache.length > 0) {
+		if (Date.now() < waste_bank_cache_next_update) {
+			return waste_bank_cache;
 		}
-
-		return banks;
 	}
 
-	if (waste_bank_cache.size > 0) {
-		// queue a database update
-		get_from_database();
-
-		// return cached data
-		return Array.from(waste_bank_cache.values());
-	}
-
-	return await get_from_database();
+	const result = await client.execute('SELECT * FROM waste_banks');
+	waste_bank_cache = result.rows as unknown as Deposit.Waste.Bank[];
+	waste_bank_cache_next_update = Date.now() + 7200000;
+	return result.rows as unknown as Deposit.Waste.Bank[];
 }
