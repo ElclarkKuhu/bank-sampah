@@ -10,7 +10,6 @@ import type { Actions } from '@sveltejs/kit';
 
 export async function load() {
 	const types = await get_all_withdraw_providers();
-	types.splice(0, 1);
 
 	return {
 		types

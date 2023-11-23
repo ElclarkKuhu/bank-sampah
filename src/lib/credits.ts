@@ -123,7 +123,6 @@ export async function get_withdraw_request(
 	let args = [];
 
 	sql.push('withdraw_requests.*,');
-	sql.push('withdraw_requests_status.name AS status_name,');
 	sql.push('withdraw_provider.name AS provider_name');
 
 	if (user_info) {
@@ -142,14 +141,8 @@ export async function get_withdraw_request(
 
 	sql.push('FROM withdraw_requests');
 
-	sql.push(
-		'JOIN withdraw_requests_status ON withdraw_requests.status_id = withdraw_requests_status.id'
-	);
 	sql.push('JOIN withdraw_provider ON withdraw_requests.provider_id = withdraw_provider.id');
-
-	if (user_info) {
-		sql.push('JOIN users ON withdraw_requests.user_id = users.id');
-	}
+	if (user_info) sql.push('JOIN users ON withdraw_requests.user_id = users.id');
 	if (bank_info) {
 		sql.push(
 			'LEFT JOIN user_bank_accounts ON withdraw_requests.user_id = user_bank_accounts.user_id'
@@ -176,7 +169,6 @@ export async function get_withdraw_request(
 		account_name: result.rows[0].account_name as string | undefined,
 		account_number: result.rows[0].account_number as string | undefined,
 		status_id: result.rows[0].status_id as number,
-		status_name: result.rows[0].status_name as string,
 		provider_id: result.rows[0].provider_id as number,
 		provider_name: result.rows[0].provider_name as string,
 		created_at: result.rows[0].created_at as string,

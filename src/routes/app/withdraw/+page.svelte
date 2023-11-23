@@ -10,7 +10,7 @@
 	export let form;
 
 	let fee = 0;
-	let provider_id = 2;
+	let provider_id = 1;
 
 	function on_change_provider() {
 		const provider = data.types.find((type) => type.id == provider_id);
@@ -23,7 +23,6 @@
 </svelte:head>
 
 <Header title="Tarik Saldo" />
-
 <NoScript />
 
 <section class="form-wrapper">

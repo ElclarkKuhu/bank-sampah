@@ -1,5 +1,27 @@
 import { error } from '@sveltejs/kit';
-import { get_deposit_request } from '$lib/waste.js';
+import { deposit_status } from '$lib/lists/statuses';
+import { get_deposit_request } from '$lib/waste';
+
+type Result = {
+	id: number;
+	status: {
+		name: string;
+		about: string;
+	};
+	date: string;
+	waste: {
+		name: string;
+		weight: number;
+		price: number;
+	};
+	location: Location | undefined;
+};
+
+type Location = {
+	name: string;
+	address: string;
+	direction_url: string;
+};
 
 export async function load({ params, locals }) {
 	const deposit_id = Number(params.deposit_id);
@@ -8,5 +30,30 @@ export async function load({ params, locals }) {
 	if (!deposit) throw error(404, 'Deposit not found');
 	if (deposit.user_id !== locals.user_id) throw error(403, 'Forbidden');
 
-	return deposit;
+	const result: Result = {
+		id: deposit.id,
+		status: {
+			name: deposit.status_name,
+			about: deposit_status[deposit.status_id - 1]
+		},
+		date: deposit.created_at,
+		waste: {
+			name: deposit.waste_type_name,
+			weight: deposit.weight,
+			price: deposit.price
+		},
+		location: undefined
+	};
+
+	if (deposit.status_id === 1) {
+		result.location = {
+			name: deposit.waste_bank_name,
+			address: deposit.waste_bank_address,
+			direction_url: `https://www.google.com/maps/dir//${encodeURIComponent(
+				deposit.waste_bank_place_id
+			)}/`
+		};
+	}
+
+	return result;
 }

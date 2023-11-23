@@ -24,13 +24,6 @@
 		while (s.length < size) s = '0' + s;
 		return s;
 	}
-
-	const about_status = [
-		'Permintaan penarikan saldo sedang menunggu konfirmasi dari admin.',
-		'Permintaan penarikan saldo sedang diproses. Proses penarikan dapat memakan waktu 1-3 hari kerja.',
-		'Permintaan penarikan saldo telah selesai. Saldo telah berhasil ditarik.',
-		'Permintaan penarikan saldo telah dibatalkan. Saldo tidak berhasil ditarik.'
-	];
 </script>
 
 <svelte:head>
@@ -42,10 +35,10 @@
 <section class="status-wrapper">
 	<div class="status container center">
 		<h3 class="text-headline-small" style="margin: 0 0 0.25rem 0;">
-			{data.status_name}
+			{data.status.name}
 		</h3>
 		<p style="margin: 0;">
-			{about_status[data.status_id - 1]}
+			{data.status.about}
 		</p>
 	</div>
 </section>
@@ -59,16 +52,16 @@
 		<div class="row">
 			<span class="title">Tanggal Penarikan</span>
 			<span class="value">
-				{format_date(data.created_at)}
+				{format_date(data.date)}
 			</span>
 		</div>
 		<div class="row">
 			<span class="title">Status Penarikan</span>
-			<span class="value">{data.status_name}</span>
+			<span class="value">{data.status.name}</span>
 		</div>
 		<div class="row">
 			<span class="title">Metode Penarikan</span>
-			<span class="value">{data.provider_name}</span>
+			<span class="value">{data.provider}</span>
 		</div>
 
 		<div class="separator" />

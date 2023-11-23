@@ -1,15 +1,8 @@
 <script lang="ts">
 	import '$styles/button.css';
-	import { page } from '$app/stores';
 	import Header from '$lib/components/appbar.svelte';
 
-	// PageData
 	export let data;
-	const deposit_id = $page.params.deposit_id;
-
-	function generate_directions_link(place_id: string) {
-		return `https://www.google.com/maps/dir//${encodeURIComponent(place_id)}/`;
-	}
 
 	function format_date(time: string) {
 		const date = new Date(time);
@@ -28,41 +21,34 @@
 		while (s.length < size) s = '0' + s;
 		return s;
 	}
-
-	const about = [
-		'Mohon antar sampah Anda ke Bank Sampah yang dipilih.',
-		'Sampah Anda sedang diproses oleh Bank Sampah. Silahkan tunggu.',
-		'Sampah Anda sudah selesai diproses oleh Bank Sampah. Silahkan ambil hasilnya.',
-		'Proses setor sampah dibatalkan. Silahkan hubungi Bank Sampah terkait.'
-	];
 </script>
 
 <svelte:head>
-	<title>#{deposit_id} Sampah {data.waste_type_name}</title>
+	<title>#{data.id} Sampah {data.waste.name}</title>
 </svelte:head>
 
-<Header title="Sampah {data.waste_type_name}" />
+<Header title="Sampah {data.waste.name}" />
 
 <section class="status-wrapper">
 	<div class="status container center">
 		<h3 class="text-headline-small" style="margin: 0 0 0.25rem 0;">
-			{data.status_name}
+			{data.status.name}
 		</h3>
 		<p style="margin: 0;">
-			{about[data.status_id - 1]}
+			{data.status.about}
 		</p>
 	</div>
 </section>
 
-{#if data.status_id < 3}
+{#if data.location}
 	<section class="location-wrapper">
 		<div class="location container center">
-			<div class="location-name text-body-large">{data.waste_bank_name}</div>
-			<div class="location-address">{data.waste_bank_address}</div>
+			<div class="location-name text-body-large">{data.location.name}</div>
+			<div class="location-address">{data.location.address}</div>
 			<a
 				class="button location-button"
 				style="width: 100%; border-radius: 0.5rem;"
-				href={generate_directions_link(data.waste_bank_place_id)}
+				href={data.location.direction_url}
 				target="_blank"
 				rel="noopener noreferrer"
 			>
@@ -80,12 +66,12 @@
 		</div>
 		<div class="row">
 			<span class="title">Status Transaksi</span>
-			<span class="value">{data.status_name}</span>
+			<span class="value">{data.status.name}</span>
 		</div>
 		<div class="row">
 			<span class="title">Tanggal Transaksi</span>
 			<span class="value">
-				{format_date(data.created_at)}
+				{format_date(data.date)}
 			</span>
 		</div>
 
@@ -93,25 +79,25 @@
 
 		<div class="row">
 			<span class="title">Berat Sampah</span>
-			<span class="value">{data.weight} Kg</span>
+			<span class="value">{data.waste.weight} Kg</span>
 		</div>
 		<div class="row">
 			<span class="title">Jenis Sampah</span>
-			<span class="value">{data.waste_type_name}</span>
+			<span class="value">{data.waste.name}</span>
 		</div>
 
 		<div class="separator" />
 
 		<div class="row" style="font-weight: 600;">
-			<span class="title">Harga {data.waste_type_name}</span>
-			<span class="value">Rp{data.price.toLocaleString('id-ID')}/Kg</span>
+			<span class="title">Harga {data.waste.name}</span>
+			<span class="value">Rp{data.waste.price.toLocaleString('id-ID')}/Kg</span>
 		</div>
 
 		<div class="separator" />
 
 		<div class="row" style="font-weight: 600;">
 			<span>Total Harga</span>
-			<span>Rp{(data.price * data.weight).toLocaleString('id-ID')}</span>
+			<span>Rp{(data.waste.price * data.waste.weight).toLocaleString('id-ID')}</span>
 		</div>
 	</div>
 </section>
