@@ -1,7 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { get_user_by_id } from '$lib/auth';
-import { get_withdraw_requests } from '$lib/credits';
-import { get_deposit_requests } from '$lib/waste';
+import { withdraw_status } from '$lib/lists/statuses';
 
 type History = {
 	title: string;
@@ -44,7 +43,10 @@ export async function load({ locals, cookies }) {
 	for (const withdraw of withdraw_requests) {
 		histories.push({
 			title: 'Tarik Saldo',
-			subtitle: withdraw.status_id === 3 ? format_date(withdraw.created_at) : withdraw.status_name,
+			subtitle:
+				withdraw.status_id === 3
+					? format_date(withdraw.created_at)
+					: withdraw_status[withdraw.provider_id][withdraw.status_id].name,
 			url: `/app/withdraw/${withdraw.id}`,
 			icon: 'attach_money',
 			date: new Date(withdraw.created_at).getTime()
