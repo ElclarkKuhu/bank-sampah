@@ -15,6 +15,7 @@ export async function load({ params, locals }) {
 		provider: withdraw.provider_name,
 		date: withdraw.created_at,
 		amount: withdraw.amount,
-		fee: withdraw.fee
+		fee: withdraw.fee,
+		show_qr: withdraw.provider_id === 1 && withdraw.status_id === 1
 	};
 }

@@ -2,6 +2,7 @@
 	import '$styles/form.css';
 	import '$styles/button.css';
 
+	import { onMount } from 'svelte';
 	import Header from '$lib/components/appbar.svelte';
 
 	// AppData
