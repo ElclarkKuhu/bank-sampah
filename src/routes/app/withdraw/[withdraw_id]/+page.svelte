@@ -1,12 +1,10 @@
 <script lang="ts">
 	import '$styles/button.css';
-	import { onMount } from 'svelte';
 
+	import { onMount } from 'svelte';
 	import Header from '$lib/components/appbar.svelte';
 
-	// PageData
 	export let data;
-
 	let qr_url: string;
 
 	onMount(async () => {

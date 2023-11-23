@@ -5,7 +5,6 @@
 	import { onMount } from 'svelte';
 	import Header from '$lib/components/appbar.svelte';
 
-	// AppData
 	export let data;
 </script>
 
