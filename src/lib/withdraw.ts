@@ -225,3 +225,41 @@ export async function get_all_withdraw_providers() {
 	withdraw_provider_cache_next_update = Date.now() + 7200000;
 	return result.rows as unknown as Withdraw.Provider[];
 }
+
+/**
+ * Update withdraw provider fee
+ */
+export async function update_withdraw_provider_fee(id: number, fee: number) {
+	const result = await client.execute({
+		sql: 'UPDATE withdraw_provider SET fee = ? WHERE id = ?',
+		args: [fee, id]
+	});
+
+	return result.rowsAffected > 0;
+}
+
+/**
+ * Update multiple withdraw provider fee
+ */
+export async function update_withdraw_providers_fee(providers: { id: number; fee: number }[]) {
+	const transaction = await client.transaction();
+
+	try {
+		for (const provider of providers) {
+			await transaction.execute({
+				sql: 'UPDATE withdraw_provider SET fee = ? WHERE id = ?',
+				args: [provider.fee, provider.id]
+			});
+		}
+
+		await transaction.commit();
+	} catch (error) {
+		await transaction.rollback();
+		throw error;
+	} finally {
+		withdraw_provider_cache = [];
+		withdraw_provider_cache_next_update = 0;
+
+		transaction.close();
+	}
+}
