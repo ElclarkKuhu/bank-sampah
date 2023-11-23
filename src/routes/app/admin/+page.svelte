@@ -1,7 +1,10 @@
 <script lang="ts">
 	import '$styles/button.css';
+	import Appbar from '$lib/components/appbar.svelte';
 	export let data;
 </script>
+
+<Appbar title="Admin" back_href="/app/profile" />
 
 <section class="stats-wrapper">
 	<div class="stats container center">
@@ -44,15 +47,13 @@
 			<div class="button-text text-body-large">Metode Penarikan</div>
 			<div class="button-subtext">Kelola metode penarikan yang tersedia.</div>
 		</a> -->
-		<a class="button" href="/app/">
-			<div class="button-text text-body-large">Kembali</div>
-		</a>
 	</div>
 </section>
 
 <style>
 	.stats-wrapper {
-		padding: 0.5rem;
+		padding: 0 0.5rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.stats {
