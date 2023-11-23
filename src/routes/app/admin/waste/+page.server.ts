@@ -18,10 +18,10 @@ export const actions = {
 		const waste = [];
 		const values = Array.from(body.entries());
 		for (const [id_str, price_str] of values) {
-			const id = Number(id_str);
-			const price = Number(price_str);
+			if (price_str !== '') {
+				const id = Number(id_str);
+				const price = Number(price_str);
 
-			if (price) {
 				waste.push({ id, price });
 			}
 		}
