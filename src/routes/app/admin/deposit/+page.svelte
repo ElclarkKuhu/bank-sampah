@@ -42,15 +42,15 @@
 <section class="deposits-wrapper">
 	<div class="deposits container center">
 		<div class="deposits-list">
-			{#if data.deposit_requests.length > 0}
-				{#each data.deposit_requests as deposit}
+			{#if data.deposits.length > 0}
+				{#each data.deposits as deposit}
 					<a href={`/app/admin/deposit/${deposit.id}`} class="deposit">
 						<div class="left">
 							<div class="text-body-large">
-								Sampah {deposit.waste_type_name}
+								{deposit.title}
 							</div>
 							<div style="font-weight: 300;">
-								{deposit.status_name}
+								{deposit.subtitle}
 							</div>
 						</div>
 

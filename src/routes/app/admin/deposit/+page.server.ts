@@ -10,12 +10,23 @@ export async function load({ url }) {
 	const deposit_requests = await get_deposit_requests(0, limit, offset, 'id', 'DESC', status_id);
 	const deposit_requests_count = await get_deposit_requests_count(undefined, status_id);
 
+	const deposits = [];
+
+	for (const deposit of deposit_requests) {
+		deposits.push({
+			id: deposit.id,
+			title: `Sampah ${deposit.waste_type_name}`,
+			subtitle: `Rp ${deposit.status_name}`,
+			weight: deposit.weight
+		});
+	}
+
 	return {
 		status_id,
+		deposits,
 		pages: {
 			current: page,
 			total: Math.ceil(deposit_requests_count / limit)
-		},
-		deposit_requests
+		}
 	};
 }

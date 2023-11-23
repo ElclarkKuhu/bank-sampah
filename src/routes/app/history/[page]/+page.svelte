@@ -3,18 +3,9 @@
 	import '$styles/button.css';
 
 	import Header from '$lib/components/appbar.svelte';
-	import { withdraw_status } from '$lib/lists/status';
 
 	// AppData
 	export let data;
-
-	function format_date(date: string) {
-		return new Intl.DateTimeFormat('id-ID', {
-			day: 'numeric',
-			month: 'long',
-			year: 'numeric'
-		}).format(new Date(date));
-	}
 </script>
 
 <svelte:head>
@@ -27,8 +18,8 @@
 	<div class="histories container center">
 		<h2 class="text-headline-small" style="margin: 0 0 0.5rem 0.5rem;">Setoran</h2>
 		<div class="histories-list">
-			{#if data.deposit_requests.length > 0}
-				{#each data.deposit_requests as deposit}
+			{#if data.deposits.length > 0}
+				{#each data.deposits as deposit}
 					<a href={`/app/deposit/${deposit.id}`} class="history">
 						<div class="history-icon">
 							<svg height="24" width="24" fill="currentColor" viewBox="0 -960 960 960">
@@ -39,12 +30,8 @@
 						</div>
 
 						<div class="history-info">
-							<div class="text-body-large">
-								Setor {deposit.waste_type_name}
-							</div>
-							<div>
-								{deposit.status_id === 3 ? format_date(deposit.created_at) : deposit.status_name}
-							</div>
+							<div class="text-body-large">{deposit.title}</div>
+							<div>{deposit.subtitle}</div>
 						</div>
 					</a>
 				{/each}
@@ -61,8 +48,8 @@
 	<div class="histories container center">
 		<h2 class="text-headline-small" style="margin: 0 0 0.5rem 0.5rem;">Penarikan</h2>
 		<div class="histories-list">
-			{#if data.withdraw_requests.length > 0}
-				{#each data.withdraw_requests as withdraw}
+			{#if data.withdrawals.length > 0}
+				{#each data.withdrawals as withdraw}
 					<a href={`/app/withdraw/${withdraw.id}`} class="history">
 						<div class="history-icon">
 							<svg height="24" width="24" fill="currentColor" viewBox="0 -960 960 960">
@@ -73,12 +60,8 @@
 						</div>
 
 						<div class="history-info">
-							<div class="text-body-large">{withdraw.provider_name}</div>
-							<div>
-								{withdraw.status_id === 3
-									? format_date(withdraw.created_at)
-									: withdraw_status[withdraw.provider_id][withdraw.status_id - 1].name}
-							</div>
+							<div class="text-body-large">{withdraw.title}</div>
+							<div>{withdraw.subtitle}</div>
 						</div>
 					</a>
 				{/each}
@@ -93,25 +76,35 @@
 
 <section class="pages-wrapper">
 	<div class="pages container center">
-		{#if data.page > 1}
-			<a href={`/app/history/${data.page - 1}`} class="button" style="border-radius: 0.5rem;">
+		{#if data.pages.current > 1}
+			<a
+				href={`/app/history/${data.pages.current - 1}`}
+				class="button"
+				style="border-radius: 0.5rem;"
+			>
 				&#60;
 			</a>
 		{/if}
 
-		{#each { length: data.total_pages } as _, i}
+		{#if data.pages.total > 1}
+			{#each { length: data.pages.total } as _, i}
+				<a
+					href={`/app/history/${i + 1}`}
+					class="button"
+					style="border-radius: 0.5rem;"
+					class:primary={data.pages.current === i + 1}
+				>
+					{i + 1}
+				</a>
+			{/each}
+		{/if}
+
+		{#if data.pages.current < data.pages.total}
 			<a
-				href={`/app/history/${i + 1}`}
+				href={`/app/history/${data.pages.current + 1}`}
 				class="button"
 				style="border-radius: 0.5rem;"
-				class:primary={data.page === i + 1}
 			>
-				{i + 1}
-			</a>
-		{/each}
-
-		{#if data.page < data.total_pages}
-			<a href={`/app/history/${data.page + 1}`} class="button" style="border-radius: 0.5rem;">
 				&#62;
 			</a>
 		{/if}
