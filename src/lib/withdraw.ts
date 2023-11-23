@@ -1,5 +1,4 @@
 import { client } from './data';
-import { USER_CACHE } from './auth';
 
 /**
  * Get user bank account information
@@ -10,18 +9,8 @@ export async function get_user_bank_account(id: number) {
 		args: [id]
 	});
 
-	if (result.rows) {
-		if (result.rows.length !== 0) {
-			return {
-				id: result.rows[0].id as number,
-				user_id: result.rows[0].user_id as number,
-				bank_name: result.rows[0].bank_name as string,
-				bank_code: result.rows[0].bank_code as string,
-				account_name: result.rows[0].account_name as string,
-				account_number: result.rows[0].account_number as string,
-				created_at: result.rows[0].created_at as string
-			};
-		}
+	if (result.rows.length !== 0) {
+		return result.rows[0] as unknown as Bank.Account;
 	}
 
 	return undefined;
@@ -93,7 +82,6 @@ export async function create_withdraw_request(
 		});
 
 		await transaction.commit();
-		USER_CACHE.delete(user_id);
 
 		return result.lastInsertRowid as number | undefined;
 	} finally {
@@ -129,7 +117,7 @@ export async function get_withdraw_request(
 		sql.push(', users.name AS user_name');
 		sql.push(', users.avatar AS user_avatar');
 		sql.push(', users.email AS user_email');
-		sql.push(', users.credits AS user_credits');
+		sql.push(', users.credits AS user_withdraw');
 	}
 
 	if (bank_info) {
@@ -155,25 +143,7 @@ export async function get_withdraw_request(
 	const result = await client.execute({ sql: sql.join(' '), args });
 	if (result.rows.length == 0) return undefined;
 
-	return {
-		id: result.rows[0].id as number,
-		fee: result.rows[0].fee as number,
-		amount: result.rows[0].amount as number,
-		user_id: result.rows[0].user_id as number,
-		user_name: result.rows[0].user_name as string | undefined,
-		user_avatar: result.rows[0].user_avatar as string | undefined,
-		user_email: result.rows[0].user_email as string | undefined,
-		user_credits: result.rows[0].user_credits as number | undefined,
-		bank_name: result.rows[0].bank_name as string | undefined,
-		bank_code: result.rows[0].bank_code as string | undefined,
-		account_name: result.rows[0].account_name as string | undefined,
-		account_number: result.rows[0].account_number as string | undefined,
-		status_id: result.rows[0].status_id as number,
-		provider_id: result.rows[0].provider_id as number,
-		provider_name: result.rows[0].provider_name as string,
-		created_at: result.rows[0].created_at as string,
-		updated_at: result.rows[0].updated_at as string
-	};
+	return result.rows[0] as unknown as Withdraw.Request;
 }
 
 /**
@@ -210,24 +180,7 @@ export async function get_withdraw_requests(
 	args.push(limit, offset);
 
 	const result = await client.execute({ sql, args });
-	const requests = [];
-
-	for (const row of result.rows) {
-		requests.push({
-			id: row.id as number,
-			fee: row.fee as number,
-			amount: row.amount as number,
-			user_id: row.user_id as number,
-			status_id: row.status_id as number,
-			status_name: row.status_name as string,
-			provider_id: row.provider_id as number,
-			provider_name: row.provider_name as string,
-			created_at: row.created_at as string,
-			updated_at: row.updated_at as string
-		});
-	}
-
-	return requests;
+	return result.rows as unknown as Withdraw.Request[];
 }
 
 /**
@@ -246,25 +199,15 @@ export async function get_withdraw_requests_count(user_id?: number) {
 	return result.rows[0].count as number;
 }
 
-type WithdrawProvider = {
-	id: number;
-	fee: number;
-	name: string;
-	minimum: number;
-	require_bank_account: boolean;
-};
-
-const withdraw_provider_cache = new Map<number, WithdrawProvider>();
+let withdraw_provider_cache: Withdraw.Provider[] = [];
+let withdraw_provider_cache_next_update = Date.now() + 7200000;
 
 /**
  * Get withdraw provider information
  */
 export async function get_withdraw_provider(id: number) {
-	if (withdraw_provider_cache.has(id)) {
-		return withdraw_provider_cache.get(id);
-	}
-
-	const providers = await get_all_withdraw_providers();
+	let providers = withdraw_provider_cache;
+	if (providers.length == 0) providers = await get_all_withdraw_providers();
 	return providers.find((provider) => provider.id == id);
 }
 
@@ -272,33 +215,13 @@ export async function get_withdraw_provider(id: number) {
  * Get all withdraw providers information
  */
 export async function get_all_withdraw_providers() {
-	async function get_from_database() {
-		const result = await client.execute('SELECT * FROM withdraw_provider');
-		const providers = [];
-
-		for (const row of result.rows) {
-			const provider = {
-				id: row.id as number,
-				fee: row.fee as number,
-				name: row.name as string,
-				minimum: row.minimum as number,
-				require_bank_account: (row.require_bank_account as number) == 1
-			};
-
-			withdraw_provider_cache.set(provider.id, provider);
-			providers.push(provider);
+	if (withdraw_provider_cache.length > 0) {
+		if (Date.now() < withdraw_provider_cache_next_update) {
+			return withdraw_provider_cache;
 		}
-
-		return providers;
 	}
-
-	if (withdraw_provider_cache.size > 0) {
-		// queue a database update
-		get_from_database();
-
-		// return cached data
-		return Array.from(withdraw_provider_cache.values());
-	}
-
-	return await get_from_database();
+	const result = await client.execute('SELECT * FROM withdraw_provider');
+	withdraw_provider_cache = result.rows as unknown as Withdraw.Provider[];
+	withdraw_provider_cache_next_update = Date.now() + 7200000;
+	return result.rows as unknown as Withdraw.Provider[];
 }
