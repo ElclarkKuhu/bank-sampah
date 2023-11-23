@@ -194,14 +194,14 @@ export async function update_waste_types_price(
 			});
 		}
 
-		waste_type_cache = [];
-		waste_type_cache_next_update = 0;
-
 		await transaction.commit();
 	} catch (error) {
 		await transaction.rollback();
 		throw error;
 	} finally {
+		waste_type_cache = [];
+		waste_type_cache_next_update = 0;
+
 		transaction.close();
 	}
 }
