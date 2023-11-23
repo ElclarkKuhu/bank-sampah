@@ -1,4 +1,4 @@
-import { get_user_by_id } from '$lib/auth.js';
+import { get_user_by_id } from '$lib/auth';
 import { redirect, error } from '@sveltejs/kit';
 
 export const load = async ({ locals, url, cookies }) => {

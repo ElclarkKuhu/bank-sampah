@@ -1,7 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
 
-import { client } from '$lib/data.js';
-import { USER_CACHE } from '$lib/auth.js';
+import { client } from '$lib/data';
+import { USER_CACHE } from '$lib/auth';
 import { get_withdraw_request } from '$lib/credits';
 
 export async function GET({ locals, params }) {

@@ -1,5 +1,5 @@
-import { get_withdraw_requests, get_withdraw_requests_count } from '$lib/credits.js';
-import { get_deposit_requests, get_deposit_requests_count } from '$lib/waste.js';
+import { get_withdraw_requests, get_withdraw_requests_count } from '$lib/credits';
+import { get_deposit_requests, get_deposit_requests_count } from '$lib/waste';
 
 export async function load({ locals, params }) {
 	const page = parseInt(params.page);

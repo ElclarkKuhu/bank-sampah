@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
-import { get_user_by_id } from '$lib/auth.js';
-import { get_withdraw_requests } from '$lib/credits.js';
-import { get_deposit_requests } from '$lib/waste.js';
+import { get_user_by_id } from '$lib/auth';
+import { get_withdraw_requests } from '$lib/credits';
+import { get_deposit_requests } from '$lib/waste';
 
 type History = {
 	title: string;

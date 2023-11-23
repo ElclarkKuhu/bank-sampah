@@ -1,4 +1,4 @@
-import { logout } from '$lib/auth.js';
+import { logout } from '$lib/auth';
 
 export async function GET({ cookies }) {
 	const token = cookies.get('token');

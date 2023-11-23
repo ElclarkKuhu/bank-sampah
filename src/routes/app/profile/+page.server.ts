@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { get_user_by_id } from '$lib/auth.js';
+import { get_user_by_id } from '$lib/auth';
 
 export async function load({ locals, cookies }) {
 	const user = await get_user_by_id(locals.user_id);

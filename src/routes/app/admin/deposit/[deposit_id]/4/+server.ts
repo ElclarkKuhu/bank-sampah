@@ -1,7 +1,8 @@
-import { client } from '$lib/data.js';
 import { error, redirect } from '@sveltejs/kit';
-import { get_deposit_request, update_deposit_request_status } from '$lib/waste.js';
-import { USER_CACHE } from '$lib/auth.js';
+
+import { client } from '$lib/data';
+import { get_deposit_request, update_deposit_request_status } from '$lib/waste';
+import { USER_CACHE } from '$lib/auth';
 
 export async function GET({ locals, params }) {
 	const user_id = locals.user_id;

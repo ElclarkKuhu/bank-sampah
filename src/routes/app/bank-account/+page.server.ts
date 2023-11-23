@@ -1,11 +1,12 @@
 import { redirect, fail } from '@sveltejs/kit';
+
+import { banks } from '$lib/lists/bank';
 import {
 	create_user_bank_account,
 	get_user_bank_account,
 	update_user_bank_account
-} from '$lib/credits.js';
+} from '$lib/credits';
 
-import { banks } from '$lib/lists/bank';
 import type { Actions } from '@sveltejs/kit';
 
 export async function load({ locals }) {
