@@ -160,6 +160,52 @@ export async function get_all_waste_types() {
 	return result.rows as unknown as Deposit.Waste.Type[];
 }
 
+/**
+ * Update waste type price
+ */
+export async function update_waste_type_price(id: number, price: number) {
+	const result = await client.execute({
+		sql: 'UPDATE waste_types SET price = ? WHERE id = ?',
+		args: [price, id]
+	});
+
+	waste_type_cache = [];
+	waste_type_cache_next_update = 0;
+
+	return result.rowsAffected > 0;
+}
+
+/**
+ * Update multiple waste types price
+ */
+export async function update_waste_types_price(
+	types: {
+		id: number;
+		price: number;
+	}[]
+) {
+	const transaction = await client.transaction();
+
+	try {
+		for (const type of types) {
+			await transaction.execute({
+				sql: 'UPDATE waste_types SET price = ? WHERE id = ?',
+				args: [type.price, type.id]
+			});
+		}
+
+		waste_type_cache = [];
+		waste_type_cache_next_update = 0;
+
+		await transaction.commit();
+	} catch (error) {
+		await transaction.rollback();
+		throw error;
+	} finally {
+		transaction.close();
+	}
+}
+
 let waste_bank_cache: Deposit.Waste.Bank[] = [];
 let waste_bank_cache_next_update = Date.now() + 7200000;
 
