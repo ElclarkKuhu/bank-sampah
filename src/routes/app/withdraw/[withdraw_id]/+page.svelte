@@ -2,7 +2,9 @@
 	import '$styles/button.css';
 
 	import { onMount } from 'svelte';
+
 	import Header from '$lib/components/appbar.svelte';
+	import NoScript from '$lib/components/noScript.svelte';
 
 	export let data;
 	let qr_url: string;
@@ -63,6 +65,8 @@
 		</p>
 	</div>
 </section>
+
+<NoScript />
 
 {#if qr_url}
 	<section class="qr-wrapper">
