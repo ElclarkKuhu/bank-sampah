@@ -200,7 +200,7 @@ export async function get_withdraw_requests_count(user_id?: number) {
 }
 
 let withdraw_provider_cache: Withdraw.Provider[] = [];
-let withdraw_provider_cache_next_update = Date.now() + 7200000;
+let withdraw_provider_cache_next_update = 0;
 
 /**
  * Get withdraw provider information

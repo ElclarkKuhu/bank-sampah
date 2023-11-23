@@ -133,7 +133,7 @@ export async function get_deposit_requests_count(user_id?: number, status_id?: n
 }
 
 let waste_type_cache: Deposit.Waste.Type[] = [];
-let waste_type_cache_next_update = Date.now() + 7200000;
+let waste_type_cache_next_update = 0;
 
 /**
  * Get waste type information
@@ -207,7 +207,7 @@ export async function update_waste_types_price(
 }
 
 let waste_bank_cache: Deposit.Waste.Bank[] = [];
-let waste_bank_cache_next_update = Date.now() + 7200000;
+let waste_bank_cache_next_update = 0;
 
 /**
  * Get waste bank information
