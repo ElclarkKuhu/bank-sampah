@@ -17,6 +17,7 @@
 					<input
 						class="input"
 						type="number"
+						inputmode="numeric"
 						name={provider.id.toString()}
 						id={provider.id.toString()}
 						placeholder={provider.fee.toLocaleString('id-ID')}

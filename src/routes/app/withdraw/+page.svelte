@@ -45,7 +45,15 @@
 		<label for="credit">Jumlah Penarikan</label>
 		<div class="input-box left-label">
 			<span>Rp</span>
-			<input class="input" type="number" name="credit" id="credit" placeholder="10000" required />
+			<input
+				class="input"
+				type="number"
+				inputmode="numeric"
+				name="credit"
+				id="credit"
+				placeholder="10000"
+				required
+			/>
 		</div>
 
 		{#if fee}

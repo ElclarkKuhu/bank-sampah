@@ -50,6 +50,7 @@
 			<input
 				class="input"
 				type="number"
+				inputmode="numeric"
 				name="account"
 				id="account"
 				placeholder={data.censored_account_number || 'Nomor Rekening'}

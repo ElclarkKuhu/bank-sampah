@@ -41,6 +41,7 @@
 			<input
 				class="input"
 				type="number"
+				inputmode="numeric"
 				name="weight"
 				id="weight"
 				placeholder="Berat Sampah"

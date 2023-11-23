@@ -23,6 +23,7 @@
 			<input
 				class="input"
 				type="number"
+				inputmode="numeric"
 				name="new_price"
 				id="new_price"
 				placeholder="Harga Sampah"
@@ -42,6 +43,7 @@
 					<input
 						class="input"
 						type="number"
+						inputmode="numeric"
 						name={waste.id.toString()}
 						id={waste.id.toString()}
 						placeholder={waste.price.toLocaleString('id-ID')}
