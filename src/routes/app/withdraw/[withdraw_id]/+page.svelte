@@ -1,11 +1,9 @@
 <script lang="ts">
 	import '$styles/button.css';
-	import { page } from '$app/stores';
 	import Header from '$lib/components/appbar.svelte';
 
 	// PageData
 	export let data;
-	const withdraw_id = $page.params.withdraw_id;
 
 	function format_date(time: string) {
 		const date = new Date(time);
@@ -27,7 +25,7 @@
 </script>
 
 <svelte:head>
-	<title>#{withdraw_id} Tarik Saldo</title>
+	<title>#{data.id} Tarik Saldo</title>
 </svelte:head>
 
 <Header title="Tarik Saldo" />
