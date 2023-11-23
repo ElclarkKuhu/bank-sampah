@@ -1,8 +1,33 @@
 <script lang="ts">
 	import '$styles/button.css';
+
+	import { onMount } from 'svelte';
 	import Header from '$lib/components/appbar.svelte';
 
 	export let data;
+
+	let qr_url: string;
+
+	onMount(async () => {
+		if (data.show_qr) {
+			const QRCode = (await import('qrcode')).default;
+
+			const qr_data = JSON.stringify({
+				type: 'withdraw',
+				id: data.id
+			});
+
+			qr_url = await QRCode.toDataURL(qr_data, {
+				errorCorrectionLevel: 'H',
+				width: 512,
+				color: {
+					light: '#fff',
+					dark: '#000'
+				},
+				margin: 1
+			});
+		}
+	});
 
 	function format_date(time: string) {
 		const date = new Date(time);
@@ -39,6 +64,18 @@
 		</p>
 	</div>
 </section>
+
+{#if qr_url}
+	<section class="qr-wrapper">
+		<div class="qr container center">
+			<img src={qr_url} alt="QR Code" class="qr-img" />
+
+			<div class="qr-instruction">
+				Tunjukkan QR Code ini ke petugas di Bank sampah untuk melakukan penarikan.
+			</div>
+		</div>
+	</section>
+{/if}
 
 {#if data.location}
 	<section class="location-wrapper">
@@ -103,6 +140,43 @@
 </section>
 
 <style>
+	.status-wrapper {
+		padding: 0 0.5rem;
+		padding-bottom: 0.5rem;
+	}
+
+	.status {
+		padding: 1rem;
+		border-radius: 0.5rem;
+		background-color: var(--color-surface-5);
+	}
+
+	.qr-wrapper {
+		padding: 0 0.5rem;
+		padding-bottom: 0.5rem;
+	}
+
+	.qr {
+		padding: 1rem;
+		border-radius: 0.5rem;
+		background-color: var(--color-surface-5);
+	}
+
+	.qr-img {
+		display: block;
+
+		width: 100%;
+		max-width: 18rem;
+		border-radius: 0.5rem;
+
+		margin: 0 auto;
+		margin-bottom: 1rem;
+	}
+
+	.qr-instruction {
+		text-align: center;
+	}
+
 	.detail-wrapper {
 		padding: 0 0.5rem;
 		padding-bottom: 0.5rem;
@@ -130,17 +204,6 @@
 		opacity: 0.5;
 		margin: 0.5rem 0;
 		border-bottom: 1px solid var(--color-outline);
-	}
-
-	.status-wrapper {
-		padding: 0 0.5rem;
-		padding-bottom: 0.5rem;
-	}
-
-	.status {
-		padding: 1rem;
-		border-radius: 0.5rem;
-		background-color: var(--color-surface-5);
 	}
 
 	.location-wrapper {

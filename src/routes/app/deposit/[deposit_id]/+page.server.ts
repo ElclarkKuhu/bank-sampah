@@ -14,6 +14,7 @@ type Result = {
 		weight: number;
 		price: number;
 	};
+	show_qr: boolean;
 	location: Location | undefined;
 };
 
@@ -42,6 +43,7 @@ export async function load({ params, locals }) {
 			weight: deposit.weight,
 			price: deposit.price
 		},
+		show_qr: deposit.status_id === 1,
 		location: undefined
 	};
 
