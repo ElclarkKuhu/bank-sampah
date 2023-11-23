@@ -35,21 +35,22 @@
 			<div class="button-text text-body-large">Pengguna</div>
 			<div class="button-subtext">Kelola pengguna yang terdaftar.</div>
 		</a> -->
-		<!-- <a class="button" href="/app/admin/provider">
-			<div class="button-text text-body-large">Metode Penarikan</div>
-			<div class="button-subtext">Kelola biaya admin metode penarikan.</div>
-		</a> -->
-		<a class="button" href="/app/admin/waste">
-			<div class="button-text text-body-large">Sampah</div>
-			<div class="button-subtext">Kelola jenis sampah dan harga sampah.</div>
-		</a>
+
 		<a class="button" href="/app/admin/deposit?status_id=1">
-			<div class="button-text text-body-large">Setoran</div>
-			<div class="button-subtext">Kelola setoran yang masuk.</div>
+			<div class="button-text text-body-large">Setoran Sampah</div>
+			<div class="button-subtext">Kelola setoran sampah yang masuk.</div>
 		</a>
 		<a class="button" href="/app/admin/withdraw?status_id=1">
-			<div class="button-text text-body-large">Penarikan</div>
-			<div class="button-subtext">Kelola penarikan yang masuk.</div>
+			<div class="button-text text-body-large">Penarikan Sampah</div>
+			<div class="button-subtext">Kelola penarikan sampah yang masuk.</div>
+		</a>
+		<a class="button" href="/app/admin/waste">
+			<div class="button-text text-body-large">Harga Sampah</div>
+			<div class="button-subtext">Kelola harga sampah yang terdaftar.</div>
+		</a>
+		<a class="button" href="/app/admin/provider">
+			<div class="button-text text-body-large">Metode Penarikan</div>
+			<div class="button-subtext">Kelola biaya admin metode penarikan.</div>
 		</a>
 	</div>
 </section>
