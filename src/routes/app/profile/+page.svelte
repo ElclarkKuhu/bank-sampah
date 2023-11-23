@@ -14,7 +14,7 @@
 	default_avatar.searchParams.set('bold', 'true');
 </script>
 
-<Header title={data.name} />
+<Header title="Profil Anda" />
 
 <section class="profile-wrapper">
 	<div class="profile container center">
