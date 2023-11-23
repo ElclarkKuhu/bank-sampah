@@ -1,4 +1,4 @@
-import { get_withdraw_requests, get_withdraw_requests_count } from '$lib/credits';
+import { get_withdraw_requests, get_withdraw_requests_count } from '$lib/withdraw';
 
 export async function load({ url }) {
 	const page = parseInt(url.searchParams.get('page') || '1');

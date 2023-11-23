@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { get_deposit_request } from '$lib/waste';
+import { get_deposit_request } from '$lib/deposit';
 
 export async function load({ params }) {
 	const deposit_id = Number(params.deposit_id);

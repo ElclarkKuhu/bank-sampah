@@ -4,7 +4,7 @@ import {
 	get_all_waste_banks,
 	get_all_waste_types,
 	get_waste_type
-} from '$lib/waste';
+} from '$lib/deposit';
 
 export async function load() {
 	const types = await get_all_waste_types();

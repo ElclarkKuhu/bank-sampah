@@ -2,6 +2,7 @@
 	import '$styles/button.css';
 	import { page } from '$app/stores';
 	import Header from '$lib/components/appbar.svelte';
+	import { withdraw_status } from '$lib/lists/status.js';
 
 	// PageData
 	export let data;
@@ -42,7 +43,7 @@
 <section class="status-wrapper">
 	<div class="status container center">
 		<h3 class="text-headline-small" style="margin: 0 0 0.25rem 0;">
-			{data.status_name}
+			{withdraw_status[data.provider_id][data.status_id - 1].name}
 		</h3>
 		<p style="margin: 0;">
 			{about_status[data.status_id - 1]}
@@ -175,7 +176,7 @@
 		</div>
 		<div class="row">
 			<span class="title">Status Penarikan</span>
-			<span class="value">{data.status_name}</span>
+			<span class="value">{withdraw_status[data.provider_id][data.status_id - 1].name}</span>
 		</div>
 		<div class="row">
 			<span class="title">Metode Penarikan</span>

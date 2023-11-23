@@ -1,6 +1,8 @@
 import { redirect } from '@sveltejs/kit';
 import { get_user_by_id } from '$lib/auth';
-import { withdraw_status } from '$lib/lists/statuses';
+import { get_withdraw_requests } from '$lib/withdraw';
+import { get_deposit_requests } from '$lib/deposit';
+import { withdraw_status } from '$lib/lists/status';
 
 type History = {
 	title: string;
@@ -46,7 +48,7 @@ export async function load({ locals, cookies }) {
 			subtitle:
 				withdraw.status_id === 3
 					? format_date(withdraw.created_at)
-					: withdraw_status[withdraw.provider_id][withdraw.status_id].name,
+					: withdraw_status[withdraw.provider_id][withdraw.status_id - 1].name,
 			url: `/app/withdraw/${withdraw.id}`,
 			icon: 'attach_money',
 			date: new Date(withdraw.created_at).getTime()

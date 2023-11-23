@@ -1,5 +1,5 @@
 import { error, redirect } from '@sveltejs/kit';
-import { get_withdraw_request, update_withdraw_request_status } from '$lib/credits';
+import { get_withdraw_request, update_withdraw_request_status } from '$lib/withdraw';
 
 export async function GET({ params }) {
 	const withdraw_id = Number(params.withdraw_id);

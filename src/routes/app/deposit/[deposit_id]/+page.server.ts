@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { deposit_status } from '$lib/lists/statuses';
-import { get_deposit_request } from '$lib/waste';
+import { deposit_status } from '$lib/lists/status';
+import { get_deposit_request } from '$lib/deposit';
 
 type Result = {
 	id: number;

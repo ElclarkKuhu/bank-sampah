@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '$styles/button.css';
 	import { page } from '$app/stores';
+	import { withdraw_status } from '$lib/lists/status';
 
 	import Appbar from '$lib/components/appbar.svelte';
 
@@ -50,7 +51,7 @@
 								{withdraw.provider_name}
 							</div>
 							<div style="font-weight: 300;">
-								{withdraw.status_name}
+								{withdraw_status[withdraw.provider_id][withdraw.status_id - 1].name}
 							</div>
 						</div>
 

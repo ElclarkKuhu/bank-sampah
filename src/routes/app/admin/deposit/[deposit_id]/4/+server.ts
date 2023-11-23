@@ -1,8 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
 
 import { client } from '$lib/data';
-import { get_deposit_request, update_deposit_request_status } from '$lib/waste';
-import { USER_CACHE } from '$lib/auth';
+import { get_deposit_request, update_deposit_request_status } from '$lib/deposit';
 
 export async function GET({ locals, params }) {
 	const user_id = locals.user_id;
@@ -27,7 +26,6 @@ export async function GET({ locals, params }) {
 			await transaction.commit();
 		} finally {
 			transaction.close();
-			USER_CACHE.delete(deposit.user_id);
 		}
 	} else {
 		await update_deposit_request_status(deposit_id, 4);

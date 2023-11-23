@@ -1,7 +1,7 @@
 import type { Actions } from './$types';
 
 import { redirect, fail } from '@sveltejs/kit';
-import { login } from '$lib/auth';
+import { login, SESSION_EXPIRY } from '$lib/auth';
 
 export const load = async ({ cookies }) => {
 	const token = cookies.get('token');
@@ -27,9 +27,10 @@ export const actions = {
 		const result = await login(email, password);
 		if (result) {
 			const session = result.session;
+			const session_created_at = new Date(session.created_at).getTime();
 
 			cookies.set('token', session.token, {
-				expires: new Date(session.expires),
+				expires: new Date(session_created_at + SESSION_EXPIRY),
 				path: '/',
 				httpOnly: true,
 				sameSite: 'lax',

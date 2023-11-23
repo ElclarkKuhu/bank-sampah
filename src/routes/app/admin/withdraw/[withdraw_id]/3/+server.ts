@@ -1,8 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
 
 import { client } from '$lib/data';
-import { USER_CACHE } from '$lib/auth';
-import { get_withdraw_request, update_withdraw_request_status } from '$lib/credits';
+import { get_withdraw_request, update_withdraw_request_status } from '$lib/withdraw';
 
 export async function GET({ locals, params }) {
 	const user_id = locals.user_id;
@@ -29,7 +28,6 @@ export async function GET({ locals, params }) {
 			await transaction.commit();
 		} finally {
 			transaction.close();
-			USER_CACHE.delete(withdraw.user_id);
 		}
 	} else {
 		throw error(403, 'Forbidden');

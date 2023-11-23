@@ -1,6 +1,6 @@
 import { count_users } from '$lib/auth';
-import { get_withdraw_requests_count } from '$lib/credits';
-import { get_deposit_requests_count } from '$lib/waste';
+import { get_withdraw_requests_count } from '$lib/withdraw';
+import { get_deposit_requests_count } from '$lib/deposit';
 
 export async function load() {
 	const user_count = await count_users();

@@ -5,7 +5,7 @@ import {
 	create_user_bank_account,
 	get_user_bank_account,
 	update_user_bank_account
-} from '$lib/credits';
+} from '$lib/withdraw';
 
 import type { Actions } from '@sveltejs/kit';
 

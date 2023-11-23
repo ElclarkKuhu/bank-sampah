@@ -3,6 +3,7 @@
 	import '$styles/button.css';
 
 	import Header from '$lib/components/appbar.svelte';
+	import { withdraw_status } from '$lib/lists/status';
 
 	// AppData
 	export let data;
@@ -74,7 +75,9 @@
 						<div class="history-info">
 							<div class="text-body-large">{withdraw.provider_name}</div>
 							<div>
-								{withdraw.status_id === 3 ? format_date(withdraw.created_at) : withdraw.status_name}
+								{withdraw.status_id === 3
+									? format_date(withdraw.created_at)
+									: withdraw_status[withdraw.provider_id][withdraw.status_id - 1].name}
 							</div>
 						</div>
 					</a>

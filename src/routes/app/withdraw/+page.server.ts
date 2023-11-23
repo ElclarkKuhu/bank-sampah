@@ -5,7 +5,7 @@ import {
 	get_all_withdraw_providers,
 	get_user_bank_account,
 	get_withdraw_provider
-} from '$lib/credits';
+} from '$lib/withdraw';
 import type { Actions } from '@sveltejs/kit';
 
 export async function load() {

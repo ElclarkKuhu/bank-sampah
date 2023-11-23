@@ -1,4 +1,4 @@
-import { get_deposit_requests, get_deposit_requests_count } from '$lib/waste';
+import { get_deposit_requests, get_deposit_requests_count } from '$lib/deposit';
 
 export async function load({ url }) {
 	const page = parseInt(url.searchParams.get('page') || '1');
