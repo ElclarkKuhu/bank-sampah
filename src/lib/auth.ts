@@ -5,11 +5,7 @@
 
 import { client } from './data';
 
-const SESSION_EXPIRY = 63072000000; // 2 years
-const CACHE_LIFETIME = 86400000; // 24 hours
-
-export const SESSION_CACHE: Map<string, Session> = new Map();
-export const USER_CACHE: Map<number, User> = new Map();
+export const SESSION_EXPIRY = 63072000000; // 2 years
 
 export async function login(email: string, password: string) {
 	const result = await client.execute({
@@ -17,35 +13,25 @@ export async function login(email: string, password: string) {
 		args: [email, password]
 	});
 
-	if (result.rows) {
-		if (result.rows.length !== 0) {
-			const user_id = result.rows[0].id as number;
-			const user_permission = result.rows[0].permission_id as number;
-			const session = await generate_session(user_id, user_permission);
+	if (result.rows.length === 0) return undefined;
 
-			return {
-				session,
-				user: {
-					id: result.rows[0].id as number,
-					name: result.rows[0].name as string,
-					email: result.rows[0].email as string,
-					avatar: result.rows[0].avatar as string | undefined,
-					permission_id: result.rows[0].permission_id as number,
-					created_at: result.rows[0].created_at as string,
-					updated_at: result.rows[0].updated_at as string
-				}
-			};
-		}
-	}
+	const user_id = result.rows[0].id as number;
+	const user_permission = result.rows[0].permission_id as number;
+	const session = await generate_session(user_id, user_permission);
 
-	return undefined;
+	return {
+		session,
+		user: result.rows[0] as unknown as User
+	};
 }
 
 export async function register(email: string, name: string, password: string) {
+	const now = new Date().toISOString();
+
 	const result = await client
 		.execute({
-			sql: 'INSERT INTO users (email, name, password) VALUES (?, ?, ?)',
-			args: [email, name, password]
+			sql: 'INSERT INTO users (email, name, password, created_at, updated_at) VALUES (?, ?, ?, ?, ?)',
+			args: [email, name, password, now, now]
 		})
 		.catch((error: any) => {
 			if (error.code === 'SQLITE_CONSTRAINT') {
@@ -58,14 +44,15 @@ export async function register(email: string, name: string, password: string) {
 	const id = result.lastInsertRowid as number | undefined;
 	if (!id) throw new Error('Gagal membuat akun');
 
-	const user = {
+	const user: User = {
 		id,
 		name,
 		email,
+		credits: 0,
 		avatar: undefined,
 		permission_id: 1,
-		created_at: Date.now().toString(),
-		updated_at: Date.now().toString()
+		created_at: now,
+		updated_at: now
 	};
 
 	const session = await generate_session(user.id, user.permission_id);
@@ -82,61 +69,38 @@ export async function logout(token: string) {
 
 async function generate_session(user_id: number, user_permission: number) {
 	const token = generate_token(64);
+	const now = new Date().toISOString();
 
 	const result = await client.execute({
-		sql: 'INSERT INTO sessions (user_id, token, permission_id) VALUES (?, ?, ?)',
-		args: [user_id, token, user_permission]
+		sql: 'INSERT INTO sessions (user_id, token, permission_id, created_at) VALUES (?, ?, ?, ?)',
+		args: [user_id, token, user_permission, now]
 	});
 
 	return {
 		id: result.lastInsertRowid as number | undefined,
 		token,
 		user_id,
-		expires: Date.now() + SESSION_EXPIRY
-	};
+		permission_id: user_permission,
+		created_at: now
+	} as Session;
 }
 
 export async function validate_token(token: string) {
-	if (SESSION_CACHE.has(token)) {
-		const session = SESSION_CACHE.get(token) as Session;
-
-		if (session.expires > Date.now()) {
-			session.last_used = Date.now();
-			return session;
-		} else {
-			invalidate_token(token);
-		}
-	}
-
 	const result = await client.execute({
 		sql: 'SELECT * FROM sessions WHERE token = ?',
 		args: [token]
 	});
 
-	if (result.rows) {
-		if (result.rows.length !== 0) {
-			const user_id = result.rows[0].user_id as number;
-			const created_at = result.rows[0].created_at as string;
+	if (result.rows.length !== 0) {
+		const session = result.rows[0] as unknown as Session;
 
-			const token_expiry = new Date(created_at);
-			const current_time = new Date();
+		const token_expiry = new Date(session.created_at);
+		const current_time = new Date();
 
-			if (current_time.getTime() - token_expiry.getTime() < SESSION_EXPIRY) {
-				const session = {
-					id: result.rows[0].id as number,
-					token: result.rows[0].token as string,
-					user_id,
-					permission_id: result.rows[0].permission_id as number,
-					expires: Date.now() + SESSION_EXPIRY,
-					last_used: Date.now()
-				};
-
-				SESSION_CACHE.set(token, session);
-
-				return session;
-			} else {
-				invalidate_token(token);
-			}
+		if (current_time.getTime() - token_expiry.getTime() < SESSION_EXPIRY) {
+			return session;
+		} else {
+			invalidate_token(token);
 		}
 	}
 
@@ -148,13 +112,10 @@ function invalidate_token(token: string) {
 		sql: 'DELETE FROM sessions WHERE token = ?',
 		args: [token]
 	});
-
-	SESSION_CACHE.delete(token);
 }
 
 export async function get_user_by_token(token: string) {
 	const session = await validate_token(token);
-
 	if (session) {
 		return get_user_by_id(session.user_id);
 	}
@@ -163,36 +124,13 @@ export async function get_user_by_token(token: string) {
 }
 
 export async function get_user_by_id(id: number) {
-	if (USER_CACHE.has(id)) {
-		return USER_CACHE.get(id);
-	}
-
 	const result = await client.execute({
 		sql: 'SELECT * FROM users WHERE id = ?',
 		args: [id]
 	});
 
-	if (result.rows) {
-		if (result.rows.length !== 0) {
-			const user = {
-				id: result.rows[0].id as number,
-				name: result.rows[0].name as string,
-				email: result.rows[0].email as string,
-				avatar: result.rows[0].avatar as string,
-				credits: result.rows[0].credits as number,
-				permission_id: result.rows[0].permission_id as number,
-				created_at: result.rows[0].created_at as string,
-				updated_at: result.rows[0].updated_at as string,
-				last_access: Date.now()
-			};
-
-			USER_CACHE.set(id, user);
-
-			return user;
-		}
-	}
-
-	return undefined;
+	if (result.rows.length === 0) return undefined;
+	return result.rows[0] as unknown as User;
 }
 
 export async function count_users() {
@@ -211,19 +149,3 @@ function generate_token(length = 64) {
 
 	return result;
 }
-
-setInterval(() => {
-	const now = Date.now();
-
-	SESSION_CACHE.forEach((session, token) => {
-		if (session.expires < now || session.last_used < now - CACHE_LIFETIME) {
-			SESSION_CACHE.delete(token);
-		}
-	});
-
-	USER_CACHE.forEach((user, id) => {
-		if (user.last_access < now - CACHE_LIFETIME) {
-			USER_CACHE.delete(id);
-		}
-	});
-}, 1000 * 60 * 60); // 1 hour
