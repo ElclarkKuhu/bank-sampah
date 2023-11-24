@@ -15,7 +15,7 @@
 			const QRCode = (await import('qrcode')).default;
 
 			const qr_data = JSON.stringify({
-				type: 'withdraw',
+				type: 'deposit',
 				id: data.id
 			});
 
