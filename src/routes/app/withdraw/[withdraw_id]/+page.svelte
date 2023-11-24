@@ -80,6 +80,24 @@
 	</section>
 {/if}
 
+{#if data.location}
+	<section class="location-wrapper">
+		<div class="location container center">
+			<div class="location-name text-body-large">{data.location.name}</div>
+			<div class="location-address">{data.location.address}</div>
+			<a
+				class="button location-button"
+				style="width: 100%; border-radius: 0.5rem;"
+				href={data.location.direction_url}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				Petunjuk arah Google Maps
+			</a>
+		</div>
+	</section>
+{/if}
+
 <section class="detail-wrapper">
 	<div class="detail container center">
 		<div class="row">
@@ -188,5 +206,24 @@
 		opacity: 0.5;
 		margin: 0.5rem 0;
 		border-bottom: 1px solid var(--color-outline);
+	}
+
+	.location-wrapper {
+		padding: 0 0.5rem;
+		padding-bottom: 0.5rem;
+	}
+
+	.location {
+		padding: 1rem;
+		border-radius: 0.5rem;
+		background-color: var(--color-surface-5);
+	}
+
+	.location-name {
+		margin-bottom: 0.25rem;
+	}
+
+	.location-address {
+		margin-bottom: 0.5rem;
 	}
 </style>
