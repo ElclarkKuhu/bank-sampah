@@ -53,6 +53,29 @@
 	</div>
 </section>
 
+<section class="banner-wrapper">
+	<div class="banner container center">
+		<div>
+			<div class="banner-title">Tukarkan sampahmu sekarang!</div>
+			<div class="banner-subtitle text-body-small">
+				Sistem pengelolaan sampah yang memberikan insentif untuk memilah dan mendaur ulang sampah.
+			</div>
+		</div>
+
+		<svg
+			height="64"
+			width="64"
+			fill="var(--color-primary)"
+			viewBox="0 -960 960 960"
+			style="margin: 0.5rem;"
+		>
+			<path
+				d="m360-602 96-158-64-106q-13-20-37.5-20T318-866L213-690l147 88Zm416 292-96-159 150-86 68 115q12 19 12.5 41t-8.5 42q-11 22-32 34.5T824-310h-48ZM652-9 480-181l172-172v86h204l-62 125q-11 22-32 34.5T717-95h-65v86ZM236-95q-21 0-38.5-11T171-136q-8-17-8-35.5t10-35.5l36-60h185v172H236ZM130-217 60-357q-10-20-9-41.5T63-440l17-29-73-44 236-59 59 236-74-45-98 164Zm580-368-235-59 74-44-134-224h151q23 0 42.5 11.5T640-870l56 94 73-45-59 236Z"
+			/>
+		</svg>
+	</div>
+</section>
+
 <section class="histories-wrapper">
 	<div class="histories container center">
 		<h2 class="text-headline-small" style="margin: 0 0 0.5rem 0.5rem;">Riwayat</h2>
@@ -140,25 +163,9 @@
 		object-fit: cover;
 	}
 
-	.location-bar {
-		display: grid;
-		grid-template-columns: max-content 1fr;
-
-		gap: 0.5rem;
-		width: 100%;
-		padding: 0.625rem 1rem;
-		margin-bottom: 0.5rem;
-	}
-
-	.location-text {
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
 	.action-menu-wrapper {
 		padding: 0 0.5rem;
-		margin-bottom: 0.5rem;
+		margin-bottom: 1rem;
 	}
 
 	.action-menu {
@@ -177,6 +184,47 @@
 
 	.action-menu a {
 		width: 100%;
+	}
+
+	.location-bar {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+
+		gap: 0.5rem;
+		width: 100%;
+		padding: 0.625rem 1rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.location-text {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.banner-wrapper {
+		padding: 0 0.5rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.banner {
+		display: grid;
+		align-items: center;
+		grid-template-columns: 1fr max-content;
+
+		gap: 0.5rem;
+		padding: 1rem;
+		border-radius: 1rem;
+		background-color: var(--color-surface-5);
+	}
+
+	.banner-title {
+		font-weight: 500;
+		margin-bottom: 0.25rem;
+	}
+
+	.banner-subtitle {
+		font-weight: 300;
 	}
 
 	.histories-wrapper {
