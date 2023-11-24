@@ -108,17 +108,7 @@
 					</a>
 				{/each}
 				{#if data.histories.length === 5}
-					<a href="/app/history/1" class="history">
-						<div class="history-icon">
-							<svg height="24" width="24" fill="currentColor" viewBox="0 -960 960 960">
-								<path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z" />
-							</svg>
-						</div>
-
-						<div class="history-info">
-							<div class="text-body-large">Lihat semua</div>
-						</div>
-					</a>
+					<a href="/app/history/1" class="more-history">Lihat lebih banyak</a>
 				{/if}
 			{:else}
 				<div class="no-history">
@@ -265,6 +255,19 @@
 		width: 3.5rem;
 		height: 3.5rem;
 		border-radius: 0.75rem;
+		background-color: var(--color-surface-2);
+	}
+
+	.more-history {
+		color: unset;
+		text-decoration: none;
+
+		width: 100%;
+		height: 100%;
+		padding: 1rem;
+		font-weight: 400;
+		text-align: center;
+		border-radius: 1rem;
 		background-color: var(--color-surface-2);
 	}
 
