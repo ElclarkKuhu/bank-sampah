@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
-	import { goto } from '$app/navigation';
 
 	import Appbar from '$lib/components/appbar.svelte';
 	import { browser } from '$app/environment';
@@ -23,13 +22,13 @@
 				try {
 					const data = await JSON.parse(decodedText);
 					if (data.type === 'deposit') {
-						goto(`/app/admin/deposit/${data.id}`);
+						window.location.href = `/app/admin/deposit/${data.id}`;
 						html5QrCode.stop();
 					} else if (data.type === 'withdraw') {
-						goto(`/app/admin/withdraw/${data.id}`);
+						window.location.href = `/app/admin/withdraw/${data.id}`;
 						html5QrCode.stop();
 					} else if (data.type === 'user') {
-						goto(`/app/admin/user/${data.id}`);
+						window.location.href = `/app/admin/user/${data.id}`;
 						html5QrCode.stop();
 					}
 				} catch (error) {
