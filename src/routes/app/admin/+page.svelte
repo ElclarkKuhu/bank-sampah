@@ -27,10 +27,11 @@
 
 <section class="buttons-wrapper">
 	<div class="buttons container center">
-		<!-- <a class="button" href="/app/admin/scan">
+		<a class="button" href="/app/admin/scan">
 			<div class="button-text text-body-large">Pindai Kode QR</div>
 			<div class="button-subtext">Pindai kode QR nasabah.</div>
-		</a> -->
+		</a>
+
 		<!-- <a class="button" href="/app/admin/user">
 			<div class="button-text text-body-large">Pengguna</div>
 			<div class="button-subtext">Kelola pengguna yang terdaftar.</div>
