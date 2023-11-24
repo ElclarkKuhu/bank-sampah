@@ -67,7 +67,7 @@ export const actions = {
 			return fail(500, { error: 'Internal Server Error' });
 		}
 
-		throw redirect(302, '/app/withdraw');
+		throw redirect(302, '/app/');
 	},
 	update: async ({ locals, request }) => {
 		const user_id = locals.user_id;
