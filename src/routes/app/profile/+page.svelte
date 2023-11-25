@@ -49,7 +49,7 @@
 				<div class="button-subtext">Kelola aplikasi Bank Sampah.</div>
 			</a>
 		{/if}
-		<a class="button" href="/app/bank-account">
+		<a class="button" href="/app/profile/bank-account">
 			<div class="button-text text-body-large">Rekening Bank</div>
 			<div class="button-subtext">Kelola rekening bank Anda.</div>
 		</a>
