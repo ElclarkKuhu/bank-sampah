@@ -12,6 +12,6 @@ export async function load({ locals, cookies }) {
 		name: user.name,
 		email: user.email,
 		avatar: user.avatar,
-		permission_id: user.permission_id
+		is_admin: user.permission_id > 1
 	};
 }

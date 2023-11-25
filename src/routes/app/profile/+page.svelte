@@ -43,7 +43,7 @@
 
 <section class="buttons-wrapper">
 	<div class="buttons container center">
-		{#if data.permission_id > 1}
+		{#if data.is_admin}
 			<a class="button" href="/app/admin">Admin</a>
 		{/if}
 	</div>
