@@ -22,9 +22,9 @@
 
 <section class="profile-wrapper">
 	<div class="profile container center">
-		<div class="profile-avatar-wrapper">
+		<div class="profile-avatar">
 			<img
-				class="profile-avatar"
+				class="profile-avatar-img"
 				src={data.avatar || default_avatar.href}
 				alt={`Foto profil ${data.name.split(' ')[0]}`}
 			/>
@@ -32,15 +32,6 @@
 		<div class="profile-info">
 			<div class="profile-name text-body-large">{data.name}</div>
 			<div class="profile-email">{data.email}</div>
-		</div>
-		<div>
-			<a class="logout" href="/logout">
-				<svg height="24" width="24" fill="currentColor" viewBox="0 -960 960 960">
-					<path
-						d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h280v80H200Zm440-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"
-					/>
-				</svg>
-			</a>
 		</div>
 	</div>
 </section>
@@ -64,6 +55,17 @@
 	</div>
 </section>
 
+<div class="text-body-small" style="text-align: center;">
+	Terdaftar sejak
+	<time datetime={data.joined_at}>
+		{Intl.DateTimeFormat('id-ID', {
+			year: 'numeric',
+			month: 'long',
+			day: 'numeric'
+		}).format(new Date(data.joined_at))}
+	</time>
+</div>
+
 <style>
 	.profile-wrapper {
 		padding: 0 0.5rem;
@@ -71,37 +73,48 @@
 	}
 
 	.profile {
-		display: flex;
-		align-items: center;
+		display: grid;
+		grid-template-columns: max-content 1fr;
 
-		gap: 0.75rem;
+		gap: 0.25rem;
 		width: 100%;
 		padding: 0.25rem;
-		border-radius: 2.75rem;
-		background-color: var(--color-surface-3);
-	}
+		border-radius: 0.75rem;
 
-	.profile-avatar-wrapper {
-		display: flex;
-		justify-content: start;
-
-		width: max-content;
-		height: max-content;
-		padding: 0.25rem;
-		border-radius: 2.75rem;
-		background-color: var(--color-surface-2);
+		background-color: var(--color-surface-1);
 	}
 
 	.profile-avatar {
+		display: flex;
+		justify-content: start;
+		width: max-content;
+		height: max-content;
+
+		padding: 0.25rem;
+		border-radius: 0.5rem;
+
+		background-color: var(--color-surface-3);
+	}
+
+	.profile-avatar-img {
 		width: 3.5rem;
 		height: 3.5rem;
-		border-radius: 50%;
+		border-radius: 0.25rem;
 		overflow: hidden;
 	}
 
 	.profile-info {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+
 		width: 100%;
+		height: 100%;
 		overflow: hidden;
+
+		padding: 0.25rem 0.5rem;
+		border-radius: 0.5rem;
+		background-color: var(--color-surface-3);
 	}
 
 	.profile-name,
@@ -112,29 +125,13 @@
 	}
 
 	.profile-email {
+		line-height: 1.25rem;
 		opacity: 0.9;
-	}
-
-	.logout {
-		color: unset;
-		text-decoration: none;
-
-		display: flex;
-		align-items: center;
-		justify-content: center;
-
-		padding: 0.75rem;
-		margin-right: 0.5rem;
-		border-radius: 50%;
-	}
-
-	.logout:hover {
-		background-color: var(--color-surface-3);
 	}
 
 	.buttons-wrapper {
 		padding: 0 0.5rem;
-		margin-bottom: 1rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.buttons {

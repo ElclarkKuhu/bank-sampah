@@ -12,6 +12,7 @@ export async function load({ locals, cookies }) {
 		name: user.name,
 		email: user.email,
 		avatar: user.avatar,
+		joined_at: user.created_at,
 		is_admin: user.permission_id > 1
 	};
 }
