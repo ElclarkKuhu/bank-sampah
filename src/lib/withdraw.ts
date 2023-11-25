@@ -48,7 +48,7 @@ export async function update_user_bank_account(
 	let sql = 'UPDATE user_bank_accounts SET bank_name = ?, bank_code = ?, account_name = ?';
 
 	if (account_number) {
-		sql += ', bank_account_number = ?';
+		sql += ', account_number = ?';
 		args.push(account_number);
 	}
 
