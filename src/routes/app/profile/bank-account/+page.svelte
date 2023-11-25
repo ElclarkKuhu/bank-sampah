@@ -13,7 +13,7 @@
 	<title>Rekening Bank - Bank Sampah</title>
 </svelte:head>
 
-<Header title="Rekening Bank" />
+<Header title="Rekening Bank" back_href="/app/profile" />
 
 <section class="form-wrapper">
 	<form class="container center" method="POST" action={data.action}>

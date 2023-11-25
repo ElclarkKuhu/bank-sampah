@@ -52,7 +52,7 @@ export const actions = {
 		if (withdraw_provider.require_bank_account) {
 			bank_account = await get_user_bank_account(user_id);
 			if (!bank_account) {
-				throw redirect(302, `/app/bank-account`);
+				throw redirect(302, `/app/profile/bank-account`);
 			}
 		}
 
