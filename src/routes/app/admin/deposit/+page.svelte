@@ -7,9 +7,10 @@
 	export let data;
 
 	function get_page_url(page: number) {
-		const url = $page.url;
-		url.searchParams.set('page', page.toString());
-		return url.pathname + url.search;
+		const url = $page.url.href;
+		const new_url = new URL(url);
+		new_url.searchParams.set('page', page.toString());
+		return new_url.href;
 	}
 
 	function left_pad(num: number, size: number) {
@@ -78,32 +79,42 @@
 </section>
 
 <section class="pages-wrapper">
-	<div class="pages container center">
-		{#if data.pages.current > 1}
-			<a href={get_page_url(data.pages.current - 1)} class="button" style="border-radius: 0.5rem;">
-				&#60;
-			</a>
-		{/if}
-
-		{#if data.pages.total > 1}
-			{#each { length: data.pages.total } as _, i}
+	{#key $page.url}
+		<div class="pages container center">
+			{#if data.pages.current > 1}
 				<a
-					href={get_page_url(i + 1)}
+					href={get_page_url(data.pages.current - 1)}
 					class="button"
 					style="border-radius: 0.5rem;"
-					class:primary={data.pages.current === i + 1}
 				>
-					{i + 1}
+					&#60;
 				</a>
-			{/each}
-		{/if}
+			{/if}
 
-		{#if data.pages.current < data.pages.total}
-			<a href={get_page_url(data.pages.current + 1)} class="button" style="border-radius: 0.5rem;">
-				&#62;
-			</a>
-		{/if}
-	</div>
+			{#if data.pages.total > 1}
+				{#each { length: data.pages.total } as _, i}
+					<a
+						href={get_page_url(i + 1)}
+						class="button"
+						style="border-radius: 0.5rem;"
+						class:primary={data.pages.current === i + 1}
+					>
+						{i + 1}
+					</a>
+				{/each}
+			{/if}
+
+			{#if data.pages.current < data.pages.total}
+				<a
+					href={get_page_url(data.pages.current + 1)}
+					class="button"
+					style="border-radius: 0.5rem;"
+				>
+					&#62;
+				</a>
+			{/if}
+		</div>
+	{/key}
 </section>
 
 <style>
