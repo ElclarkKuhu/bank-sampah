@@ -16,7 +16,7 @@ export async function load({ url }) {
 		deposits.push({
 			id: deposit.id,
 			title: `Sampah ${deposit.waste_type_name}`,
-			subtitle: `Rp ${deposit.status_name}`,
+			subtitle: deposit.status_name,
 			weight: deposit.weight
 		});
 	}
