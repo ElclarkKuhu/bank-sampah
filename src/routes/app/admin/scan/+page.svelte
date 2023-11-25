@@ -1,8 +1,8 @@
 <script lang="ts">
+	import { browser } from '$app/environment';
 	import { onDestroy, onMount } from 'svelte';
 
 	import Appbar from '$lib/components/appbar.svelte';
-	import { browser } from '$app/environment';
 	import NoScript from '$lib/components/noScript.svelte';
 
 	let html5QrCode: any;
@@ -55,4 +55,9 @@
 
 <Appbar title="QR Scan" back_href="/app/admin" />
 <NoScript />
-<div id="reader" />
+
+<section class="reader-wrapper">
+	<div class="reader container center">
+		<div id="reader" />
+	</div>
+</section>
