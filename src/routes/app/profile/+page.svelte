@@ -44,15 +44,26 @@
 <section class="buttons-wrapper">
 	<div class="buttons container center">
 		{#if data.is_admin}
-			<a class="button" href="/app/admin">Admin</a>
+			<a class="button" href="/app/admin">
+				<div class="button-text text-body-large">Admin</div>
+				<div class="button-subtext">Kelola aplikasi Bank Sampah.</div>
+			</a>
 		{/if}
+		<a class="button" href="/app/bank-account">
+			<div class="button-text text-body-large">Rekening Bank</div>
+			<div class="button-subtext">Kelola rekening bank Anda.</div>
+		</a>
+		<a class="button" href="/logout">
+			<div class="button-text text-body-large">Keluar</div>
+			<div class="button-subtext">Keluar dari akun Anda.</div>
+		</a>
 	</div>
 </section>
 
 <style>
 	.profile-wrapper {
 		padding: 0 0.5rem;
-		margin-bottom: 1rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.profile {
@@ -63,7 +74,7 @@
 		width: 100%;
 		padding: 0.25rem;
 		border-radius: 2.75rem;
-		background-color: var(--color-surface-5);
+		background-color: var(--color-surface-3);
 	}
 
 	.profile-avatar-wrapper {
@@ -74,7 +85,7 @@
 		height: max-content;
 		padding: 0.25rem;
 		border-radius: 2.75rem;
-		background-color: var(--color-surface-5);
+		background-color: var(--color-surface-2);
 	}
 
 	.profile-avatar {
@@ -123,7 +134,19 @@
 	}
 
 	.buttons {
-		gap: 0.25rem;
-		border-radius: 2.5rem;
+		display: flex;
+		flex-direction: column;
+
+		gap: 0.5rem;
+		padding: 0.25rem;
+		border-radius: 0.75rem;
+		background-color: var(--color-surface-1);
+	}
+
+	.button {
+		display: block;
+		text-align: left;
+		width: 100%;
+		border-radius: 0.5rem;
 	}
 </style>
