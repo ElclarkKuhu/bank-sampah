@@ -85,17 +85,6 @@ CREATE TABLE IF NOT EXISTS deposit_requests (
     FOREIGN KEY (status_id) REFERENCES deposit_requests_status (id)
 );
 
-CREATE TABLE IF NOT EXISTS withdraw_requests_status (
-    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
-    name varchar(255) NOT NULL UNIQUE,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
-);
-
-INSERT OR IGNORE INTO withdraw_requests_status (id, name) VALUES (1, 'Menunggu Konfirmasi');
-INSERT OR IGNORE INTO withdraw_requests_status (id, name) VALUES (2, 'Diproses');
-INSERT OR IGNORE INTO withdraw_requests_status (id, name) VALUES (3, 'Selesai');
-INSERT OR IGNORE INTO withdraw_requests_status (id, name) VALUES (4, 'Dibatalkan');
-
 CREATE TABLE IF NOT EXISTS withdraw_provider (
     id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
     fee INTEGER NOT NULL DEFAULT 0,
@@ -130,6 +119,5 @@ CREATE TABLE IF NOT EXISTS withdraw_requests (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
-    FOREIGN KEY (status_id) REFERENCES withdraw_requests_status (id),
     FOREIGN KEY (provider_id) REFERENCES withdraw_provider (id)
 );
