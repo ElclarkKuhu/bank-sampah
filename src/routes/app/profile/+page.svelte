@@ -14,6 +14,10 @@
 	default_avatar.searchParams.set('bold', 'true');
 </script>
 
+<svelte:head>
+	<title>Profil - Bank Sampah</title>
+</svelte:head>
+
 <Header title="Profil Anda" />
 
 <section class="profile-wrapper">

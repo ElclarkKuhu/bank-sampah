@@ -5,6 +5,10 @@
 	export let data;
 </script>
 
+<svelte:head>
+	<title>Metode Penarikan - Bank Sampah</title>
+</svelte:head>
+
 <Appbar title="Metode Penarikan" back_href="/app/admin" />
 
 <section class="provider-wrapper">

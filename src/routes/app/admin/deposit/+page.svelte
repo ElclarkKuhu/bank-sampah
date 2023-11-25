@@ -19,6 +19,10 @@
 	}
 </script>
 
+<svelte:head>
+	<title>Daftar Setor - Bank Sampah</title>
+</svelte:head>
+
 <Appbar title="Daftar Setor" back_href="/app/admin" />
 
 <section class="filter-wrapper">

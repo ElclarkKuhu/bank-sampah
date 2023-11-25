@@ -5,7 +5,11 @@
 	export let data;
 </script>
 
-<Appbar title="Sampah" back_href="/app/admin" />
+<svelte:head>
+	<title>Harga Sampah - Bank Sampah</title>
+</svelte:head>
+
+<Appbar title="Harga Sampah" back_href="/app/admin" />
 
 <!-- <section class="new-wrapper">
 	<form class="new" method="POST" action="?/new">

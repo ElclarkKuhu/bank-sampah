@@ -49,6 +49,10 @@
 	});
 </script>
 
+<svelte:head>
+	<title>QR Scan - Bank Sampah</title>
+</svelte:head>
+
 <Appbar title="QR Scan" back_href="/app/admin" />
 <NoScript />
 <div id="reader" />

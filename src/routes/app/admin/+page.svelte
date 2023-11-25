@@ -4,6 +4,10 @@
 	export let data;
 </script>
 
+<svelte:head>
+	<title>Admin - Bank Sampah</title>
+</svelte:head>
+
 <Appbar title="Admin" back_href="/app/profile" />
 
 <section class="stats-wrapper">

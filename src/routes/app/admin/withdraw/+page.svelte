@@ -19,6 +19,10 @@
 	}
 </script>
 
+<svelte:head>
+	<title>Daftar Tarik - Bank Sampah</title>
+</svelte:head>
+
 <Appbar title="Daftar Tarik" back_href="/app/admin" />
 
 <section class="filter-wrapper">
