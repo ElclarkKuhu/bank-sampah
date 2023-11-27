@@ -46,8 +46,8 @@
 			<div class="button-subtext">Kelola setoran sampah yang masuk.</div>
 		</a>
 		<a class="button" href="/app/admin/withdraw?status_id=1">
-			<div class="button-text text-body-large">Penarikan Sampah</div>
-			<div class="button-subtext">Kelola penarikan sampah yang masuk.</div>
+			<div class="button-text text-body-large">Penarikan Saldo</div>
+			<div class="button-subtext">Kelola penarikan saldo yang masuk.</div>
 		</a>
 		<a class="button" href="/app/admin/waste">
 			<div class="button-text text-body-large">Harga Sampah</div>
