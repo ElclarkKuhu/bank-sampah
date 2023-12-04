@@ -27,8 +27,10 @@ export async function load({ locals, cookies }) {
 		throw redirect(302, '/login');
 	}
 
-	const deposit_requests = await get_deposit_requests(locals.user_id, 5, 0);
-	const withdraw_requests = await get_withdraw_requests(locals.user_id, 5, 0);
+	const [deposit_requests, withdraw_requests] = await Promise.all([
+		get_deposit_requests(locals.user_id, 5, 0),
+		get_withdraw_requests(locals.user_id, 5, 0)
+	]);
 
 	const histories: History[] = [];
 
