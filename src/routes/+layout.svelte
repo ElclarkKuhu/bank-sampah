@@ -27,7 +27,6 @@
 	let loading_progress = 0;
 
 	function set_loading(progress: number) {
-		console.log(progress);
 		show_loading = progress > 0;
 		setTimeout(() => {
 			loading_progress = progress;
