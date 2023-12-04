@@ -27,3 +27,32 @@ body {
 	color: var(--color-on-background);
 	background-color: var(--color-background);
 }
+
+/* 
+	View Transition API
+*/
+
+@keyframes out {
+	from {
+		opacity: 1;
+	}
+
+	to {
+		opacity: 0;
+		transform: translate(-20%, 0);
+	}
+}
+
+::view-transition-old(root) {
+	animation: out 100ms ease;
+}
+
+@keyframes in {
+	from {
+		transform: translate(75%, 0);
+	}
+}
+
+::view-transition-new(root) {
+	animation: in 100ms ease;
+}

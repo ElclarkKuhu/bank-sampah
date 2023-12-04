@@ -1,23 +1,49 @@
-<script>
+<script lang="ts">
 	import '../app.css';
 
+	import { beforeNavigate, onNavigate } from '$app/navigation';
 	import { fade } from 'svelte/transition';
-	import { beforeNavigate, afterNavigate } from '$app/navigation';
 
-	let loading = false;
+	onNavigate((navigation) => {
+		// @ts-expect-error - This type is not yet in the typescript definitions
+		if (document.startViewTransition) {
+			return new Promise((resolve) => {
+				// @ts-expect-error - This type is not yet in the typescript definitions
+				document.startViewTransition(async () => {
+					set_loading(100);
+
+					resolve();
+					await navigation.complete;
+				});
+			});
+		}
+	});
 
 	beforeNavigate(() => {
-		loading = true;
+		set_loading(50);
 	});
 
-	afterNavigate(() => {
-		loading = false;
-	});
+	let show_loading = false;
+	let loading_progress = 0;
+
+	function set_loading(progress: number) {
+		show_loading = progress > 0;
+		setTimeout(() => {
+			loading_progress = progress;
+		}, 10);
+
+		if (progress === 100) {
+			setTimeout(() => {
+				show_loading = false;
+				loading_progress = 0;
+			}, 500);
+		}
+	}
 </script>
 
-{#if loading}
+{#if show_loading}
 	<div class="loading" out:fade>
-		<div class="spinner" />
+		<div class="loading-bar" style:transform="translate(-{100 - loading_progress}%, 0)" />
 	</div>
 {/if}
 
@@ -26,35 +52,24 @@
 <style>
 	.loading {
 		display: flex;
-		align-items: center;
-		justify-content: center;
 
 		top: 0;
 		left: 0;
+
 		z-index: 999;
 		position: fixed;
 
 		width: 100%;
-		height: 100%;
-
 		pointer-events: none;
-		background-color: var(--color-background);
+
+		view-transition-name: loading;
 	}
 
-	.spinner {
-		width: 50px;
-		height: 50px;
-
-		border-radius: 50%;
-		border: 0.25rem solid var(--color-primary);
-		border-top-color: transparent;
-
-		animation: spin 750ms linear infinite;
-	}
-
-	@keyframes spin {
-		to {
-			transform: rotate(360deg);
-		}
+	.loading-bar {
+		width: 100%;
+		height: 0.2rem;
+		transform: translate(-100%, 0);
+		transition: transform 0.5s ease;
+		background-color: var(--color-primary);
 	}
 </style>
