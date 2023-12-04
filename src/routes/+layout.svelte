@@ -27,17 +27,18 @@
 	let loading_progress = 0;
 
 	function set_loading(progress: number) {
+		console.log(progress);
 		show_loading = progress > 0;
 		setTimeout(() => {
 			loading_progress = progress;
-		}, 10);
 
-		if (progress === 100) {
-			show_loading = false;
-			setTimeout(() => {
-				loading_progress = 0;
-			}, 10);
-		}
+			if (progress === 100) {
+				setTimeout(() => {
+					show_loading = false;
+					loading_progress = 0;
+				}, 200);
+			}
+		}, 10);
 	}
 </script>
 
@@ -69,7 +70,7 @@
 		width: 100%;
 		height: 0.2rem;
 		transform: translate(-100%, 0);
-		transition: transform 0.5s ease;
+		transition: transform 200ms ease;
 		background-color: var(--color-primary);
 	}
 </style>
