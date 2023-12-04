@@ -8,8 +8,12 @@ import {
 } from '$lib/withdraw';
 import type { Actions } from '@sveltejs/kit';
 
-export async function load() {
+export async function load({ setHeaders }) {
 	const types = await get_all_withdraw_providers();
+
+	setHeaders({
+		'Cache-Control': 'public, max-age=3600'
+	});
 
 	return {
 		types

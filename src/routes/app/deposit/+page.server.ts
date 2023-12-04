@@ -6,9 +6,13 @@ import {
 	get_waste_type
 } from '$lib/deposit';
 
-export async function load() {
+export async function load({ setHeaders }) {
 	const types = await get_all_waste_types();
 	const banks = await get_all_waste_banks();
+
+	setHeaders({
+		'Cache-Control': 'public, max-age=3600'
+	});
 
 	return {
 		types,
