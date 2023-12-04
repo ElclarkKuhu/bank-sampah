@@ -6,8 +6,8 @@ import {
 	get_waste_type
 } from '$lib/deposit';
 
-import { DEPOSIT_LIMIT } from '$env/static/private';
-const max_weight = Number(DEPOSIT_LIMIT) || Infinity;
+import { env } from '$env/dynamic/private';
+const max_weight = Number(env.DEPOSIT_LIMIT) || Infinity;
 
 export async function load({ setHeaders }) {
 	const types = await get_all_waste_types();
