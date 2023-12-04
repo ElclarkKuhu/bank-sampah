@@ -5,6 +5,7 @@
 	import Header from '$lib/components/appbar.svelte';
 
 	export let data;
+	export let form;
 </script>
 
 <svelte:head>
@@ -58,6 +59,10 @@
 				{/each}
 			</select>
 		</div>
+
+		{#if form?.error}
+			<p class="text-error" style="margin: 0.75rem 0; text-align: center;">{form.error}</p>
+		{/if}
 
 		<button class="button primary" style="width: 100%; border-radius: 0.5rem;">Lanjut</button>
 	</form>
