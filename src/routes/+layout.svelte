@@ -33,10 +33,10 @@
 		}, 10);
 
 		if (progress === 100) {
+			show_loading = false;
 			setTimeout(() => {
-				show_loading = false;
 				loading_progress = 0;
-			}, 500);
+			}, 10);
 		}
 	}
 </script>
