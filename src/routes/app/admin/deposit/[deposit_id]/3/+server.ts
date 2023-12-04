@@ -3,8 +3,7 @@ import { error, redirect } from '@sveltejs/kit';
 import { client } from '$lib/data';
 import { get_deposit_request } from '$lib/deposit';
 
-export async function GET({ locals, params }) {
-	const user_id = locals.user_id;
+export async function GET({ params }) {
 	const deposit_id = Number(params.deposit_id);
 	const deposit = await get_deposit_request(deposit_id);
 
@@ -20,7 +19,7 @@ export async function GET({ locals, params }) {
 
 			await transaction.execute({
 				sql: 'UPDATE users SET credits = credits + ? WHERE id = ?',
-				args: [deposit.price * deposit.weight, user_id]
+				args: [deposit.price * deposit.weight, deposit.user_id]
 			});
 
 			await transaction.commit();

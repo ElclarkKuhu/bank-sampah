@@ -3,8 +3,7 @@ import { error, redirect } from '@sveltejs/kit';
 import { client } from '$lib/data';
 import { get_withdraw_request } from '$lib/withdraw';
 
-export async function GET({ locals, params }) {
-	const user_id = locals.user_id;
+export async function GET({ params }) {
 	const withdraw_id = Number(params.withdraw_id);
 	const withdraw = await get_withdraw_request(withdraw_id);
 
@@ -20,7 +19,7 @@ export async function GET({ locals, params }) {
 
 		await transaction.execute({
 			sql: 'UPDATE users SET credits = credits + ? WHERE id = ?',
-			args: [withdraw.amount + withdraw.fee, user_id]
+			args: [withdraw.amount + withdraw.fee, withdraw.user_id]
 		});
 
 		await transaction.commit();
