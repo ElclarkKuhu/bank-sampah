@@ -6,6 +6,9 @@ import {
 	get_waste_type
 } from '$lib/deposit';
 
+import { DEPOSIT_LIMIT } from '$env/static/private';
+const max_weight = Number(DEPOSIT_LIMIT) || Infinity;
+
 export async function load({ setHeaders }) {
 	const types = await get_all_waste_types();
 	const banks = await get_all_waste_banks();
@@ -16,7 +19,8 @@ export async function load({ setHeaders }) {
 
 	return {
 		types,
-		banks
+		banks,
+		max_weight
 	};
 }
 
@@ -33,6 +37,10 @@ export const actions = {
 
 		if (!waste_type_id || !waste_bank_id || !weight) {
 			return fail(400, { error: 'Mohon isi semua kolom' });
+		}
+
+		if (weight > max_weight || weight < 0) {
+			return fail(400, { error: `Berat harus diantara 0 dan ${max_weight} Kg` });
 		}
 
 		const waste_type = await get_waste_type(waste_type_id);

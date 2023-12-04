@@ -40,11 +40,13 @@
 		<label for="weight">Berat Sampah</label>
 		<div class="input-box right-label">
 			<input
-				class="input"
-				type="number"
-				inputmode="numeric"
-				name="weight"
 				id="weight"
+				name="weight"
+				type="number"
+				class="input"
+				inputmode="numeric"
+				min="0"
+				max={data.max_weight}
 				placeholder="Berat Sampah"
 				required
 			/>
