@@ -1,7 +1,9 @@
 import type { Actions } from './$types';
+
+import { client } from '$lib/data';
+import { generate_session } from '$lib/auth';
 import { redirect, fail } from '@sveltejs/kit';
 
-import { register, SESSION_EXPIRY } from '$lib/auth';
 import * as validate from '$lib/validation';
 
 export const load = async ({ cookies }) => {
@@ -28,24 +30,34 @@ export const actions = {
 		}
 
 		try {
-			const result = await register(email, name, password);
-			if (result) {
-				const session = result.session;
+			const now = new Date().toISOString();
 
-				cookies.set('token', session.token, {
-					expires: new Date(session.expiry),
-					path: '/',
-					httpOnly: true,
-					sameSite: 'lax',
-					secure: true
-				});
+			const result = await client.execute({
+				sql: 'INSERT INTO users (email, name, password, created_at, updated_at) VALUES (?, ?, ?, ?, ?)',
+				args: [email, name, password, now, now]
+			});
 
-				throw redirect(302, '/app');
-			}
+			const id = result.lastInsertRowid as number | undefined;
+			if (!id) return fail(500, { error: 'Gagal membuat akun' });
+
+			const session = await generate_session(id);
+			if (!session) return fail(500, { error: 'Gagal membuat sesi' });
+
+			cookies.set('token', session.token, {
+				expires: new Date(session.expiry),
+				path: '/',
+				httpOnly: true,
+				sameSite: 'lax',
+				secure: true
+			});
+
+			throw redirect(302, '/app');
 		} catch (error: any) {
-			return fail(400, { error: error.message });
+			if (error.code === 'SQLITE_CONSTRAINT') {
+				return fail(400, { error: 'Email telah terdaftar' });
+			} else {
+				throw error;
+			}
 		}
-
-		return fail(500, { error: 'Gagal membuat akun' });
 	}
 } satisfies Actions;
