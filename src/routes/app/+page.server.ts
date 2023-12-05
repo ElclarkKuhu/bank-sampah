@@ -1,24 +1,14 @@
-import { redirect } from '@sveltejs/kit';
+import { client } from '$lib/data.js';
 import { get_user_by_id } from '$lib/auth';
-import { get_withdraw_requests } from '$lib/withdraw';
-import { get_deposit_requests } from '$lib/deposit';
-import { withdraw_status } from '$lib/lists/status';
+import { redirect } from '@sveltejs/kit';
 
 type History = {
-	title: string;
-	subtitle: string;
-	url: string;
-	icon: string;
-	date: number;
+	id: string;
+	type: string;
+	status: string;
+	created_at: string;
+	what: string | null;
 };
-
-function format_date(date: string) {
-	return new Intl.DateTimeFormat('id-ID', {
-		day: 'numeric',
-		month: 'long',
-		year: 'numeric'
-	}).format(new Date(date));
-}
 
 export async function load({ locals, cookies }) {
 	const user = await get_user_by_id(locals.user_id);
@@ -27,42 +17,16 @@ export async function load({ locals, cookies }) {
 		throw redirect(302, '/login');
 	}
 
-	const [deposit_requests, withdraw_requests] = await Promise.all([
-		get_deposit_requests(locals.user_id, 5, 0),
-		get_withdraw_requests(locals.user_id, 5, 0)
-	]);
-
-	const histories: History[] = [];
-
-	for (const deposit of deposit_requests) {
-		histories.push({
-			title: `Setor ${deposit.waste_type_name}`,
-			subtitle: deposit.status_id === 3 ? format_date(deposit.created_at) : deposit.status_name,
-			url: `/app/deposit/${deposit.id}`,
-			icon: 'keyboard_arrow_up',
-			date: new Date(deposit.created_at).getTime()
-		});
-	}
-
-	for (const withdraw of withdraw_requests) {
-		histories.push({
-			title: 'Tarik Saldo',
-			subtitle:
-				withdraw.status_id === 3
-					? format_date(withdraw.created_at)
-					: withdraw_status[withdraw.provider_id][withdraw.status_id - 1].name,
-			url: `/app/withdraw/${withdraw.id}`,
-			icon: 'attach_money',
-			date: new Date(withdraw.created_at).getTime()
-		});
-	}
-
-	histories.sort((a, b) => b.date - a.date);
+	const limit = 5;
+	const result = await client.execute({
+		sql: "SELECT 'deposit' AS type, deposit_requests.id AS id, waste_types.name AS what, deposit_requests_status.name AS status, deposit_requests.created_at AS created_at FROM deposit_requests INNER JOIN deposit_requests_status ON deposit_requests.status_id = deposit_requests_status.id INNER JOIN waste_types ON deposit_requests.waste_type_id = waste_types.id WHERE deposit_requests.user_id = ? UNION SELECT 'withdraw' AS type, withdraw_requests.id AS id, withdraw_requests.amount AS what, withdraw_requests_status.name AS status, withdraw_requests.created_at AS created_at FROM withdraw_requests JOIN withdraw_requests_status ON withdraw_requests.status_id = withdraw_requests_status.id WHERE withdraw_requests.user_id = ? ORDER BY created_at DESC LIMIT ?",
+		args: [locals.user_id, locals.user_id, limit]
+	});
 
 	return {
 		name: user.name,
 		avatar: user.avatar,
 		credits: user.credits,
-		histories: histories.slice(0, 5)
+		histories: result.rows as unknown as History[]
 	};
 }
