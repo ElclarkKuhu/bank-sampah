@@ -11,12 +11,16 @@ declare global {
 		// interface Platform {}
 	}
 
-	interface History {
-		id: string;
-		type: string;
-		status: string;
-		created_at: string;
-		what: string | null;
+	namespace List {
+		interface History {
+			id: string;
+			type: string;
+			status: string;
+			status_id: number | null;
+			provider_id: number | null;
+			created_at: string;
+			what: string | null;
+		}
 	}
 
 	interface User {

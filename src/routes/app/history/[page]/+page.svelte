@@ -3,6 +3,7 @@
 	import '$styles/button.css';
 
 	import Header from '$lib/components/appbar.svelte';
+	import { withdraw_status } from '$lib/lists/status.js';
 
 	// AppData
 	export let data;
@@ -50,6 +51,8 @@
 										month: 'long',
 										year: 'numeric'
 									})}
+								{:else if history.type === 'withdraw'}
+									{withdraw_status[history.provider_id || 0][history.status_id || 0].name}
 								{:else}
 									{history.status}
 								{/if}

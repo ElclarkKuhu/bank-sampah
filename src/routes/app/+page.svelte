@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '$styles/button.css';
+	import { withdraw_status } from '$lib/lists/status.js';
 
 	export let data;
 	let location = 'Dinas Lingkungan Hidup Minahasa';
@@ -113,6 +114,8 @@
 										month: 'long',
 										year: 'numeric'
 									})}
+								{:else if history.type === 'withdraw'}
+									{withdraw_status[history.provider_id || 0][history.status_id || 0].name}
 								{:else}
 									{history.status}
 								{/if}
