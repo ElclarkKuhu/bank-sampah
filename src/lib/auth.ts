@@ -7,69 +7,7 @@ import { client } from './data';
 
 export const SESSION_EXPIRY = 63072000000; // 2 years
 
-export async function login(email: string, password: string) {
-	const result = await client.execute({
-		sql: 'SELECT * FROM users WHERE email = ? AND password = ?',
-		args: [email, password]
-	});
-
-	if (result.rows.length === 0) return undefined;
-
-	const user_id = result.rows[0].id as number;
-	const session = await generate_session(user_id);
-
-	if (!session) return undefined;
-
-	return {
-		session,
-		user: result.rows[0] as unknown as User
-	};
-}
-
-export async function register(email: string, name: string, password: string) {
-	const now = new Date().toISOString();
-
-	const result = await client
-		.execute({
-			sql: 'INSERT INTO users (email, name, password, created_at, updated_at) VALUES (?, ?, ?, ?, ?)',
-			args: [email, name, password, now, now]
-		})
-		.catch((error: any) => {
-			if (error.code === 'SQLITE_CONSTRAINT') {
-				throw new Error('Email telah terdaftar');
-			} else {
-				throw error;
-			}
-		});
-
-	const id = result.lastInsertRowid as number | undefined;
-	if (!id) throw new Error('Gagal membuat akun');
-
-	const user: User = {
-		id,
-		name,
-		email,
-		credits: 0,
-		avatar: undefined,
-		permission_id: 1,
-		created_at: now,
-		updated_at: now
-	};
-
-	const session = await generate_session(user.id);
-	if (!session) return undefined;
-
-	return {
-		session,
-		user
-	};
-}
-
-export async function logout(token: string) {
-	invalidate_token(token);
-}
-
-async function generate_session(user_id: number) {
+export async function generate_session(user_id: number) {
 	const token = generate_token('bs', 64);
 	const expiry = new Date(Date.now() + SESSION_EXPIRY).toISOString();
 
@@ -110,7 +48,7 @@ export async function validate_token(token: string) {
 	return undefined;
 }
 
-function invalidate_token(token: string) {
+export function invalidate_token(token: string) {
 	client.execute({
 		sql: 'DELETE FROM sessions WHERE token = ?',
 		args: [token]
