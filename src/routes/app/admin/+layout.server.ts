@@ -1,7 +1,7 @@
 import { get_user_by_id } from '$lib/auth';
 import { redirect, error } from '@sveltejs/kit';
 
-export const load = async ({ locals, url, cookies }) => {
+export const load = async ({ locals, url }) => {
 	const user_id = locals.user_id;
 	const user = await get_user_by_id(user_id);
 
