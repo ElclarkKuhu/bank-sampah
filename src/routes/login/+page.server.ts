@@ -1,7 +1,8 @@
 import type { Actions } from './$types';
 
+import { client } from '$lib/data';
+import { generate_session } from '$lib/auth';
 import { redirect, fail } from '@sveltejs/kit';
-import { login, SESSION_EXPIRY } from '$lib/auth';
 
 export const load = async ({ cookies }) => {
 	const token = cookies.get('token');
@@ -10,13 +11,6 @@ export const load = async ({ cookies }) => {
 	return {};
 };
 
-/**
- * Handle the login form.
- * If the user is logged in, redirect them to the home page.
- * If the user is not logged in, check if the login details are correct.
- * If they are, log the user in and redirect them to the home page.
- * If they aren't, show the login page with an error message.
- */
 export const actions = {
 	default: async ({ cookies, request, url }) => {
 		const data = await request.formData();
@@ -24,28 +18,33 @@ export const actions = {
 		const email = data.get('email') as string;
 		const password = data.get('password') as string;
 
-		const result = await login(email, password);
-		if (result) {
-			const session = result.session;
+		const result = await client.execute({
+			sql: 'SELECT * FROM users WHERE email = ? AND password = ?',
+			args: [email, password]
+		});
 
-			cookies.set('token', session.token, {
-				expires: new Date(session.expiry),
-				path: '/',
-				httpOnly: true,
-				sameSite: 'lax',
-				secure: true
-			});
+		if (result.rows.length === 0) return fail(400, { error: 'Email atau password salah' });
 
-			const referer = url.searchParams.get('referer');
-			if (referer) {
-				// Hopefully this is safe enough?
-				const sterile_referer = referer.replace('https://', '').replace('http://', '');
-				throw redirect(302, sterile_referer);
-			}
+		const user_id = result.rows[0].id as number;
+		const session = await generate_session(user_id);
 
-			throw redirect(302, '/app');
+		if (!session) return fail(500, { error: 'Gagal membuat sesi' });
+
+		cookies.set('token', session.token, {
+			expires: new Date(session.expiry),
+			path: '/',
+			httpOnly: true,
+			sameSite: 'lax',
+			secure: true
+		});
+
+		const referer = url.searchParams.get('referer');
+		if (referer) {
+			// Hopefully this is safe enough?
+			const sterile_referer = referer.replace('https://', '').replace('http://', '');
+			throw redirect(302, sterile_referer);
 		}
 
-		return fail(400, { error: 'Email atau password salah' });
+		throw redirect(302, '/app');
 	}
 } satisfies Actions;
