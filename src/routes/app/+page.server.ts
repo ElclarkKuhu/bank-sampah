@@ -2,14 +2,6 @@ import { client } from '$lib/data.js';
 import { get_user_by_id } from '$lib/auth';
 import { redirect } from '@sveltejs/kit';
 
-type History = {
-	id: string;
-	type: string;
-	status: string;
-	created_at: string;
-	what: string | null;
-};
-
 export async function load({ locals, cookies }) {
 	const user = await get_user_by_id(locals.user_id);
 	if (!user) {

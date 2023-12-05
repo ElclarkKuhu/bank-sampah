@@ -1,58 +1,39 @@
-import { get_withdraw_requests, get_withdraw_requests_count } from '$lib/withdraw';
-import { get_deposit_requests, get_deposit_requests_count } from '$lib/deposit';
-import { withdraw_status } from '$lib/lists/status.js';
-
-function format_date(date: string) {
-	return new Intl.DateTimeFormat('id-ID', {
-		day: 'numeric',
-		month: 'long',
-		year: 'numeric'
-	}).format(new Date(date));
-}
+import { client } from '$lib/data.js';
 
 export async function load({ locals, params }) {
 	const page = parseInt(params.page);
 
-	const limit = 4;
+	const limit = 10;
 	const offset = (page - 1) * limit;
 
-	const deposit_requests = await get_deposit_requests(locals.user_id, limit, offset);
-	const withdraw_requests = await get_withdraw_requests(locals.user_id, limit, offset);
+	const result = await client.batch(
+		[
+			{
+				sql: "SELECT 'deposit' AS type, deposit_requests.id AS id, waste_types.name AS what, deposit_requests_status.name AS status, deposit_requests.created_at AS created_at FROM deposit_requests INNER JOIN deposit_requests_status ON deposit_requests.status_id = deposit_requests_status.id INNER JOIN waste_types ON deposit_requests.waste_type_id = waste_types.id WHERE deposit_requests.user_id = ? UNION SELECT 'withdraw' AS type, withdraw_requests.id AS id, withdraw_requests.amount AS what, withdraw_requests_status.name AS status, withdraw_requests.created_at AS created_at FROM withdraw_requests JOIN withdraw_requests_status ON withdraw_requests.status_id = withdraw_requests_status.id WHERE withdraw_requests.user_id = ? ORDER BY created_at DESC LIMIT ? OFFSET ?",
+				args: [locals.user_id, locals.user_id, limit, offset]
+			},
+			{
+				sql: 'SELECT COUNT(*) AS count FROM deposit_requests WHERE user_id = ?',
+				args: [locals.user_id]
+			},
+			{
+				sql: 'SELECT COUNT(*) AS count FROM withdraw_requests WHERE user_id = ?',
+				args: [locals.user_id]
+			}
+		],
+		'read'
+	);
 
-	const deposit_requests_count = await get_deposit_requests_count(locals.user_id);
-	const withdraw_requests_count = await get_withdraw_requests_count(locals.user_id);
-
-	const deposits = [];
-	const withdrawals = [];
-
-	for (const deposit of deposit_requests) {
-		deposits.push({
-			id: deposit.id,
-			title: `Sampah ${deposit.waste_type_name}`,
-			subtitle: deposit.status_id === 3 ? format_date(deposit.created_at) : deposit.status_name
-		});
-	}
-
-	for (const withdraw of withdraw_requests) {
-		withdrawals.push({
-			id: withdraw.id,
-			title: withdraw.provider_name,
-			subtitle:
-				withdraw.status_id === 3
-					? format_date(withdraw.created_at)
-					: withdraw_status[withdraw.provider_id][withdraw.status_id - 1].name
-		});
-	}
+	const histories = result[0].rows as unknown as History[];
+	const deposit_requests_count = result[1].rows[0].count as number;
+	const withdraw_requests_count = result[2].rows[0].count as number;
+	const total = deposit_requests_count + withdraw_requests_count;
 
 	return {
-		deposits,
-		withdrawals,
+		histories,
 		pages: {
 			current: page,
-			total: Math.max(
-				Math.ceil(deposit_requests_count / limit),
-				Math.ceil(withdraw_requests_count / limit)
-			)
+			total: Math.ceil(total / limit)
 		}
 	};
 }

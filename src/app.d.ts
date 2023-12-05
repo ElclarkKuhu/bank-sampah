@@ -11,6 +11,14 @@ declare global {
 		// interface Platform {}
 	}
 
+	interface History {
+		id: string;
+		type: string;
+		status: string;
+		created_at: string;
+		what: string | null;
+	}
+
 	interface User {
 		id: number;
 		name: string;
