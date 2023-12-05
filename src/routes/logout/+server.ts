@@ -1,10 +1,10 @@
-import { logout } from '$lib/auth';
+import { invalidate_token } from '$lib/auth';
 
 export async function GET({ cookies }) {
 	const token = cookies.get('token');
 
 	if (token) {
-		logout(token);
+		invalidate_token(token);
 
 		cookies.set('token', '', {
 			expires: new Date(0),
