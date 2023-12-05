@@ -151,7 +151,5 @@ function generate_token(prefix: string, length = 64) {
 		result += chars.charAt(Math.floor(Math.random() * charsLength));
 	}
 
-	console.log(result.length);
-
 	return result;
 }
