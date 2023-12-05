@@ -42,13 +42,12 @@ async function main() {
 
         CREATE TABLE IF NOT EXISTS sessions (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+            expiry TIMESTAMP NOT NULL,
             user_id INTEGER NOT NULL,
             token VARCHAR(255) NOT NULL UNIQUE,
-            permission_id INTEGER NOT NULL DEFAULT 1,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
             FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
         );
-
+        
         CREATE TABLE IF NOT EXISTS waste_banks (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
             name varchar(255) NOT NULL UNIQUE,

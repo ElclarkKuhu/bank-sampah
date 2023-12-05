@@ -16,8 +16,9 @@ export async function login(email: string, password: string) {
 	if (result.rows.length === 0) return undefined;
 
 	const user_id = result.rows[0].id as number;
-	const user_permission = result.rows[0].permission_id as number;
-	const session = await generate_session(user_id, user_permission);
+	const session = await generate_session(user_id);
+
+	if (!session) return undefined;
 
 	return {
 		session,
@@ -55,7 +56,8 @@ export async function register(email: string, name: string, password: string) {
 		updated_at: now
 	};
 
-	const session = await generate_session(user.id, user.permission_id);
+	const session = await generate_session(user.id);
+	if (!session) return undefined;
 
 	return {
 		session,
@@ -67,21 +69,22 @@ export async function logout(token: string) {
 	invalidate_token(token);
 }
 
-async function generate_session(user_id: number, user_permission: number) {
-	const token = generate_token(64);
-	const now = new Date().toISOString();
+async function generate_session(user_id: number) {
+	const token = generate_token('bs', 64);
+	const expiry = new Date(Date.now() + SESSION_EXPIRY).toISOString();
 
 	const result = await client.execute({
-		sql: 'INSERT INTO sessions (user_id, token, permission_id, created_at) VALUES (?, ?, ?, ?)',
-		args: [user_id, token, user_permission, now]
+		sql: 'INSERT INTO sessions (user_id, token, expiry) VALUES (?, ?, ?)',
+		args: [user_id, token, expiry]
 	});
 
+	if (result.lastInsertRowid === undefined) return undefined;
+
 	return {
-		id: result.lastInsertRowid as number | undefined,
+		id: result.lastInsertRowid as unknown as number,
 		token,
-		user_id,
-		permission_id: user_permission,
-		created_at: now
+		expiry,
+		user_id
 	} as Session;
 }
 
@@ -94,10 +97,10 @@ export async function validate_token(token: string) {
 	if (result.rows.length !== 0) {
 		const session = result.rows[0] as unknown as Session;
 
-		const token_expiry = new Date(session.created_at);
+		const token_expiry = new Date(session.expiry);
 		const current_time = new Date();
 
-		if (current_time.getTime() - token_expiry.getTime() < SESSION_EXPIRY) {
+		if (current_time.getTime() < token_expiry.getTime()) {
 			return session;
 		} else {
 			invalidate_token(token);
@@ -138,14 +141,17 @@ export async function count_users() {
 	return result.rows[0].user_count as number;
 }
 
-function generate_token(length = 64) {
+function generate_token(prefix: string, length = 64) {
 	const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 	const charsLength = chars.length;
-	let result = '';
+	let result = prefix + '.';
 
-	for (let i = 0; i < length; i++) {
+	const length_left = length - result.length;
+	for (let i = 0; i < length_left; i++) {
 		result += chars.charAt(Math.floor(Math.random() * charsLength));
 	}
+
+	console.log(result.length);
 
 	return result;
 }

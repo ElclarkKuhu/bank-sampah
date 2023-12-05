@@ -31,10 +31,9 @@ export const actions = {
 			const result = await register(email, name, password);
 			if (result) {
 				const session = result.session;
-				const session_created_at = new Date(session.created_at).getTime();
 
 				cookies.set('token', session.token, {
-					expires: new Date(session_created_at + SESSION_EXPIRY),
+					expires: new Date(session.expiry),
 					path: '/',
 					httpOnly: true,
 					sameSite: 'lax',
