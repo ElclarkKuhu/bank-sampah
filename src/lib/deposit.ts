@@ -70,43 +70,6 @@ export async function get_deposit_request(id: number, user_info: boolean = false
 }
 
 /**
- * Get multiple deposit request information
- */
-export async function get_deposit_requests(
-	user_id?: number,
-	limit: number = 10,
-	offset: number = 0,
-	order_by: string = 'id',
-	order: string = 'DESC',
-	status_id?: number
-) {
-	let sql =
-		'SELECT deposit_requests.*, deposit_requests_status.name AS status_name, waste_types.name AS waste_type_name FROM deposit_requests JOIN deposit_requests_status ON deposit_requests.status_id = deposit_requests_status.id JOIN waste_types ON deposit_requests.waste_type_id = waste_types.id';
-	let args = [];
-
-	if (user_id) {
-		sql = sql + ' WHERE user_id = ?';
-		args.push(user_id);
-	}
-
-	if (status_id) {
-		if (user_id) {
-			sql = sql + ' AND status_id = ?';
-		} else {
-			sql = sql + ' WHERE status_id = ?';
-		}
-
-		args.push(status_id);
-	}
-
-	sql = `${sql} ORDER BY ${order_by} ${order} LIMIT ? OFFSET ?`;
-	args.push(limit, offset);
-
-	const result = await client.execute({ sql, args });
-	return result.rows as unknown as Deposit.Request[];
-}
-
-/**
  * Get deposit requests count
  */
 export async function get_deposit_requests_count(user_id?: number, status_id?: number) {

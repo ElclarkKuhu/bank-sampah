@@ -147,43 +147,6 @@ export async function get_withdraw_request(
 }
 
 /**
- * Get all withdraw requests
- */
-export async function get_withdraw_requests(
-	user_id?: number,
-	limit: number = 10,
-	offset: number = 0,
-	order_by: string = 'id',
-	order: string = 'DESC',
-	status_id?: number
-) {
-	let sql =
-		'SELECT withdraw_requests.*, withdraw_requests_status.name AS status_name, withdraw_provider.name AS provider_name FROM withdraw_requests JOIN withdraw_requests_status ON withdraw_requests.status_id = withdraw_requests_status.id JOIN withdraw_provider ON withdraw_requests.provider_id = withdraw_provider.id';
-	let args = [];
-
-	if (user_id) {
-		sql = sql + ' WHERE user_id = ?';
-		args.push(user_id);
-	}
-
-	if (status_id) {
-		if (user_id) {
-			sql = sql + ' AND status_id = ?';
-		} else {
-			sql = sql + ' WHERE status_id = ?';
-		}
-
-		args.push(status_id);
-	}
-
-	sql = `${sql} ORDER BY ${order_by} ${order} LIMIT ? OFFSET ?`;
-	args.push(limit, offset);
-
-	const result = await client.execute({ sql, args });
-	return result.rows as unknown as Withdraw.Request[];
-}
-
-/**
  * Get withdraw requests count
  */
 export async function get_withdraw_requests_count(user_id?: number) {
