@@ -1,5 +1,12 @@
-import { withdraw_status } from '$lib/lists/status.js';
-import { get_withdraw_requests, get_withdraw_requests_count } from '$lib/withdraw';
+import { client } from '$lib/data.js';
+
+type Return = {
+	id: number;
+	amount: number;
+	status_id: number;
+	provider_id: number;
+	created_at: string;
+};
 
 export async function load({ url }) {
 	const page = parseInt(url.searchParams.get('page') || '1');
@@ -8,23 +15,29 @@ export async function load({ url }) {
 	const limit = 10;
 	const offset = (page - 1) * limit;
 
-	const withdraw_requests = await get_withdraw_requests(0, limit, offset, 'id', 'DESC', status_id);
-	const withdraw_requests_count = await get_withdraw_requests_count();
+	let sql =
+		'SELECT withdraw_requests.id AS id, withdraw_requests.amount AS amount, withdraw_requests.status_id AS status_id, withdraw_requests.provider_id AS provider_id, withdraw_requests.created_at AS created_at FROM withdraw_requests';
+	let args = [];
 
-	const withdrawals = [];
-
-	for (const withdraw_request of withdraw_requests) {
-		withdrawals.push({
-			id: withdraw_request.id,
-			title: withdraw_request.provider_name,
-			subtitle: withdraw_status[withdraw_request.provider_id][withdraw_request.status_id - 1].name,
-			amount: withdraw_request.amount
-		});
+	if (status_id) {
+		sql = `${sql} WHERE withdraw_requests.status_id = ?`;
+		args.push(status_id);
 	}
+
+	sql = `${sql} ORDER BY created_at DESC LIMIT ? OFFSET ?`;
+	args.push(limit, offset);
+
+	const results = await client.batch(
+		[{ sql, args }, 'SELECT COUNT(*) AS count FROM withdraw_requests'],
+		'read'
+	);
+
+	const withdraw_requests = results[0].rows as unknown as Return[];
+	const withdraw_requests_count = results[1].rows[0].count as number;
 
 	return {
 		status_id,
-		withdrawals,
+		withdraw_requests,
 		pages: {
 			current: page,
 			total: Math.ceil(withdraw_requests_count / limit)

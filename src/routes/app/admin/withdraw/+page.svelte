@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '$styles/button.css';
 	import { page } from '$app/stores';
+	import { withdraw_status } from '$lib/lists/status.js';
 
 	import Appbar from '$lib/components/appbar.svelte';
 
@@ -46,15 +47,15 @@
 <section class="withdraws-wrapper">
 	<div class="withdraws container center">
 		<div class="withdraws-list">
-			{#if data.withdrawals.length > 0}
-				{#each data.withdrawals as withdraw}
+			{#if data.withdraw_requests.length > 0}
+				{#each data.withdraw_requests as withdraw}
 					<a href={`/app/admin/withdraw/${withdraw.id}`} class="withdraw">
 						<div class="left">
 							<div class="text-body-large">
-								{withdraw.title}
+								Tarik Rp{withdraw.amount.toLocaleString('id-ID')}
 							</div>
 							<div style="font-weight: 300;">
-								{withdraw.subtitle}
+								{withdraw_status[withdraw.provider_id][withdraw.status_id].name}
 							</div>
 						</div>
 
