@@ -23,7 +23,7 @@ export const load = async ({ cookies }) => {
 };
 
 export const actions = {
-	default: async ({ request, cookies, url }) => {
+	default: async ({ request, cookies, url, getClientAddress }) => {
 		const body = await request.formData();
 		const token = url.searchParams.get('token');
 
@@ -126,6 +126,7 @@ export const actions = {
 				throw new Error('Could not find user email');
 			}
 
+			const ip = request.headers.get('x-forwarded-for') || getClientAddress();
 			const response = await fetch('https://mail.elclark.my.id/api/password-changed', {
 				method: 'POST',
 				headers: {
@@ -133,7 +134,7 @@ export const actions = {
 					'X-Client-Id': MAIL_CLIENT_ID,
 					'X-Client-Secret': MAIL_CLIENT_SECRET
 				},
-				body: JSON.stringify({ email })
+				body: JSON.stringify({ email, ip })
 			});
 
 			if (!response.ok) {
