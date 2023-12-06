@@ -5,11 +5,9 @@ import { generate_session, invalidate_token, validate_token } from '$lib/auth';
 import { redirect, fail } from '@sveltejs/kit';
 import { password as validate } from '$lib/validation';
 
-export const load = async ({ url }) => {
-	const token = url.searchParams.get('token');
-
-	if (!token) throw redirect(302, '/login');
-	if (!token.startsWith('re.')) throw redirect(302, '/login');
+export const load = async ({ cookies }) => {
+	const token = cookies.get('token');
+	if (token) throw redirect(302, '/app');
 
 	return {};
 };
