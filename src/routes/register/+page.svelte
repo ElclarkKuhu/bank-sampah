@@ -69,6 +69,7 @@
 			/>
 			<input
 				type="password"
+				name="confirm_password"
 				placeholder="Konfirmasi Password"
 				bind:value={confirm_password}
 				on:change={validate_inputs}

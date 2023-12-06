@@ -20,6 +20,11 @@ export const actions = {
 		const email = data.get('email') as string;
 		const name = data.get('name') as string;
 		const password = data.get('password') as string;
+		const confirm_password = data.get('confirm_password') as string;
+
+		if (password !== confirm_password) {
+			return fail(400, { error: 'Password tidak sama' });
+		}
 
 		try {
 			validate.email(email);
