@@ -4,6 +4,7 @@ import { client } from '$lib/data';
 import { generate_session } from '$lib/auth';
 import { redirect, fail } from '@sveltejs/kit';
 import { password as validate } from '$lib/validation';
+import { MAIL_CLIENT_SECRET, MAIL_CLIENT_ID } from '$env/static/private';
 
 namespace Reset {
 	export interface Session {
@@ -78,7 +79,33 @@ export const actions = {
 			secure: true
 		});
 
-		// TODO: Email user to notify them of password change
+		const email_result = await client.execute({
+			sql: 'SELECT users.email FROM users WHERE id = ?',
+			args: [reset_session.user_id]
+		});
+
+		if (!email_result.rows.length) {
+			return fail(500, { error: 'Could not find user' });
+		}
+
+		const email = email_result.rows[0].email;
+		if (!email) {
+			return fail(500, { error: 'Could not find user email' });
+		}
+
+		const response = await fetch('https://mail.elclark.my.id/api/password-changed', {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+				'X-Client-Id': MAIL_CLIENT_ID,
+				'X-Client-Secret': MAIL_CLIENT_SECRET
+			},
+			body: JSON.stringify({ email })
+		});
+
+		if (!response.ok) {
+			console.log(await response.text());
+		}
 
 		throw redirect(302, '/app/');
 	}
