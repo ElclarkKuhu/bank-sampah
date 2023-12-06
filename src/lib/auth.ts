@@ -48,8 +48,8 @@ export async function validate_token(token: string) {
 	return undefined;
 }
 
-export function invalidate_token(token: string) {
-	client.execute({
+export async function invalidate_token(token: string) {
+	await client.execute({
 		sql: 'DELETE FROM sessions WHERE token = ?',
 		args: [token]
 	});
@@ -79,7 +79,7 @@ export async function count_users() {
 	return result.rows[0].user_count as number;
 }
 
-function generate_token(prefix: string, length = 64) {
+export function generate_token(prefix: string, length = 64) {
 	const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 	const charsLength = chars.length;
 	let result = prefix + '.';

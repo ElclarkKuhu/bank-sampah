@@ -1,10 +1,13 @@
-<script>
+<script lang="ts">
 	import '$styles/link.css';
 	import '$styles/button.css';
+
+	export let data;
+	export let form;
 </script>
 
 <svelte:head>
-	<title>Bank Sampah - Masuk</title>
+	<title>Bank Sampah - Ganti Password</title>
 </svelte:head>
 
 <main>
@@ -15,8 +18,13 @@
 		</header>
 		<div class="inputs">
 			<input type="password" name="password" placeholder="Password" />
-			<input type="password" name="password" placeholder="Konfirmasi Password" />
+			<input type="password" name="confirm" placeholder="Konfirmasi Password" />
 		</div>
+		{#if form?.error}
+			<div class="error text-label-medium">
+				{form.error}
+			</div>
+		{/if}
 		<div class="buttons">
 			<button class="button primary" style="width: 100%;" type="submit">Ganti Password</button>
 			<a class="button" style="width: 100%;" href="/login">Masuk</a>
@@ -95,5 +103,10 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
+	}
+
+	.error {
+		text-align: center;
+		color: var(--color-error);
 	}
 </style>

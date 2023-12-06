@@ -4,7 +4,7 @@
 </script>
 
 <svelte:head>
-	<title>Bank Sampah - Masuk</title>
+	<title>Bank Sampah - Lupa Password</title>
 </svelte:head>
 
 <main>
