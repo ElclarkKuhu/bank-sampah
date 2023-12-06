@@ -2,7 +2,6 @@
 	import '$styles/link.css';
 	import '$styles/button.css';
 
-	export let data;
 	export let form;
 </script>
 

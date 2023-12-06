@@ -1,9 +1,18 @@
 import type { Actions } from './$types';
 
 import { client } from '$lib/data';
-import { generate_session, invalidate_token, validate_token } from '$lib/auth';
+import { generate_session } from '$lib/auth';
 import { redirect, fail } from '@sveltejs/kit';
 import { password as validate } from '$lib/validation';
+
+namespace Reset {
+	export interface Session {
+		id: number;
+		user_id: number;
+		token: string;
+		expiry: string;
+	}
+}
 
 export const load = async ({ cookies }) => {
 	const token = cookies.get('token');
@@ -31,19 +40,34 @@ export const actions = {
 			return fail(400, { error });
 		}
 
-		const session = await validate_token(token);
-		if (!session) return fail(400, { error: 'Token is invalid or expired' });
-
-		const result = await client.execute({
-			sql: 'UPDATE users SET password = ?, updated_at = ? WHERE id = ?',
-			args: [password, new Date().toISOString(), session.user_id]
+		const check_result = await client.execute({
+			sql: 'SELECT * FROM reset_password_tokens WHERE token = ?',
+			args: [token]
 		});
 
-		if (!result.rowsAffected) return fail(500, { error: 'Could not update password' });
+		if (check_result.rows.length === 0) {
+			return fail(400, { error: 'Invalid token' });
+		}
 
-		await invalidate_token(token);
+		const reset_session = check_result.rows[0] as unknown as Reset.Session;
 
-		const new_session = await generate_session(session.user_id);
+		if (Date.now() > new Date(reset_session.expiry).getTime()) {
+			await invalidate_reset_token(reset_session.id);
+			return fail(400, { error: 'Token expired' });
+		}
+
+		const update_result = await client.execute({
+			sql: 'UPDATE users SET password = ?, updated_at = ? WHERE id = ?',
+			args: [password, new Date().toISOString(), reset_session.user_id]
+		});
+
+		if (!update_result.rowsAffected) {
+			return fail(500, { error: 'Could not update password' });
+		}
+
+		await invalidate_reset_token(reset_session.id);
+
+		const new_session = await generate_session(reset_session.user_id);
 		if (!new_session) return fail(500, { error: 'Could not generate new session' });
 
 		cookies.set('token', new_session.token, {
@@ -59,3 +83,10 @@ export const actions = {
 		throw redirect(302, '/app/');
 	}
 } satisfies Actions;
+
+function invalidate_reset_token(id: number) {
+	return client.execute({
+		sql: 'DELETE FROM reset_password_tokens WHERE id = ?',
+		args: [id]
+	});
+}

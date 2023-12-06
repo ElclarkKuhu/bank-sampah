@@ -8,7 +8,7 @@ import { client } from './data';
 export const SESSION_EXPIRY = 63072000000; // 2 years
 
 export async function generate_session(user_id: number) {
-	const token = generate_token('bs', 64);
+	const token = generate_token(64);
 	const expiry = new Date(Date.now() + SESSION_EXPIRY).toISOString();
 
 	const result = await client.execute({
@@ -79,15 +79,14 @@ export async function count_users() {
 	return result.rows[0].user_count as number;
 }
 
-export function generate_token(prefix: string, length = 64) {
+export function generate_token(length = 64) {
 	const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-	const charsLength = chars.length;
-	let result = prefix + '.';
+	const chars_length = chars.length;
 
-	const length_left = length - result.length;
-	for (let i = 0; i < length_left; i++) {
-		result += chars.charAt(Math.floor(Math.random() * charsLength));
+	let token = '';
+	for (let i = 0; i < length; i++) {
+		token += chars.charAt(Math.floor(Math.random() * chars_length));
 	}
 
-	return result;
+	return token;
 }

@@ -34,11 +34,11 @@ export const actions = {
 		if (check_result.rows.length === 0)
 			return fail(400, { error: 'No user found with that email' });
 
-		const token = generate_token('re');
+		const token = generate_token(64);
 		const expiry = new Date(Date.now() + 1800000); // 30 minutes
 
 		const result = await client.execute({
-			sql: 'INSERT INTO sessions (user_id, token, expiry) VALUES (?, ?, ?)',
+			sql: 'INSERT INTO reset_password_tokens (user_id, token, expiry) VALUES (?, ?, ?)',
 			args: [check_result.rows[0].id, token, expiry.toISOString()]
 		});
 

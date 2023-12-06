@@ -48,6 +48,14 @@ async function main() {
             token VARCHAR(255) NOT NULL UNIQUE,
             FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
         );
+
+        CREATE TABLE IF NOT EXISTS reset_password_tokens (
+            id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+            expiry TIMESTAMP NOT NULL,
+            user_id INTEGER NOT NULL,
+            token VARCHAR(255) NOT NULL UNIQUE,
+            FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+        );
         
         CREATE TABLE IF NOT EXISTS waste_banks (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
