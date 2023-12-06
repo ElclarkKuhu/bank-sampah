@@ -24,6 +24,7 @@ async function main() {
 
         INSERT OR IGNORE INTO permissions (id, name) VALUES (1, 'User');
         INSERT OR IGNORE INTO permissions (id, name) VALUES (2, 'Admin');
+        INSERT OR IGNORE INTO permissions (id, name) VALUES (3, 'Super Admin');
 
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
