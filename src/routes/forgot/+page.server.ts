@@ -4,7 +4,7 @@ import { client } from '$lib/data';
 import { generate_token } from '$lib/auth';
 import { redirect, fail } from '@sveltejs/kit';
 import { email as validate } from '$lib/validation';
-import { ELCLARK_MAIL_CLIENT_SECRET, ELCLARK_MAIL_CLIENT_ID } from '$env/static/private';
+import { MAIL_CLIENT_SECRET, MAIL_CLIENT_ID } from '$env/static/private';
 
 export const load = async ({ cookies }) => {
 	const token = cookies.get('token');
@@ -48,8 +48,8 @@ export const actions = {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
-				'X-Client-Id': ELCLARK_MAIL_CLIENT_ID,
-				'X-Client-Secret': ELCLARK_MAIL_CLIENT_SECRET
+				'X-Client-Id': MAIL_CLIENT_ID,
+				'X-Client-Secret': MAIL_CLIENT_SECRET
 			},
 			body: JSON.stringify({
 				email,
