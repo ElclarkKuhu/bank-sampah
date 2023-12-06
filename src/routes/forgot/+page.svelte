@@ -1,6 +1,8 @@
 <script>
 	import '$styles/link.css';
 	import '$styles/button.css';
+
+	export let form;
 </script>
 
 <svelte:head>
@@ -16,6 +18,11 @@
 		<div class="inputs">
 			<input type="email" name="email" placeholder="Email" />
 		</div>
+		{#if form?.error}
+			<div class="error text-label-medium">
+				{form.error}
+			</div>
+		{/if}
 		<div class="buttons">
 			<button class="button primary" style="width: 100%;" type="submit">Kirim</button>
 			<a class="button" style="width: 100%;" href="/login">Masuk</a>
@@ -94,5 +101,10 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
+	}
+
+	.error {
+		text-align: center;
+		color: var(--color-error);
 	}
 </style>
