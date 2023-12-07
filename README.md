@@ -8,16 +8,15 @@ Sebelum memulai, pastikan anda sudah menginstall [Node.js](https://nodejs.org/en
 
 ```yaml
     # General
-    DEPOSIT_LIMIT = <DEPOSIT_LIMIT> # Limit deposit sampah (Kg)
+    DEPOSIT_LIMIT = 50 # kg
 
     # Email API
-    MAIL_CLIENT_ID = <CLIENT_ID_EMAIL_API> # Client ID dari Email API
-    MAIL_CLIENT_SECRET = <CLIENT_SECRET_EMAIL_API> # Client Secret dari Email API
+    MAIL_CLIENT_ID = "BNKSMP"
+    MAIL_CLIENT_SECRET = "SECRET"
 
     # LibSQL
-    LIBSQL_TYPE = <node | web> # 'web' untuk Cloudflare Workers, Vercel Edge Functions, dll.
-    LIBSQL_HOST = <HOST_LIBSQL> # (misal: https://libsql.example.com)
-    LIBSQL_AUTH_TOKEN = <AUTH_TOKEN_LIBSQL> # Auth Token dari LibSQL
+    DATABASE_URL = "libsql://example.com" # libsql://example.com
+    DATABASE_AUTH_TOKEN = "SECRET"
 ```
 
 Setelah itu, install dependencies:
