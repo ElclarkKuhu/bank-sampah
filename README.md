@@ -1,38 +1,59 @@
-# create-svelte
+# Bank Sampah
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/master/packages/create-svelte).
+Bank Sampah adalah Prgressive Web App yang dibuat dengan menggunakan SvelteKit. Bank Sampah adalah sistem yang memberikan insertif kepada masyarakat yang mengumpulkan dan mendaur ulang sampah.
 
-## Creating a project
+## Memulai
 
-If you're seeing this, you've probably already done this step. Congrats!
+Sebelum memulai, pastikan anda sudah menginstall [Node.js](https://nodejs.org/en/). dan membuat file _.env_ dengan isi sebagai berikut:
 
-```bash
-# create a new project in the current directory
-npm create svelte@latest
+```yaml
+    # General
+    DEPOSIT_LIMIT = <DEPOSIT_LIMIT> # Limit deposit sampah (Kg)
 
-# create a new project in my-app
-npm create svelte@latest my-app
+    # Email API
+    MAIL_CLIENT_ID = <CLIENT_ID_EMAIL_API> # Client ID dari Email API
+    MAIL_CLIENT_SECRET = <CLIENT_SECRET_EMAIL_API> # Client Secret dari Email API
+
+    # LibSQL
+    LIBSQL_TYPE = <node | web> # 'web' untuk Cloudflare Workers, Vercel Edge Functions, dll.
+    LIBSQL_HOST = <HOST_LIBSQL> # (misal: https://libsql.example.com)
+    LIBSQL_AUTH_TOKEN = <AUTH_TOKEN_LIBSQL> # Auth Token dari LibSQL
 ```
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Setelah itu, install dependencies:
 
 ```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+npm install
 ```
 
-## Building
+## Menjalankan
 
-To create a production version of your app:
+Sebelum Menjalankan pertamakali, kita inisialisasi database dengan menjalankan perintah:
+
+```bash
+npm run init:db
+```
+
+Setelah itu, kita jalankan aplikasi dengan perintah:
 
 ```bash
 npm run build
 ```
 
-You can preview the production build with `npm run preview`.
+Setelah itu, kita jalankan aplikasi dengan perintah:
 
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
+```bash
+npm run preview
+```
+
+## Developing
+
+Untuk mengembangkan aplikasi, kita jalankan perintah:
+
+```bash
+npm run dev
+```
+
+## Adapter
+
+Untuk mengubah adapter, kita dapat mengubah file _svelte.config.js_. Untuk lebih lanjut, silahkan baca dokumentasi [SvelteKit](https://kit.svelte.dev/docs#adapters).
