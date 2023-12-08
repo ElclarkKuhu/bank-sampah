@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS permissions (
 
 INSERT OR IGNORE INTO permissions (id, name) VALUES (1, 'User');
 INSERT OR IGNORE INTO permissions (id, name) VALUES (2, 'Admin');
+INSERT OR IGNORE INTO permissions (id, name) VALUES (3, 'Super Admin');
 
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
@@ -20,9 +21,17 @@ CREATE TABLE IF NOT EXISTS users (
     FOREIGN KEY (permission_id) REFERENCES permissions (id) ON DELETE CASCADE
 );
 
-INSERT OR IGNORE INTO users (name, email, permission_id, password) VALUES ('Admin', 'admin@elclark.my.id', 2, 'admin');
+INSERT OR IGNORE INTO users (name, email, permission_id, password) VALUES ('Admin', 'admin@bank-sampah.com', 3, 'admin');
 
 CREATE TABLE IF NOT EXISTS sessions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
+    expiry TIMESTAMP NOT NULL,
+    user_id INTEGER NOT NULL,
+    token VARCHAR(255) NOT NULL UNIQUE,
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS reset_password_tokens (
     id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
     expiry TIMESTAMP NOT NULL,
     user_id INTEGER NOT NULL,
