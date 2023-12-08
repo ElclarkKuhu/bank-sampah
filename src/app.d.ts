@@ -5,7 +5,6 @@ declare global {
 		// interface Error {}
 		interface Locals {
 			user_id: number;
-			user: User | undefined;
 		}
 		// interface PageData {}
 		// interface Platform {}
