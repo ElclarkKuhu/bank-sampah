@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { get_user_by_id } from '$lib/auth.js';
-import { client } from '$lib/data.js';
+import { get_user_by_id } from '$lib/auth';
+import { client } from '$lib/data';
 
 export async function DELETE({ params, locals }) {
 	const user_id = locals.user_id;

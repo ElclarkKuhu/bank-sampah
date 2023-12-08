@@ -1,6 +1,6 @@
 import { error, fail } from '@sveltejs/kit';
 import { client } from '$lib/data';
-import { get_user_by_email, get_user_by_id } from '$lib/auth.js';
+import { get_user_by_email, get_user_by_id } from '$lib/auth';
 
 export async function load({ locals }) {
 	const user_id = locals.user_id;

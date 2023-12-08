@@ -1,4 +1,4 @@
-import { client } from '$lib/data.js';
+import { client } from '$lib/data';
 import { get_user_by_id } from '$lib/auth';
 import { redirect } from '@sveltejs/kit';
 

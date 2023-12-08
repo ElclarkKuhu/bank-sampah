@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { withdraw_status } from '$lib/lists/status';
 import { get_withdraw_request } from '$lib/withdraw';
-import { get_all_waste_banks } from '$lib/deposit.js';
+import { get_all_waste_banks } from '$lib/deposit';
 
 type Result = {
 	id: number;

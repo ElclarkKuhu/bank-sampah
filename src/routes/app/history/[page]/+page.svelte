@@ -3,7 +3,7 @@
 	import '$styles/button.css';
 
 	import Header from '$lib/components/appbar.svelte';
-	import { withdraw_status } from '$lib/lists/status.js';
+	import { withdraw_status } from '$lib/lists/status';
 
 	// AppData
 	export let data;

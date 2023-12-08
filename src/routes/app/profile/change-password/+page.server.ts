@@ -1,6 +1,6 @@
 import { redirect, fail } from '@sveltejs/kit';
-import { client } from '$lib/data.js';
-import { password as validate } from '$lib/validation.js';
+import { client } from '$lib/data';
+import { password as validate } from '$lib/validation';
 
 export const actions = {
 	default: async ({ locals, request }) => {

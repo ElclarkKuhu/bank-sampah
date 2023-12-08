@@ -1,6 +1,6 @@
 <script lang="ts">
 	import '$styles/button.css';
-	import { withdraw_status } from '$lib/lists/status.js';
+	import { withdraw_status } from '$lib/lists/status';
 
 	export let data;
 	let location = 'Dinas Lingkungan Hidup Minahasa';

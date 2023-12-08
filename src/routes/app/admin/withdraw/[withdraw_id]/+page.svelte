@@ -2,7 +2,7 @@
 	import '$styles/button.css';
 	import { page } from '$app/stores';
 	import Header from '$lib/components/appbar.svelte';
-	import { withdraw_status } from '$lib/lists/status.js';
+	import { withdraw_status } from '$lib/lists/status';
 
 	// PageData
 	export let data;

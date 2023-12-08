@@ -1,4 +1,4 @@
-import { client } from '$lib/data.js';
+import { client } from '$lib/data';
 
 type Return = {
 	id: number;

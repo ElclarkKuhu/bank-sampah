@@ -1,4 +1,4 @@
-import { get_all_waste_types, update_waste_types_price } from '$lib/deposit.js';
+import { get_all_waste_types, update_waste_types_price } from '$lib/deposit';
 
 export async function load() {
 	const waste_types = await get_all_waste_types();

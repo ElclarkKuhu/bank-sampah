@@ -2,7 +2,7 @@
 	import '$styles/button.css';
 
 	import { enhance } from '$app/forms';
-	import type { SubmitFunction } from './$types.js';
+	import type { SubmitFunction } from './$types';
 
 	import Appbar from '$lib/components/appbar.svelte';
 	import NoScript from '$lib/components/noScript.svelte';

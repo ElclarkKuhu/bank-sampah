@@ -1,7 +1,7 @@
 <script lang="ts">
 	import '$styles/button.css';
 	import { page } from '$app/stores';
-	import { withdraw_status } from '$lib/lists/status.js';
+	import { withdraw_status } from '$lib/lists/status';
 
 	import Appbar from '$lib/components/appbar.svelte';
 

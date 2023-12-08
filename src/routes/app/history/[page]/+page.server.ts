@@ -1,4 +1,4 @@
-import { client } from '$lib/data.js';
+import { client } from '$lib/data';
 
 export async function load({ locals, params }) {
 	const page = parseInt(params.page);
