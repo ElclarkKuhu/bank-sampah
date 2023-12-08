@@ -7,7 +7,6 @@ export const load = async ({ locals, url }) => {
 
 	if (!user) throw redirect(302, '/login?referer=' + url.pathname);
 	if (user.permission_id < 2) throw error(403, 'Forbidden');
-	locals.user = user;
 
 	return {};
 };
