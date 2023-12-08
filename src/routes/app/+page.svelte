@@ -4,6 +4,7 @@
 
 	export let data;
 	let location = 'Dinas Lingkungan Hidup Minahasa';
+	console.log(data);
 
 	const default_avatar = new URL('https://ui-avatars.com/api/');
 	default_avatar.searchParams.set('name', data.name);
@@ -11,6 +12,8 @@
 	default_avatar.searchParams.set('color', 'ffffff');
 	default_avatar.searchParams.set('font-size', '0.55');
 	default_avatar.searchParams.set('bold', 'true');
+
+	console.log(withdraw_status);
 </script>
 
 <svelte:head>
@@ -115,7 +118,7 @@
 										year: 'numeric'
 									})}
 								{:else if history.type === 'withdraw'}
-									{withdraw_status[history.provider_id || 0][history.status_id || 0].name}
+									{withdraw_status[history.provider_id || 1][(history.status_id || 0) - 1].name}
 								{:else}
 									{history.status}
 								{/if}

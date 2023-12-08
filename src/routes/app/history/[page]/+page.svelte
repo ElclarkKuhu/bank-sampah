@@ -52,7 +52,7 @@
 										year: 'numeric'
 									})}
 								{:else if history.type === 'withdraw'}
-									{withdraw_status[history.provider_id || 0][history.status_id || 0].name}
+									{withdraw_status[history.provider_id || 1][(history.status_id || 0) - 1].name}
 								{:else}
 									{history.status}
 								{/if}
