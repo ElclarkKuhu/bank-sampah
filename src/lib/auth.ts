@@ -74,6 +74,16 @@ export async function get_user_by_id(id: number) {
 	return result.rows[0] as unknown as User;
 }
 
+export async function get_user_by_email(email: string) {
+	const result = await client.execute({
+		sql: 'SELECT * FROM users WHERE email = ?',
+		args: [email]
+	});
+
+	if (result.rows.length === 0) return undefined;
+	return result.rows[0] as unknown as User;
+}
+
 export async function count_users() {
 	const result = await client.execute('SELECT COUNT(*) AS user_count FROM users');
 	return result.rows[0].user_count as number;
