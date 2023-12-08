@@ -120,7 +120,8 @@
 			<Item
 				id={admin.id}
 				title={admin.name}
-				subtitle={admin.permission}
+				role={admin.permission}
+				subtitle={admin.email}
 				disabled={admin.permission_id >= data.user_permission}
 				on_delete={confirm_delete}
 				on_confirm={delete_admin}

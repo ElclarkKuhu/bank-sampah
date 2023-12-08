@@ -1,5 +1,6 @@
 <script lang="ts">
 	export let id: number;
+	export let role: string | undefined;
 	export let title: string;
 	export let subtitle: string;
 	export let disabled: boolean = false;
@@ -35,8 +36,15 @@
 
 <div class="item">
 	<div class="info">
-		<div class="title">
-			{title}
+		<div>
+			<span class="title">
+				{title}
+			</span>
+			{#if role}
+				<span class="role">
+					{role}
+				</span>
+			{/if}
 		</div>
 		<div class="subtitle">
 			{subtitle}
@@ -89,6 +97,17 @@
 
 	.title {
 		font-weight: 500;
+	}
+
+	.role {
+		opacity: 0.75;
+		font-size: 0.75rem;
+		text-transform: uppercase;
+
+		border-radius: 0.25rem;
+		padding: 0.1rem 0.25rem;
+
+		background-color: var(--color-surface-5);
 	}
 
 	.icon-button {

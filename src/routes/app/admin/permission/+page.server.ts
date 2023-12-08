@@ -8,7 +8,7 @@ export async function load({ locals }) {
 	if (!user) throw error(401, 'Unauthorized');
 
 	const admins_result = await client.execute(
-		'SELECT users.id, permissions.name AS permission, users.name, users.email, users.permission_id FROM users JOIN permissions ON permissions.id = users.permission_id WHERE users.permission_id = 2 OR users.permission_id = 3 ORDER BY users.id ASC;'
+		'SELECT users.id, permissions.name AS permission, users.name, users.email, users.permission_id FROM users JOIN permissions ON permissions.id = users.permission_id WHERE users.permission_id = 2 OR users.permission_id = 3 ORDER BY users.permission_id DESC;'
 	);
 
 	const admins = admins_result.rows as unknown as {
