@@ -107,6 +107,7 @@
 
 	.buttons-wrapper {
 		padding: 0 0.5rem;
+		padding-bottom: 1rem;
 	}
 
 	.buttons {

@@ -252,7 +252,7 @@
 
 	.histories-wrapper {
 		padding: 0 0.5rem;
-		margin-bottom: 1rem;
+		padding-bottom: 1rem;
 	}
 
 	.histories-list {
@@ -303,6 +303,10 @@
 		text-align: center;
 		border-radius: 1rem;
 		background-color: var(--color-surface-2);
+	}
+
+	.more-history:hover {
+		background-color: var(--color-surface-3);
 	}
 
 	.no-history {
