@@ -22,13 +22,13 @@
 				setTimeout(() => {
 					status = 'idle';
 					on_deleted();
-				}, 2000);
+				}, 1000);
 			} else {
 				status = 'error';
 
 				setTimeout(() => {
 					status = 'idle';
-				}, 2000);
+				}, 1000);
 			}
 		}
 	}
