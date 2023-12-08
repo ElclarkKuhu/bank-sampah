@@ -48,6 +48,10 @@
 			<div class="button-text text-body-large">Rekening Bank</div>
 			<div class="button-subtext">Kelola rekening bank Anda.</div>
 		</a>
+		<a class="button" href="/app/profile/change-password">
+			<div class="button-text text-body-large">Ganti Password</div>
+			<div class="button-subtext">Ganti password akun Anda.</div>
+		</a>
 		<a class="button" href="/logout">
 			<div class="button-text text-body-large">Keluar</div>
 			<div class="button-subtext">Keluar dari akun Anda.</div>
