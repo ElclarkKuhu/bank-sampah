@@ -252,6 +252,7 @@
 
 	.histories-wrapper {
 		padding: 0 0.5rem;
+		margin-bottom: 1rem;
 	}
 
 	.histories-list {
