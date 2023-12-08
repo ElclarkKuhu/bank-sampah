@@ -65,13 +65,13 @@
 		background-color: var(--color-surface-1);
 	}
 
-	.dialog-title {
+	.title {
 		margin: 0.75rem 0;
 		font-size: 1.25rem;
 		font-weight: 500;
 	}
 
-	.dialog-subtitle {
+	.subtitle {
 		font-size: 1rem;
 		font-weight: 300;
 	}
