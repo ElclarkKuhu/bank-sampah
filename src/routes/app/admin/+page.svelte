@@ -41,6 +41,10 @@
 			<div class="button-subtext">Kelola pengguna yang terdaftar.</div>
 		</a> -->
 
+		<a class="button" href="/app/admin/permission">
+			<div class="button-text text-body-large">Hak Akses</div>
+			<div class="button-subtext">Kelola hak akses pengguna.</div>
+		</a>
 		<a class="button" href="/app/admin/deposit?status_id=1">
 			<div class="button-text text-body-large">Setoran Sampah</div>
 			<div class="button-subtext">Kelola setoran sampah yang masuk.</div>
