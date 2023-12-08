@@ -50,19 +50,10 @@ export const actions = {
 			});
 
 			if (reset_session_result.rows.length === 0) {
-				throw new Error('Invalid token');
+				return fail(400, { error: 'Token Tidak Berlaku' });
 			}
 
 			const reset_session = reset_session_result.rows[0] as unknown as Reset.Session;
-
-			if (Date.now() > new Date(reset_session.expiry).getTime()) {
-				await transaction.execute({
-					sql: 'DELETE FROM reset_password_tokens WHERE id = ?',
-					args: [reset_session.id]
-				});
-
-				throw new Error('Token expired');
-			}
 
 			if (Date.now() > new Date(reset_session.expiry).getTime()) {
 				await client.execute({
@@ -70,7 +61,7 @@ export const actions = {
 					args: [reset_session.id]
 				});
 
-				throw new Error('Token expired');
+				return fail(400, { error: 'Token Kadaluarsa' });
 			}
 
 			const update_result = await transaction.execute({
@@ -79,7 +70,7 @@ export const actions = {
 			});
 
 			if (!update_result.rowsAffected) {
-				throw new Error('Could not update password');
+				return fail(500, { error: 'Gagal mengubah password' });
 			}
 
 			const delete_result = await transaction.execute({
@@ -88,7 +79,7 @@ export const actions = {
 			});
 
 			if (!delete_result.rowsAffected) {
-				throw new Error('Could not delete token');
+				return fail(500, { error: 'Gagal menghapus token' });
 			}
 
 			const new_token = generate_token(reset_session.user_id);
@@ -100,7 +91,7 @@ export const actions = {
 			});
 
 			if (!new_session_result.lastInsertRowid) {
-				throw new Error('Could not generate new session');
+				return fail(500, { error: 'Gagal membuat sesi' });
 			}
 
 			cookies.set('token', new_token, {
@@ -117,13 +108,13 @@ export const actions = {
 			});
 
 			if (!email_result.rows.length) {
-				throw new Error('Could not find user');
+				return fail(500, { error: 'Internal Server Error (001)' });
 			}
 
 			const email = email_result.rows[0].email;
 
 			if (!email) {
-				throw new Error('Could not find user email');
+				return fail(500, { error: 'Internal Server Error (002)' });
 			}
 
 			const ip = request.headers.get('x-forwarded-for') || getClientAddress();
@@ -138,13 +129,13 @@ export const actions = {
 			});
 
 			if (!response.ok) {
-				throw new Error('Internal server error'); // Fail to send email
+				return fail(500, { error: 'Internal Server Error (003)' });
 			}
 
 			await transaction.commit();
 		} catch (error) {
 			await transaction.rollback();
-			return fail(500, { error });
+			throw error;
 		} finally {
 			transaction.close();
 			throw redirect(302, '/app/');

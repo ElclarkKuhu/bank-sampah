@@ -40,7 +40,6 @@ export const actions = {
 
 		const referer = url.searchParams.get('referer');
 		if (referer) {
-			// Hopefully this is safe enough?
 			const sterile_referer = referer.replace('https://', '').replace('http://', '');
 			throw redirect(302, sterile_referer);
 		}
