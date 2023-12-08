@@ -4,7 +4,6 @@
 
 	export let data;
 	let location = 'Dinas Lingkungan Hidup Minahasa';
-	console.log(data);
 
 	const default_avatar = new URL('https://ui-avatars.com/api/');
 	default_avatar.searchParams.set('name', data.name);
@@ -12,8 +11,6 @@
 	default_avatar.searchParams.set('color', 'ffffff');
 	default_avatar.searchParams.set('font-size', '0.55');
 	default_avatar.searchParams.set('bold', 'true');
-
-	console.log(withdraw_status);
 </script>
 
 <svelte:head>
