@@ -7,16 +7,16 @@ Bank Sampah adalah Prgressive Web App yang dibuat dengan menggunakan SvelteKit. 
 Sebelum memulai, pastikan anda sudah menginstall [Node.js](https://nodejs.org/en/). dan membuat file _.env_ dengan isi sebagai berikut:
 
 ```yaml
-    # General
-    DEPOSIT_LIMIT = 50 # kg
+# General
+DEPOSIT_LIMIT = 50 # kg
 
-    # Email API
-    MAIL_CLIENT_ID = "BNKSMP"
-    MAIL_CLIENT_SECRET = "SECRET"
+# Email API
+MAIL_CLIENT_ID = "BNKSMP"
+MAIL_CLIENT_SECRET = "SECRET"
 
-    # LibSQL
-    DATABASE_URL = "libsql://example.com" # libsql://example.com
-    DATABASE_AUTH_TOKEN = "SECRET"
+# LibSQL
+DATABASE_URL = "libsql://example.com"
+DATABASE_AUTH_TOKEN = "SECRET"
 ```
 
 Setelah itu, install dependencies:
