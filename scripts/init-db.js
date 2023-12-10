@@ -182,12 +182,6 @@ async function main() {
 	console.log('withdraw_requests:');
 	console.table(withdraw_requests_result.rows);
 
-	const withdraw_requests_status_result = await client.execute(
-		'SELECT * FROM withdraw_requests_status'
-	);
-	console.log('withdraw_requests_status:');
-	console.table(withdraw_requests_status_result.rows);
-
 	const withdraw_provider_result = await client.execute('SELECT * FROM withdraw_provider');
 	console.table('withdraw_provider:');
 	console.table(withdraw_provider_result.rows);
