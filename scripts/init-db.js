@@ -39,7 +39,7 @@ async function main() {
             FOREIGN KEY (permission_id) REFERENCES permissions (id) ON DELETE CASCADE
         );
 
-        INSERT OR IGNORE INTO users (name, email, permission_id, password) VALUES ('Admin', 'admin@bank-sampah.com', 3, 'admin');
+        INSERT OR IGNORE INTO users (name, email, permission_id, password) VALUES ('Admin', 'admin@banksampahdlhminahasa.my.id', 3, 'admin');
 
         CREATE TABLE IF NOT EXISTS sessions (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE,
