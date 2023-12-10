@@ -15,8 +15,8 @@ MAIL_CLIENT_ID = "BNKSMP"
 MAIL_CLIENT_SECRET = "SECRET"
 
 # LibSQL
-DATABASE_URL = "libsql://example.com"
-DATABASE_AUTH_TOKEN = "SECRET"
+DATABASE_URL = "libsql://example.com" # Atau "file:data.db"
+DATABASE_AUTH_TOKEN = "SECRET" # Hanya untuk database remote
 ```
 
 Setelah itu, install dependencies:
@@ -42,7 +42,7 @@ npm run build
 Setelah itu, kita jalankan aplikasi dengan perintah:
 
 ```bash
-npm run preview
+node build
 ```
 
 ## Developing
