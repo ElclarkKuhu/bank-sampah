@@ -9,8 +9,7 @@
 }
 
 .min-s,
-.min-m,
-.min-l {
+.min-m {
 	display: none;
 }
 
@@ -30,14 +29,6 @@
 	}
 }
 
-@media (min-width: 1024px) {
-	.container {
-		max-width: 1024px;
-	}
-
-	.min-l {
-		display: unset;
-	}
-}
+/* 1024px */
 
 /* 1280px */
