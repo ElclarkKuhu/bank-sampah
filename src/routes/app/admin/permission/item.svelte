@@ -126,7 +126,7 @@
 		transition: background-color 200ms, color 200ms;
 	}
 
-	.icon-button:hover {
+	.icon-button:enabled:hover {
 		color: var(--color-on-error);
 		background-color: var(--color-error);
 	}
