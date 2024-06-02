@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import '$styles/button.css';
 	import Appbar from '$lib/components/appbar.svelte';
 

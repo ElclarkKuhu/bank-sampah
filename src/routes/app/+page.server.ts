@@ -5,7 +5,7 @@ import { redirect } from '@sveltejs/kit';
 export async function load({ locals, cookies }) {
 	const user = await get_user_by_id(locals.user_id);
 	if (!user) {
-		cookies.delete('token');
+		cookies.delete('token', { path: '/' });
 		throw redirect(302, '/login');
 	}
 

@@ -5,7 +5,7 @@ import { get_user_by_email, get_user_by_id } from '$lib/auth';
 export async function load({ locals }) {
 	const user_id = locals.user_id;
 	const user = await get_user_by_id(user_id);
-	if (!user) throw error(401, 'Unauthorized');
+	if (!user) error(401, 'Unauthorized');
 
 	const admins_result = await client.execute(
 		'SELECT users.id, permissions.name AS permission, users.name, users.email, users.permission_id FROM users JOIN permissions ON permissions.id = users.permission_id WHERE users.permission_id = 2 OR users.permission_id = 3 ORDER BY users.permission_id DESC;'

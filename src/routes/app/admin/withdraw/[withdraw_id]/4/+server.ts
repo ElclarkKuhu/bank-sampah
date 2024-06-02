@@ -7,7 +7,7 @@ export async function GET({ params }) {
 	const withdraw_id = Number(params.withdraw_id);
 	const withdraw = await get_withdraw_request(withdraw_id);
 
-	if (!withdraw) throw error(404, 'withdraw not found');
+	if (!withdraw) error(404, 'withdraw not found');
 
 	const transaction = await client.transaction();
 
