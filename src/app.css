@@ -1,7 +1,6 @@
 @import 'styles/light.css' (prefers-color-scheme: light);
 @import 'styles/dark.css' (prefers-color-scheme: dark);
 
-@import 'styles/colors.css';
 @import 'styles/typography.css';
 @import 'styles/containers.css';
 
