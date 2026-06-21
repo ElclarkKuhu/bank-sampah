@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import '$styles/button.css';
 
 	import Header from '$lib/components/appbar.svelte';
@@ -12,6 +13,11 @@
 	default_avatar.searchParams.set('color', 'ffffff');
 	default_avatar.searchParams.set('font-size', '0.55');
 	default_avatar.searchParams.set('bold', 'true');
+
+	let mounted = false;
+	onMount(() => {
+		mounted = true;
+	});
 </script>
 
 <svelte:head>
@@ -62,11 +68,13 @@
 <div class="text-body-small" style="text-align: center;">
 	Terdaftar sejak
 	<time datetime={data.joined_at}>
-		{Intl.DateTimeFormat('id-ID', {
-			year: 'numeric',
-			month: 'long',
-			day: 'numeric'
-		}).format(new Date(data.joined_at))}
+		{#if mounted}
+			{Intl.DateTimeFormat('id-ID', {
+				year: 'numeric',
+				month: 'long',
+				day: 'numeric'
+			}).format(new Date(data.joined_at.replace(' ', 'T') + 'Z'))}
+		{/if}
 	</time>
 </div>
 

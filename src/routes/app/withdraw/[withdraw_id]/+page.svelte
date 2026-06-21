@@ -9,7 +9,10 @@
 	export let data;
 	let qr_url: string;
 
+	let mounted = false;
+
 	onMount(async () => {
+		mounted = true;
 		if (data.show_qr) {
 			const QRCode = (await import('qrcode')).default;
 
@@ -31,7 +34,7 @@
 	});
 
 	function format_date(time: string) {
-		const date = new Date(time);
+		const date = new Date(time.replace(' ', 'T') + 'Z');
 		const options = {
 			year: 'numeric',
 			month: 'short',
@@ -107,7 +110,9 @@
 		<div class="row">
 			<span class="title">Tanggal Penarikan</span>
 			<span class="value">
-				{format_date(data.date)}
+				{#if mounted}
+					{format_date(data.date)}
+				{/if}
 			</span>
 		</div>
 		<div class="row">

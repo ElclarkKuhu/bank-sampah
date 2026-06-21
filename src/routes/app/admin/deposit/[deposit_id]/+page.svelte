@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import '$styles/button.css';
 	import { page } from '$app/stores';
 	import Header from '$lib/components/appbar.svelte';
@@ -7,8 +8,13 @@
 	export let data;
 	const deposit_id = $page.params.deposit_id;
 
+	let mounted = false;
+	onMount(() => {
+		mounted = true;
+	});
+
 	function format_date(time: string) {
-		const date = new Date(time);
+		const date = new Date(time.replace(' ', 'T') + 'Z');
 		const options = {
 			year: 'numeric',
 			month: 'short',
@@ -128,7 +134,9 @@
 		<div class="row">
 			<span class="title">Tanggal Transaksi</span>
 			<span class="value">
-				{format_date(data.created_at)}
+				{#if mounted}
+					{format_date(data.created_at)}
+				{/if}
 			</span>
 		</div>
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import '$styles/button.css';
 	import { withdraw_status } from '$lib/lists/status';
 
@@ -11,6 +12,11 @@
 	default_avatar.searchParams.set('color', 'ffffff');
 	default_avatar.searchParams.set('font-size', '0.55');
 	default_avatar.searchParams.set('bold', 'true');
+
+	let mounted = false;
+	onMount(() => {
+		mounted = true;
+	});
 </script>
 
 <svelte:head>
@@ -108,12 +114,12 @@
 							</div>
 							<div>
 								{#if history.status === 'Selesai'}
-									{new Date(history.created_at).toLocaleDateString('id-ID', {
+									{mounted ? new Date(history.created_at.replace(' ', 'T') + 'Z').toLocaleDateString('id-ID', {
 										weekday: 'long',
 										day: 'numeric',
 										month: 'long',
 										year: 'numeric'
-									})}
+									}) : ''}
 								{:else if history.type === 'withdraw'}
 									{withdraw_status[history.provider_id || 1][(history.status_id || 0) - 1].name}
 								{:else}
